@@ -1,0 +1,9 @@
+{
+  "bundle": {
+    "createUpdaterArtifacts": true,
+    "macOS": {
+      "signingIdentity": "Dibs Signing",
+      "hardenedRuntime": false
+    }
+  }
+}

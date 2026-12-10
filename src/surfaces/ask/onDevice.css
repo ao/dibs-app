@@ -1,0 +1,65 @@
+/* Apple's on-device model's state (`OnDeviceStatus.tsx`): Rust's headline, its sentence, the one
+ * button that opens System Settings, and the ways out. Tokens only, so it sits in the tour, in
+ * Settings › Ask and on Ask's off card without a rule of its own in any of them. */
+
+.dibs-ondevice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-space-xs);
+  margin-top: var(--dibs-space-xs);
+  padding: var(--dibs-space-sm) var(--dibs-space-md);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-md);
+  background: color-mix(in oklab, var(--dibs-surface) 70%, transparent);
+  font-size: var(--dibs-text-sm);
+}
+
+/* Available is the good news, and reads as it: the accent on the edge, nothing louder. */
+.dibs-ondevice[data-state='available'] {
+  border-color: color-mix(in oklab, var(--dibs-accent) 40%, var(--dibs-border));
+}
+
+.dibs-ondevice-title {
+  margin: 0;
+  color: var(--dibs-fg);
+  font-weight: 600;
+}
+
+.dibs-ondevice-detail {
+  margin: 0;
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-ondevice-action {
+  align-self: flex-start;
+  margin-top: var(--dibs-space-xxs);
+  padding: var(--dibs-space-xxs) var(--dibs-space-md);
+  border: var(--dibs-hairline) solid color-mix(in oklab, var(--dibs-accent) 45%, var(--dibs-border));
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-surface);
+  color: var(--dibs-accent);
+  font: inherit;
+  cursor: default;
+}
+
+.dibs-ondevice-action:focus-visible { outline-offset: var(--dibs-focus-inset); }
+
+.dibs-ondevice-error {
+  margin: 0;
+  color: var(--dibs-danger);
+}
+
+.dibs-ondevice-ways {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-space-xxs);
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-ondevice-way b {
+  color: var(--dibs-fg);
+  font-weight: 500;
+}

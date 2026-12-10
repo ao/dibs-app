@@ -1,0 +1,203 @@
+{
+  "about": "One corpus for the name fold in Rust (snippets::names::fold, store::boards::fold_name) and in TypeScript (snippets/route.ts foldName, boards/sections.ts foldBoardName). Each case is folded by both and must come out as written here. Expected values were computed from a model of the Rust algorithm over normalize.rs's own tables, not from either implementation.",
+  "cases": [
+    {
+      "in": "sig",
+      "snippet": "sig",
+      "board": "sig",
+      "why": "a plain name"
+    },
+    {
+      "in": "SIG",
+      "snippet": "sig",
+      "board": "sig",
+      "why": "case"
+    },
+    {
+      "in": "\uff53\uff49\uff47",
+      "snippet": "sig",
+      "board": "sig",
+      "why": "full-width letters, from an input method"
+    },
+    {
+      "in": "Caf\u00e9",
+      "snippet": "caf\u00e9",
+      "board": "caf\u00e9",
+      "why": "a precomposed accent"
+    },
+    {
+      "in": "Cafe\u0301",
+      "snippet": "caf\u00e9",
+      "board": "caf\u00e9",
+      "why": "the same accent decomposed, as a pasted NFD file name carries it: composed"
+    },
+    {
+      "in": "CAFE\u0301",
+      "snippet": "caf\u00e9",
+      "board": "caf\u00e9",
+      "why": "composed before it is lowercased"
+    },
+    {
+      "in": "A\u030angstro\u0308m",
+      "snippet": "\u00e5ngstr\u00f6m",
+      "board": "\u00e5ngstr\u00f6m",
+      "why": "a ring above and a diaeresis compose"
+    },
+    {
+      "in": "\u017fig",
+      "snippet": "sig",
+      "board": "sig",
+      "why": "LONG S folds to s, as the index's tokenizer folds it"
+    },
+    {
+      "in": "\u1e9b",
+      "snippet": "\u1e61",
+      "board": "\u1e61",
+      "why": "LONG S WITH DOT ABOVE folds to s with dot above"
+    },
+    {
+      "in": "\uff76\uff9e",
+      "snippet": "\u30ac",
+      "board": "\u30ac",
+      "why": "half-width katakana and its voiced mark: widened, then composed"
+    },
+    {
+      "in": "\uff71",
+      "snippet": "\u30a2",
+      "board": "\u30a2",
+      "why": "half-width katakana A is widened"
+    },
+    {
+      "in": "\uffa1",
+      "snippet": "\uffa1",
+      "board": "\uffa1",
+      "why": "half-width Hangul is outside the three width ranges, and kept"
+    },
+    {
+      "in": "\uffe3",
+      "snippet": "\u00af",
+      "board": "\u00af",
+      "why": "FULLWIDTH MACRON is the one width fold a one-step NFKC does not supply"
+    },
+    {
+      "in": "\u21161",
+      "snippet": "\u21161",
+      "board": "\u21161",
+      "why": "NUMERO SIGN is kept: the fold is not NFKC"
+    },
+    {
+      "in": "\ufb01le",
+      "snippet": "\ufb01le",
+      "board": "\ufb01le",
+      "why": "a ligature is kept"
+    },
+    {
+      "in": "x\u00b2",
+      "snippet": "x\u00b2",
+      "board": "x\u00b2",
+      "why": "a superscript is kept"
+    },
+    {
+      "in": "a\u0301\u0323",
+      "snippet": "\u00e1\u0323",
+      "board": "\u00e1\u0323",
+      "why": "marks out of canonical order: one pass composes the first and keeps the second (full NFC would reorder them)"
+    },
+    {
+      "in": "U\u0308\u0304",
+      "snippet": "\u00fc\u0304",
+      "board": "\u00fc\u0304",
+      "why": "a base with two marks composes the first only (full NFC would reach U+01D5)"
+    },
+    {
+      "in": "\u1100\u1161",
+      "snippet": "\u1100\u1161",
+      "board": "\u1100\u1161",
+      "why": "conjoining Hangul jamo are left as they are (full NFC would make one syllable)"
+    },
+    {
+      "in": "\uac00",
+      "snippet": "\uac00",
+      "board": "\uac00",
+      "why": "a precomposed Hangul syllable, which is what macOS hands over"
+    },
+    {
+      "in": "\u212a",
+      "snippet": "k",
+      "board": "k",
+      "why": "KELVIN SIGN lowercases to k"
+    },
+    {
+      "in": "\u039f\u0394\u039f\u03a3",
+      "snippet": "\u03bf\u03b4\u03bf\u03c3",
+      "board": "\u03bf\u03b4\u03bf\u03c3",
+      "why": "a final capital sigma lowercases to \u03c3, letter by letter, never to \u03c2"
+    },
+    {
+      "in": "\u0130stanbul",
+      "snippet": "i\u0307stanbul",
+      "board": "i\u0307stanbul",
+      "why": "I WITH DOT ABOVE lowercases to i and a combining dot, as Unicode says"
+    },
+    {
+      "in": "\u1e9e",
+      "snippet": "\u00df",
+      "board": "\u00df",
+      "why": "CAPITAL SHARP S lowercases to \u00df"
+    },
+    {
+      "in": "\u01c5",
+      "snippet": "\u01c6",
+      "board": "\u01c6",
+      "why": "a titlecase digraph lowercases"
+    },
+    {
+      "in": "\ud83d\udc26bird",
+      "snippet": "\ud83d\udc26bird",
+      "board": "\ud83d\udc26bird",
+      "why": "an emoji is a character like any other"
+    },
+    {
+      "in": "  sig  ",
+      "snippet": "sig",
+      "board": "sig",
+      "why": "spaces at the ends"
+    },
+    {
+      "in": "\u3000sig\u3000",
+      "snippet": "sig",
+      "board": "sig",
+      "why": "IDEOGRAPHIC SPACE at the ends"
+    },
+    {
+      "in": "\u0085sig",
+      "snippet": "sig",
+      "board": "sig",
+      "why": "NEXT LINE is white space to Rust, and not to JavaScript's trim"
+    },
+    {
+      "in": "\ufeffsig",
+      "snippet": "\ufeffsig",
+      "board": "\ufeffsig",
+      "why": "ZERO WIDTH NO-BREAK SPACE is not white space to Rust, though JavaScript's trim takes it"
+    },
+    {
+      "in": "Acme   Launch",
+      "snippet": "acme   launch",
+      "board": "acme launch",
+      "why": "runs of spaces inside a board's name are one"
+    },
+    {
+      "in": "\uff21\uff23\uff2d\uff25\u3000\uff2c\uff41\uff55\uff4e\uff43\uff48",
+      "snippet": "acme\u3000launch",
+      "board": "acme launch",
+      "why": "a full-width board name with an ideographic space"
+    },
+    {
+      "in": "acme\u00a0launch",
+      "snippet": "acme\u00a0launch",
+      "board": "acme launch",
+      "why": "NO-BREAK SPACE is white space"
+    }
+  ]
+}

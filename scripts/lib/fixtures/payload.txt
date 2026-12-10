@@ -1,0 +1,1 @@
+A fixture for scripts/lib/minisign-verify.mjs. Not a release.

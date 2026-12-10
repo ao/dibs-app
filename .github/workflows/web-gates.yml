@@ -1,0 +1,327 @@
+# The app repo's Linux-clean gates. READ-ONLY: nothing here pushes, publishes,
+# releases, tags, comments on a PR, or writes to any repository.
+#
+# This file has NEVER EXECUTED. It was authored 2026-10-07 against runs measured on the
+# author's laptop; every command below is one that was run there and exited 0. First-run
+# failures are expected, and the first run IS the measurement.
+#
+# WHAT THIS COVERS: 2 of the project's 5 gates -- `npm run typecheck` and
+# `npx vitest run --maxWorkers=2`.
+#
+# WHAT IT DOES NOT COVER, and why none of it belongs on a Linux runner:
+#
+#   `npm run check:contracts`  -- NOT a Node gate despite the name. scripts/check-contracts.sh
+#       runs `cargo test` three times: :28 (export_bindings), :54
+#       (export_settings_schema_fixture) and :55 (export_action_catalog_fixture). It
+#       belongs as a STEP inside a macOS cargo job, after cargo has warmed target/, not
+#       as its own job -- run separately it pays the full compile again.
+#
+#   `cargo test -j 2` and `cargo clippy --all-targets -j 2 -- -D warnings`
+#       -- NEED macOS, but not for the reason it looks like. objc2, objc2-app-kit,
+#       core-graphics and tauri-nspanel are already confined to
+#       [target.'cfg(target_os = "macos")'.dependencies] in src-tauri/Cargo.toml, and
+#       `pub mod macos` is gated at src-tauri/src/platform/mod.rs:16. The crate is
+#       deliberately shaped for Linux.
+#
+#       ** CORRECTED 2026-10-09, AND A LINUX CARGO LANE NOW EXISTS. ** This paragraph read:
+#       "What actually breaks a Linux build is ONE ungated test reference:
+#       `crate::platform::macos::MacBundles` at src-tauri/src/actions/appicon.rs:592,
+#       inside a `#[cfg(test)] mod tests` (declared :316) carrying no target_os gate. So
+#       `cargo test` and `cargo clippy --all-targets` do not COMPILE on Linux today. A
+#       one-line `#[cfg(target_os = "macos")]` on that test fn would unblock a Linux cargo
+#       lane, but it buys a weaker check, so it is not proposed here."
+#
+#       The gate it asks for was already there. `#[cfg(target_os = "macos")]` sits at
+#       appicon.rs:582, directly above the test fn, and the doc comment at :577-581
+#       explains it: "the gate is what lets the whole Rust suite run in a Linux container
+#       ... 142 of the sync domain's 147 acceptance criteria are container-testable, and
+#       that is only true once the handful of tests that need a Mac say so in the one
+#       place a build reads." So the stated blocker was fixed and this comment was never
+#       re-read. The cargo gates live in `rust-gates.yml`.
+#
+#       What a cross-compile to Linux from macOS DOES still fail on, measured rather than
+#       assumed: the GTK system libraries (glib-sys, gobject-sys, gdk-sys, gio-sys,
+#       pango-sys, cairo-sys-rs, gdk-pixbuf-sys, atk-sys), each wanting a Linux sysroot
+#       for pkg-config. That is a cross-compilation setup problem and not a property of
+#       this code, and it does not arise on a Linux runner, which has them natively.
+#       NO macOS JOB IS DEFINED IN THIS FILE. Reasons, both honest:
+#         (a) cost -- 539 crates in src-tauri/Cargo.lock, no cache on the first run, and
+#             the macOS runner multiplier on a private repo is a spend decision a human
+#             owns;
+#         (b) it is UNMEASURED -- this suite has never been built off the author's
+#             laptop, and src-tauri/target there is a symlink shared with a running
+#             debug build, so the cost could not be measured locally either. The first
+#             branch run is the measurement, and it should be its own PR.
+#       When that job is written it needs: runs-on macos-latest,
+#       `defaults: {run: {working-directory: src-tauri}}` because Cargo.toml lives there,
+#       a pinned toolchain (there is no rust-toolchain.toml and no .nvmrc anywhere --
+#       src-tauri/Cargo.toml declares rust-version = "1.82" while the author's local
+#       rustc is 1.96.0, and with `-D warnings` a newer stable turns the build red with
+#       no code change), and a positive control asserting both the passed-test count and
+#       that the IGNORED count is still 24 -- an `#[ignore]` quietly added to a failing
+#       test is this project's five-dead-gates move at a new altitude.
+#       ONE MORE THING for whoever writes it: src-tauri/examples/ now EXISTS
+#       (examples/depth_probe.rs, 2026-10-07) and src-tauri/Cargo.toml sets no
+#       `autoexamples = false` -- verified, a grep for autoexamples/autobenches/[[bench]]
+#       returns nothing. So Cargo auto-discovers it and
+#       `cargo clippy --all-targets -- -D warnings` now LINTS THE EXAMPLE. A
+#       non-clippy-clean example turns that gate red for the whole project, so the macOS
+#       job and the example have to go green together.
+#
+#   The browser tier (`scripts/tier1.sh`) -- CAN run on Linux: package.json's dev:web is
+#       bare vite, no Tauri and nothing native. Deferred because one UNTAGGED scenario,
+#       features/clipboard-search/DIBS-066-search-the-whole-clip.feature:107, asserts two
+#       committed macOS PNG text crops at maxDiffPixels: 0, so it would go red for font
+#       rasterisation rather than for a defect. Resolving that is a screenshot-policy
+#       ruling about a platform axis in the baseline filename, not an implementation
+#       choice. Of 34 scenarios, 12 already carry pending/expected-red tags, so the real
+#       new signal is ~22.
+#
+#   `scripts/verify-gate.sh` -- a sixth gate NO runner on any OS can host. It needs a
+#       logged-in GUI session and an Accessibility grant, it signals INCONCLUSIVE (exit 2)
+#       distinctly from FAIL (exit 1), and its own closing note names two things no API
+#       reports. Its absence from CI is a stated limit, not an oversight.
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  workflow_dispatch:
+# push on '**' rather than [main]: ao/dibs does have a main (origin/HEAD -> origin/main,
+# verified 2026-10-07), so [main] would fire -- but branch runs are what make a gate
+# useful before a merge, and the project's own history is a 74-commit PR that merged with
+# Checks 0.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  web:
+    name: web gates (typecheck + vitest)
+    runs-on: ubuntu-latest
+    # ubuntu, not macOS: tsc and vitest/jsdom touch nothing native, and
+    # package-lock.json is lockfileVersion 3 carrying 41 linux platform entries beside
+    # 10 darwin ones (verified 2026-10-07), so `npm ci` resolves on Linux with no
+    # lockfile surgery.
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Pin node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          cache: npm
+      # Pinned to a SHA, and the node version pinned here rather than inherited: this
+      # repo has NO .nvmrc and package.json has NO `engines` field (verified
+      # 2026-10-07). The author's node is v24.18.0. Unpinned, a runner-image bump moves
+      # the gate with no commit behind it, and nobody could tell whether the code or the
+      # image changed.
+
+      - name: npm ci
+        run: |
+          set -euo pipefail
+          npm ci
+          # POSITIVE CONTROL: `npm ci` on a mangled tree can succeed having installed
+          # very little. Assert the two binaries the gates actually invoke exist.
+          test -x node_modules/.bin/tsc || { echo "::error::node_modules/.bin/tsc is missing after npm ci"; exit 1; }
+          test -x node_modules/.bin/vitest || { echo "::error::node_modules/.bin/vitest is missing after npm ci"; exit 1; }
+          echo "npm ci: tsc and vitest are both installed"
+
+      # -----------------------------------------------------------------------
+      # GATE 1 of 2: typecheck.
+      #
+      # `tsc --noEmit` PRINTS NOTHING ON SUCCESS, so it cannot be its own positive
+      # control: a narrowed `include` glob, a broken tsconfig or a tsc that looked at
+      # three files are all indistinguishable from a clean run. --listFiles is the
+      # control. Measured 2026-10-07: 208 non-node_modules files of 472 total, 4.7 s.
+      # -----------------------------------------------------------------------
+      - name: typecheck
+        run: |
+          set -euo pipefail
+          npm run typecheck
+          echo "tsc --noEmit exited 0 (it prints nothing on success -- see the control below)"
+
+      - name: POSITIVE CONTROL for typecheck (tsc actually read the project)
+        run: |
+          set -uo pipefail
+          # -e OFF: `grep -c` exits 1 when the count is ZERO, which is precisely the
+          # failure this control is for. Under GitHub's default -eo pipefail the step
+          # would die here with no explanation instead of printing the count.
+          set +e
+          n=$(npx tsc --noEmit --listFiles | grep -vc node_modules)
+          test -n "$n" || n=0
+          echo "tsc read $n non-node_modules files"
+          test "$n" -ge 200 || { echo "::error::tsc read only $n non-node_modules files; floor is 200 (measured 208). A clean typecheck over almost no files is the silently-dead shape."; exit 1; }
+
+      # -----------------------------------------------------------------------
+      # GATE 2 of 2: vitest.
+      #
+      # Two reporters deliberately. `default` for a human reading the log; `json` for the
+      # positive control, because vitest's text summary is ANSI-COLOURED EVEN WHEN
+      # REDIRECTED TO A FILE and even with CI=true -- both verified 2026-10-07, so a
+      # naive `grep "Test Files  57 passed"` matches nothing. The JSON carries exact
+      # integers and no escapes. Measured: 57 files, 1213 tests, exit 0, ~70 s.
+      #
+      # --maxWorkers=2 matches how the gate is run on the author's machine, so a timing
+      # or ordering difference is not introduced by CI.
+      #
+      # KNOWN FLAKE, do not mis-attribute the first red: src/ui/imageViewer.test.tsx
+      # fails roughly 1 run in 10 on a real-timer race. Pre-existing and unrelated to
+      # CI. `retries` is deliberately NOT set -- hiding a flake is how a gate dies -- and
+      # one green CI run is not proof of anything.
+      #
+      # NOTE for whoever tightens a perf budget later: do NOT tighten the 2000 ms
+      # assertion at src/surfaces/clipboard/fixtures.test.tsx:268 in place. It is over a
+      # 19,980-clip synthetic array and 10-product/the-feel-of-it.md forbids it with a
+      # stated reason. Add a sized variant beside it.
+      # -----------------------------------------------------------------------
+      - name: vitest
+        run: |
+          set -uo pipefail
+          set +e  # exit code captured explicitly below
+          L="${RUNNER_TEMP:-/tmp}"
+          # outputFile goes to the runner temp dir, never the workspace: a CI step that
+          # leaves a results file in the working tree is a side effect waiting to be
+          # committed by someone's `git add -A`.
+          npx vitest run --maxWorkers=2 \
+            --reporter=default --reporter=json --outputFile="$L/vitest-results.json"
+          status=$?
+          test "$status" -eq 0 || { echo "::error::vitest exited $status"; exit 1; }
+          test -f "$L/vitest-results.json" \
+            || { echo "::error::vitest exited 0 but wrote no results file -- the run did not get as far as reporting"; exit 1; }
+
+      - name: POSITIVE CONTROLS for vitest
+        run: |
+          set -uo pipefail
+          set +e  # the control script's own exit code is checked explicitly after the heredoc
+          node - "${RUNNER_TEMP:-/tmp}/vitest-results.json" <<'JS'
+          const fs = require('node:fs');
+          const r = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          const files = Array.isArray(r.testResults) ? r.testResults.length : 0;
+          const total = r.numTotalTests ?? 0;
+          const passed = r.numPassedTests ?? 0;
+          const failed = r.numFailedTests ?? 0;
+          console.log(`files=${files} total=${total} passed=${passed} failed=${failed} success=${r.success}`);
+          let ok = true;
+          const floor = (name, got, min) => {
+            if (got < min) { console.log(`FAIL  ${name}: ${got} is below the floor ${min}`); ok = false; }
+            else { console.log(`ok    ${name}: ${got}`); }
+          };
+          // Floors, never equalities -- a suite that grows must not turn the gate red.
+          // Measured 2026-10-07: 57 files, 1213 tests. (playwright.config.ts:30 still
+          // claims "vitest already runs 1,030 tests in jsdom"; that comment is stale and
+          // is the justification for the second runner existing, so it is worth fixing.)
+          floor('test files', files, 57);
+          floor('tests run', total, 1213);
+          floor('tests passed', passed, 1213);
+          if (failed !== 0) { console.log(`FAIL  failed tests: ${failed}`); ok = false; }
+          else { console.log('ok    failed tests: 0'); }
+          if (r.success !== true) { console.log(`FAIL  reporter success flag: ${r.success}`); ok = false; }
+          else { console.log('ok    reporter success flag: true'); }
+          console.log('\nPOSITIVE CONTROLS: ' + (ok ? 'all pass' : 'FAILED'));
+          process.exit(ok ? 0 : 1);
+          JS
+          rc=$?
+          test "$rc" -eq 0 \
+            || { echo "::error::a positive control over the vitest results FAILED -- see the ok/FAIL list above"; exit 1; }
+
+      - name: Summary
+        if: always()
+        run: |
+          set -uo pipefail
+          L="${RUNNER_TEMP:-/tmp}"
+          {
+            echo "### web gates (Linux)"
+            echo
+            echo "Covered: \`npm run typecheck\` and \`npx vitest run --maxWorkers=2\`."
+            echo
+            echo "NOT covered, and NOT dead -- just not here:"
+            echo "- \`npm run check:contracts\` is a cargo gate (check-contracts.sh:28, :54, :55)."
+            echo "- \`cargo test\` / \`cargo clippy --all-targets\` need macOS: one ungated test"
+            echo "  reference at src-tauri/src/actions/appicon.rs:592 stops a Linux compile."
+            echo "- the browser tier needs a screenshot-policy ruling on a platform axis."
+            echo "- scripts/verify-gate.sh needs a GUI session; no runner can host it."
+            echo
+            if [ -f "$L/vitest-results.json" ]; then
+              echo "vitest:"
+              echo '```'
+              node -e 'const r=require(process.argv[1]);console.log(`files=${r.testResults.length} tests=${r.numTotalTests} passed=${r.numPassedTests} failed=${r.numFailedTests}`)' "$L/vitest-results.json" || true
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # The Gherkin suite in features/ (`npm run test:web`, scripts/tier1.sh): Playwright against
+  # the web harness. On macOS because its pixel baselines (features/**/__baselines__) were
+  # rendered there with `maxDiffPixels: 0`, and a Linux runner's fonts would fail them for a
+  # reason that is not the app. macOS minutes cost ten times Linux minutes on a private
+  # repository, so — like rust-gates.yml's macOS lane — this runs for the shipping branch,
+  # release tags and on demand, not on every push.
+  bdd:
+    name: BDD (Playwright, tier 1, macOS)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.ref == 'refs/heads/s-integrate' ||
+      github.ref == 'refs/heads/main' ||
+      startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Pin node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+
+      - name: Install Chromium
+        # playwright.config.ts names no browser, so the suite runs in Playwright's default.
+        run: npx playwright install chromium
+
+      - name: Tier 1
+        run: |
+          set -euo pipefail
+          npm run test:web 2>&1 | tee tier1.log
+
+      - name: POSITIVE CONTROL (scenarios ran, read as buckets)
+        if: always()
+        run: |
+          set -euo pipefail
+          # Read the buckets, never just the exit code: a collection error has printed
+          # "0 FAILED" before now, and one undefined step can zero every bucket. A non-zero
+          # `passed` is the proof that collection happened at all.
+          sed -n '/── Tier 1/,/^───/p' tier1.log | tee -a "$GITHUB_STEP_SUMMARY"
+          passed="$(sed -n 's/^ *\([0-9][0-9]*\)  passed — .*/\1/p' tier1.log | head -1)"
+          echo "passed: ${passed:-none}"
+          if [ -z "${passed}" ] || [ "${passed}" -lt 15 ]; then
+            echo "::error::tier 1 reported ${passed:-no} passing scenarios; expected 15 or more."
+            exit 1
+          fi
+
+      - name: Upload the run, on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bdd-tier1
+          path: |
+            tier1.log
+            tmp-tier1
+          retention-days: 7

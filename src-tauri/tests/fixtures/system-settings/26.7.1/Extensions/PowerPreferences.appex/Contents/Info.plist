@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.Battery-Settings.extension</string>
+	<key>CFBundleDisplayName</key>
+	<string>PowerPreferences</string>
+	<key>CFBundleName</key>
+	<string>PowerPreferences</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>EXAppExtensionAttributes</key>
+	<dict>
+		<key>EXExtensionPointIdentifier</key>
+		<string>com.apple.Settings.extension.ui</string>
+		<key>SettingsExtensionAttributes</key>
+		<dict>
+			<key>allowsXAppleSystemPreferencesURLScheme</key>
+			<true/>
+			<key>searchTermsFileName</key>
+			<string>PowerPreferences</string>
+			<key>representations</key>
+			<array>
+				<dict>
+					<key>predicate</key>
+					<string>powersource.battery != YES</string>
+					<key>sidebar-iconUTTypeIdentifier</key>
+					<string>com.apple.graphic-icon.energy</string>
+					<key>sidebar-name</key>
+					<string>ENERGY_SAVER_PREF_TITLE</string>
+					<key>sidebar-uuid</key>
+					<string>BatteryPreferences</string>
+				</dict>
+				<dict>
+					<key>predicate</key>
+					<string>powersource.battery == YES</string>
+					<key>sidebar-iconUTTypeIdentifier</key>
+					<string>com.apple.graphic-icon.battery</string>
+					<key>sidebar-name</key>
+					<string>BATTERY_PREF_TITLE</string>
+					<key>sidebar-uuid</key>
+					<string>BatteryPreferences</string>
+				</dict>
+			</array>
+			<key>hasPersonalities</key>
+			<true/>
+			<key>legacyBundleIdentifier</key>
+			<array>
+				<string>com.apple.preference.battery</string>
+				<string>com.apple.preferences.EnergySaverPrefPane</string>
+			</array>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,86 @@
+/* Snippet rows and the snippet sheets — the vault sheet's parts (`vault.css`) for the same kind of
+   thing; colours are the design system's tokens. */
+
+.dibs-hub-snippetrow .dibs-hub-snippetpreview {
+  margin-left: auto;
+  color: var(--dibs-fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 60%;
+}
+
+.dibs-hub-snippetrow[data-kind='none'] .dibs-hub-commandtitle {
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-snippetsheet-name {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-xs);
+  font-family: var(--dibs-font-mono, ui-monospace, monospace);
+}
+
+.dibs-hub-snippetsheet-name input,
+.dibs-hub-snippetsheet-question input,
+.dibs-hub-snippetsheet-body {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--dibs-pad-xs) var(--dibs-pad-sm);
+  border: 1px solid color-mix(in oklab, var(--dibs-fg-muted) 35%, transparent);
+  border-radius: 6px;
+  background: var(--dibs-surface);
+  color: var(--dibs-fg);
+  font: inherit;
+}
+
+.dibs-hub-snippetsheet-body {
+  margin-top: var(--dibs-pad-sm);
+  resize: vertical;
+  font-family: var(--dibs-font-mono, ui-monospace, monospace);
+}
+
+.dibs-hub-snippetsheet-question {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  margin-bottom: var(--dibs-pad-xs);
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-snippetsheet-problem {
+  margin: var(--dibs-pad-xs) 0 0;
+  color: var(--dibs-danger, var(--dibs-fg));
+}
+
+.dibs-hub-snippetsheet-problems {
+  margin: var(--dibs-pad-xs) 0 0;
+  padding-left: 1.2em;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-hub-snippetsheet-problems li[data-blocks] {
+  color: var(--dibs-danger, var(--dibs-fg));
+}
+
+.dibs-hub-snippetsheet-help,
+.dibs-hub-snippetsheet-hidden {
+  margin: var(--dibs-pad-xs) 0 0;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-hub-snippetsheet-preview {
+  max-height: 160px;
+  margin: var(--dibs-pad-sm) 0 0;
+  padding: var(--dibs-pad-xs) var(--dibs-pad-sm);
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--dibs-surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}

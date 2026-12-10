@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.Game-Controller-Settings.extension</string>
+	<key>CFBundleDisplayName</key>
+	<string>Game Controllers</string>
+	<key>CFBundleName</key>
+	<string>GameControllerMacSettings</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>EXAppExtensionAttributes</key>
+	<dict>
+		<key>EXExtensionPointIdentifier</key>
+		<string>com.apple.Settings.extension.ui</string>
+		<key>SettingsExtensionAttributes</key>
+		<dict>
+			<key>allowsXAppleSystemPreferencesURLScheme</key>
+			<true/>
+			<key>searchTermsFileName</key>
+			<string>GameController</string>
+			<key>representations</key>
+			<array>
+				<dict>
+					<key>predicate</key>
+					<string>showGCPrefsPane == YES</string>
+					<key>values_from_preferences</key>
+					<array>
+						<dict>
+							<key>domain</key>
+							<string>com.apple.GameController</string>
+							<key>key</key>
+							<string>showGCPrefsPane</string>
+						</dict>
+					</array>
+				</dict>
+				<dict>
+					<key>hidden</key>
+					<true/>
+					<key>predicate</key>
+					<string>showGCPrefsPane != YES</string>
+					<key>values_from_preferences</key>
+					<array>
+						<dict>
+							<key>domain</key>
+							<string>com.apple.GameController</string>
+							<key>key</key>
+							<string>showGCPrefsPane</string>
+						</dict>
+					</array>
+				</dict>
+			</array>
+			<key>providesAvailabilityCheck</key>
+			<true/>
+		</dict>
+	</dict>
+</dict>
+</plist>

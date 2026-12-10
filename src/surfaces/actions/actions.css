@@ -1,0 +1,313 @@
+/* The ⌘K panel.
+ *
+ * Every colour, radius and spacing value comes from tokens.css — nothing here
+ * hardcodes a colour, so light and dark both work without a second stylesheet.
+ * The row, list, footer, empty-state and kbd styles are the shared ones; this
+ * file adds only what is specific to acting on a clip. */
+
+/* The production shape: an overlay over the panel that raised it, rather than a
+ * fourth window (which would need a fourth SurfaceId, and SurfaceId is frozen). */
+.dibs-actions-root[data-variant='overlay'] {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: 20;
+  /* The one place a shadow is allowed inside a panel: the overlay has to read as
+   * floating above the list it covers, not as part of it. `--dibs-elevation` rides
+   * along rather than being replaced, so the overlay keeps the graded top edge every
+   * panel-sized surface has — a drop shadow says "above", the edge says "a surface". */
+  box-shadow:
+    var(--dibs-shadow-overlay),
+    var(--dibs-elevation);
+}
+
+/* ── The noun ─────────────────────────────────────────────────────────────
+ * Verb-object only works if the object stays visible. */
+.dibs-actions-noun {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  min-width: 0;
+  padding: var(--dibs-pad-sm) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+.dibs-actions-nounkind {
+  flex: 0 0 auto;
+  padding: 1px var(--dibs-space-sm);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-selected);
+  color: var(--dibs-fg);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-actions-noun[data-empty='true'] .dibs-actions-nounkind {
+  background: transparent;
+  border: var(--dibs-hairline) dashed var(--dibs-border);
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-actions-nountext {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+}
+
+/* ── The stack bar ────────────────────────────────────────────────────────
+ * Present only while a stack exists — its absence is how you know ⌘⇧V will do
+ * nothing. */
+.dibs-actions-stack {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad-xs) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  background: var(--dibs-surface);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-actions-stackphase {
+  flex: 0 0 auto;
+  padding: 1px var(--dibs-space-sm);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-accent);
+  color: var(--dibs-accent-fg);
+  font-weight: 600;
+}
+
+.dibs-actions-stacklabel {
+  flex: 0 0 auto;
+  color: var(--dibs-fg);
+}
+
+.dibs-actions-stackhint {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--dibs-fg-muted);
+}
+
+/* ── The confirmation step ────────────────────────────────────────────────
+ * A destructive verb is armed rather than run. This bar is the whole of the
+ * asking, so it has to read as a question at a glance: the danger colour on the
+ * left edge and on the verb, and the two keys that answer it on the right.
+ *
+ * Deliberately in the same place as the stack bar and shaped like it, because
+ * both are "the panel is in a state you should know about" — one visual idiom
+ * for one idea is what stops the panel accreting a look per feature. */
+.dibs-actions-confirm {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad-xs) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  border-left: var(--dibs-space-xs) solid var(--dibs-danger);
+  background: var(--dibs-surface);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-actions-confirmverb {
+  flex: 0 0 auto;
+  color: var(--dibs-danger);
+  font-weight: 600;
+}
+
+.dibs-actions-confirmnoun {
+  /* The one part allowed to shrink: the verb and the keys must stay whole,
+   * and a truncated app name is still recognisable. */
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg);
+}
+
+.dibs-actions-confirmhint {
+  flex: 1 0 auto;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+}
+
+/* ── Rows ─────────────────────────────────────────────────────────────────
+ * Two lines of information on one row's worth of height: the title carries the
+ * match, the subtitle carries the detail, and the subtitle is the part that is
+ * allowed to disappear. */
+.dibs-actions-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dibs-actions-subtitle {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+}
+
+/* The match. `--dibs-actions-hl-color` is set inline from `appearance.highlightColor`
+ * and falls back to the theme accent, so an unset preference is still legible
+ * in both themes. */
+.dibs-actions-hl {
+  background: transparent;
+  color: var(--dibs-actions-hl-color, var(--dibs-accent));
+  font-weight: 600;
+}
+
+/* A permission is information, not decoration: the host or path is what the
+ * user needs to see before pressing ↵. A step under `--dibs-text-sm` rather than a
+ * literal 10px, so it stays legible when the text dial is turned down. */
+.dibs-actions-needs {
+  font-family: var(--dibs-font-mono);
+  font-size: calc(var(--dibs-text-sm) - var(--dibs-hairline));
+}
+
+/* ── Footer and empty states ──────────────────────────────────────────────── */
+.dibs-actions-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dibs-pad-sm);
+}
+
+.dibs-actions-hints {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.dibs-actions-error {
+  color: var(--dibs-danger);
+}
+
+.dibs-actions-meta {
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+}
+
+/* The only control in the ⌘K panel's error state, so it is also the only thing the
+ * keyboard can land on there — and it had no hover or focus rule at all. */
+.dibs-actions-retry {
+  padding: var(--dibs-pad-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg);
+  font: inherit;
+  cursor: default;
+}
+
+.dibs-actions-retry:hover {
+  background: color-mix(in oklab, var(--dibs-fg) 8%, var(--dibs-surface));
+}
+
+/* ── Paste table as… ──────────────────────────────────────────────────────
+ * The converted table, before it is pasted. It takes the list's place in the
+ * overlay, so it fills what the list filled: the body grows, the footer holds
+ * the two keys that act. The text is monospaced because alignment is half of
+ * what a Markdown table or aligned columns *is*. */
+.dibs-actions-structure {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dibs-actions-structure-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad-sm) var(--dibs-pad) 0;
+}
+
+.dibs-actions-structure-title {
+  font-weight: 600;
+  color: var(--dibs-fg);
+}
+
+.dibs-actions-structure-shape {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-actions-structure-tabs {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dibs-space-xs);
+  padding: var(--dibs-pad-xs) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+.dibs-actions-structure-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dibs-space-xs);
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid transparent;
+  border-radius: var(--dibs-radius-md);
+  background: transparent;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+.dibs-actions-structure-tab[aria-selected='true'] {
+  border-color: var(--dibs-border);
+  background: var(--dibs-selected);
+  color: var(--dibs-fg);
+}
+
+.dibs-actions-structure-key {
+  font-family: var(--dibs-font-mono);
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-actions-structure-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--dibs-pad-sm) var(--dibs-pad);
+}
+
+.dibs-actions-structure-text {
+  margin: 0;
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg);
+  /* A wide table scrolls sideways rather than wrapping: a wrapped Markdown row is
+   * no longer a picture of the row. */
+  white-space: pre;
+  user-select: text;
+}
+
+/* A shortcut running on the clip: said, with its Stop (⌘.), until it gives back or is stopped. */
+.dibs-actions-running {
+  margin: 0;
+  padding: var(--dibs-space-sm) var(--dibs-space-md);
+  color: var(--dibs-fg-muted);
+}

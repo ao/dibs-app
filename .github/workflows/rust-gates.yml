@@ -1,0 +1,259 @@
+# Rust gates: `cargo test` and `cargo clippy`, on Linux.
+#
+# WHY THIS FILE EXISTS, AND WHY IT IS NOT IN web-gates.yml
+#
+# Until this landed, NO cargo step ran in CI at all. web-gates.yml runs typecheck and
+# vitest and nothing else, so 1392 lib tests, the sync engine's whole unit suite and
+# `clippy -D warnings` were gated by one laptop. The project's own history is a 74-commit
+# PR that merged with `Checks 0`.
+#
+# web-gates.yml:24-30 gave the reason a Linux cargo lane was impossible:
+#
+#     "What actually breaks a Linux build is ONE ungated test reference:
+#      `crate::platform::macos::MacBundles` at src-tauri/src/actions/appicon.rs:592,
+#      inside a `#[cfg(test)] mod tests` (declared :316) carrying no target_os gate."
+#
+# THAT IS STALE. The gate is present at appicon.rs:582 and the doc comment above it
+# (:577-581) explains why it is there, ending "142 of the sync domain's 147 acceptance
+# criteria are container-testable, and that is only true once the handful of tests that
+# need a Mac say so in the one place a build reads." So the blocker named there was
+# already fixed and nobody re-read the comment.
+#
+# A separate file rather than a job in web-gates.yml, because that file's long preamble
+# is a record of reasoning about the WEB gates and about what CI could not host. Appending
+# a cargo job there would require editing claims that are still true about everything
+# except this one.
+#
+# WHAT THIS DOES NOT DO: there is still no macOS job, and that is deliberate and
+# unchanged. web-gates.yml:31-34 gives the reason and it is not technical -- "the macOS
+# runner multiplier on a private repo is a spend decision a human owns". So the
+# macOS-only tests (the `#[cfg(target_os = "macos")]` ones, and the `#[ignore]`d native
+# ones that need a GUI session and an Accessibility grant) are still run only by hand.
+# This lane proves the portable 95% and says so rather than implying it proves everything.
+#
+# AND IT DOES NOT CACHE. src-tauri/Cargo.lock has 539 crates, so every run compiles them
+# from scratch. A cache action would fix that, but this repository pins third-party
+# actions to a SHA on purpose (web-gates.yml:99, :104) and inventing a SHA for one is
+# worse than paying the minutes. Adding a cache is a follow-up with a verified SHA, not a
+# guess. Linux runners bill at the 1x multiplier, which is why this is tolerable here and
+# would not be on macOS.
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  workflow_dispatch:
+# Matching web-gates.yml's reasoning verbatim rather than inventing a different one: branch
+# runs are what make a gate useful BEFORE a merge, which is the hole the 74-commit
+# `Checks 0` PR went through.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-gates-${{ github.ref }}
+  cancel-in-progress: true
+# cancel-in-progress matters more here than on the web lane: a full 539-crate compile is
+# minutes, so superseded pushes should not queue behind each other.
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: always
+  # Fail rather than hang if crates.io is slow, so a network stall reads as a network
+  # stall and not as a broken gate.
+  CARGO_NET_RETRY: '3'
+
+jobs:
+  rust:
+    name: rust gates (cargo test + clippy, linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the Tauri Linux system libraries
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          # These are the GTK/WebKit libraries the tauri crates' build scripts resolve
+          # through pkg-config. Measured: a cross-compile of this crate to
+          # x86_64-unknown-linux-gnu from macOS fails in exactly these -- glib-sys,
+          # gobject-sys, gdk-sys, gio-sys, pango-sys, cairo-sys-rs, gdk-pixbuf-sys,
+          # atk-sys -- each wanting a Linux sysroot. On a Linux runner they are present
+          # natively, which is the whole reason this lane works and a cross-compile does
+          # not.
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libxdo-dev \
+            libssl-dev \
+            build-essential \
+            pkg-config
+
+      - name: Pin the Rust toolchain
+        run: |
+          set -euo pipefail
+          # PINNED, and the reason is in web-gates.yml:41-43: this repo has no
+          # rust-toolchain.toml, src-tauri/Cargo.toml declares `rust-version = "1.82"`,
+          # and with `-D warnings` a NEWER stable turns the build red with no commit
+          # behind it. An unpinned `stable` would make a runner-image bump
+          # indistinguishable from a code regression.
+          #
+          # 1.99.0 is the author's local toolchain as of 2026-10-09 (rustc 1.99.0,
+          # b940084d7), so a red lane here means the code and not the version.
+          rustup toolchain install 1.99.0 --profile minimal --component clippy
+          rustup default 1.99.0
+          rustc -vV
+          cargo -vV
+
+      - name: cargo clippy --all-targets -- -D warnings
+        working-directory: src-tauri
+        run: |
+          set -euo pipefail
+          cargo clippy --all-targets -j 2 -- -D warnings
+
+      - name: cargo test
+        working-directory: src-tauri
+        run: |
+          set -euo pipefail
+          cargo test -j 2
+
+      - name: POSITIVE CONTROL for cargo test (the sync suite actually ran)
+        working-directory: src-tauri
+        run: |
+          set -euo pipefail
+          # A gate that compiles the crate but silently skips a module reads as green.
+          # `cargo test -- --list` enumerates what WOULD run, so this asserts the sync
+          # engine's unit tests are present in this target rather than trusting that a
+          # passing run covered them. The floor is deliberately below the real count
+          # (55+ merge tests at the commit that added this) so that adding tests does not
+          # break the control and deleting the module does.
+          merge_tests="$(cargo test --lib -- --list 2>/dev/null | grep -c '^sync::merge::' || true)"
+          echo "sync::merge tests enumerated: ${merge_tests}"
+          if [ "${merge_tests}" -lt 50 ]; then
+            echo "::error::only ${merge_tests} sync::merge tests were enumerated; expected 50 or more."
+            echo "Either the module stopped compiling into the test target, or it was renamed."
+            exit 1
+          fi
+
+      - name: POSITIVE CONTROL for clippy (it linted this crate, not just its deps)
+        working-directory: src-tauri
+        run: |
+          set -euo pipefail
+          # clippy exits 0 when it lints nothing, so a misconfigured step is
+          # indistinguishable from a clean one. Introduce a deliberate violation in a
+          # throwaway target and require clippy to CATCH it; then the green run above
+          # means something.
+          # clippy-driver absent is itself a failure worth reporting: it would mean the
+          # step above ran something that is not clippy.
+          command -v clippy-driver >/dev/null || {
+            echo "::error::clippy-driver is not on PATH, so the clippy step above did not run clippy."
+            exit 1
+          }
+
+          cat > /tmp/clippy_control.rs <<'RS'
+          fn main() {
+              let v: Vec<i32> = Vec::new();
+              // clippy::len_zero, a warn-by-default `style` lint that -D warnings escalates.
+              if v.len() == 0 {
+                  println!("empty");
+              }
+          }
+          RS
+
+          # The driver directly: no manifest and no dependency graph, so this control cannot
+          # be broken by anything about this crate. --emit=metadata so nothing is linked.
+          if clippy-driver --edition 2021 --emit=metadata -D warnings \
+               -o /tmp/clippy_control.meta /tmp/clippy_control.rs 2>/tmp/clippy_control.err; then
+            echo "::error::clippy accepted a known-bad file, so the clippy step above proves nothing."
+            cat /tmp/clippy_control.err
+            exit 1
+          fi
+
+          # Rejected for the RIGHT reason, not because the file would not parse.
+          if grep -q "len_zero" /tmp/clippy_control.err; then
+            echo "clippy caught the planted len_zero lint, so -D warnings above is load-bearing."
+          else
+            echo "::error::clippy rejected the control file, but not for the planted lint:"
+            cat /tmp/clippy_control.err
+            exit 1
+          fi
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Rust gates (linux)"
+            echo
+            echo "- \`cargo clippy --all-targets -- -D warnings\`, pinned to rustc 1.99.0."
+            echo "- \`cargo test\`, with a positive control asserting the sync suite was enumerated."
+            echo
+            echo "**Not covered here, and not by anything else automated:**"
+            echo "- macOS-only tests (\`#[cfg(target_os = \"macos\")]\`) -- no macOS job; the"
+            echo "  runner multiplier on a private repo is a spend decision a human owns."
+            echo "- The \`#[ignore]\`d native tests, which need a GUI session and an"
+            echo "  Accessibility grant."
+            echo "- The two-device container gate: all four of its tests are \`#[ignore]\`d and"
+            echo "  env-driven, so a local or single-runner \`cargo test\` reports 0 passed for"
+            echo "  that target. Running it needs two containers and a shared volume."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # The other half of "what runs where". The Linux lane above compiles the AppKit platform layer
+  # out (`#[cfg(target_os = "macos")]` — 55 tests in src-tauri/src/platform/macos alone), so a
+  # green Linux run says nothing about the code that touches the pasteboard, the panel, the
+  # hotkeys or paste-back. macOS minutes cost ten times Linux minutes on a private repository,
+  # so this lane runs for the shipping branch, release tags and on demand — not on every push.
+  # Windows has no lane because Windows has no implementation of `src-tauri/src/platform`'s
+  # traits yet; a lane that compiled the fake would only say the fake compiles.
+  rust-macos:
+    name: rust gates (cargo test + clippy, macOS)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.ref == 'refs/heads/s-integrate' ||
+      github.ref == 'refs/heads/main' ||
+      startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Pin the Rust toolchain
+        run: |
+          set -euo pipefail
+          # The same pin as the Linux lane, for the same reason.
+          rustup toolchain install 1.99.0 --profile minimal --component clippy
+          rustup default 1.99.0
+          rustc -vV
+
+      - name: cargo clippy --all-targets -- -D warnings
+        working-directory: src-tauri
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: cargo test
+        working-directory: src-tauri
+        run: cargo test
+
+      - name: POSITIVE CONTROL (the macOS platform layer's tests actually ran)
+        working-directory: src-tauri
+        run: |
+          set -euo pipefail
+          # The point of this lane is the code Linux compiles out, so assert it is here. The
+          # floor sits below the real count (55 at the commit that added this) so adding
+          # tests does not break it and losing the module does.
+          n="$(cargo test --lib -- --list 2>/dev/null | grep -c '^platform::macos::' || true)"
+          echo "platform::macos tests enumerated: ${n}"
+          if [ "${n}" -lt 40 ]; then
+            echo "::error::only ${n} platform::macos tests were enumerated; expected 40 or more."
+            exit 1
+          fi

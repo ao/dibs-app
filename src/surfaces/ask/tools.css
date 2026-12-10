@@ -1,0 +1,225 @@
+/* Tool cards, @-chips and citations — an Ask that knows you (next, G3).
+ * In a file of its own so `ask.css` stays the surface's; the same design tokens throughout. */
+
+/* ── Tool cards ──────────────────────────────────────────────────────── */
+
+.ask-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-space-xxs);
+  margin: 0 0 var(--dibs-pad-sm);
+}
+
+.ask-tool {
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  font-size: var(--dibs-text-sm);
+}
+
+.ask-tool-line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--dibs-pad-xs);
+  width: 100%;
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: 0;
+  background: transparent;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.ask-tool-line:disabled { color: var(--dibs-fg-muted); opacity: 1; }
+.ask-tool-line:focus-visible { box-shadow: var(--dibs-focus-inset); outline: none; }
+
+.ask-tool-glyph { color: var(--dibs-accent); font-variant-numeric: tabular-nums; }
+.ask-tool-summary { color: var(--dibs-fg); }
+.ask-tool-outcome { color: var(--dibs-fg-muted); }
+.ask-tool-outcome::before { content: '— '; }
+.ask-tool-more { margin-left: auto; }
+
+.ask-tool[data-phase='failed'] .ask-tool-outcome,
+.ask-tool[data-phase='declined'] .ask-tool-outcome { color: var(--dibs-danger); }
+
+.ask-tool-spinner {
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: auto;
+  border: var(--dibs-hairline) solid var(--dibs-fg-muted);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: ask-tool-spin 0.9s linear infinite;
+}
+
+@keyframes ask-tool-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-tool-spinner { animation: none; }
+}
+
+.ask-tool-items {
+  margin: 0;
+  padding: 0 var(--dibs-pad-sm) var(--dibs-space-xs) calc(var(--dibs-pad-sm) + 1.2em);
+  list-style: none;
+}
+
+.ask-tool-item { padding: var(--dibs-space-xxs) 0; }
+
+.ask-tool-item-open {
+  display: inline-flex;
+  gap: var(--dibs-pad-xs);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ask-tool-item-open:hover .ask-tool-item-label,
+.ask-tool-item-open:focus-visible .ask-tool-item-label { text-decoration: underline; }
+
+.ask-tool-item-label { color: var(--dibs-fg); }
+.ask-tool-item-detail { color: var(--dibs-fg-muted); }
+
+/* An ask-first call: the one card that asks the user for something, so it stands out. */
+.ask-tool-approval {
+  padding: var(--dibs-pad-sm);
+  border-color: var(--dibs-accent);
+}
+
+.ask-tool-approval-head { display: flex; align-items: baseline; gap: var(--dibs-pad-xs); }
+.ask-tool-ask { font-weight: 600; }
+
+.ask-tool-preview {
+  max-height: 10em;
+  margin: var(--dibs-pad-xs) 0 0;
+  padding: var(--dibs-pad-sm);
+  overflow: auto;
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--ask-tint);
+  color: var(--dibs-fg);
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.ask-tool-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-xs);
+  margin-top: var(--dibs-pad-xs);
+}
+
+.ask-tool-allow,
+.ask-tool-deny {
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg);
+  font: inherit;
+  cursor: default;
+}
+
+.ask-tool-allow { border-color: var(--dibs-accent); color: var(--dibs-accent); font-weight: 600; }
+.ask-tool-allow:focus-visible,
+.ask-tool-deny:focus-visible { box-shadow: var(--dibs-focus-inset); outline: none; }
+.ask-tool-deny:hover,
+.ask-tool-deny:focus-visible { color: var(--dibs-danger); }
+.ask-tool-note { color: var(--dibs-fg-muted); }
+
+/* ── Citations ───────────────────────────────────────────────────────── */
+
+.ask-md-cite {
+  padding: 0 var(--dibs-space-xxs);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--ask-tint);
+  color: var(--dibs-accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ask-md-cite:hover,
+.ask-md-cite:focus-visible { text-decoration: underline; outline: none; }
+.ask-md-cite[data-cite='vault']::before { content: '[['; opacity: 0.5; }
+.ask-md-cite[data-cite='vault']::after { content: ']]'; opacity: 0.5; }
+
+/* ── @-chips ─────────────────────────────────────────────────────────── */
+
+.ask-attachments {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dibs-pad-xs);
+  padding: var(--dibs-pad-sm) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  background: var(--ask-tint);
+}
+
+.ask-attachment { display: inline-flex; align-items: baseline; gap: var(--dibs-space-xxs); }
+.ask-attachment-kind { color: var(--dibs-accent); }
+
+.ask-mention-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dibs-pad-xs);
+}
+
+.ask-mention-error { color: var(--dibs-danger); font-size: var(--dibs-text-sm); }
+
+.ask-turn-attachments { color: var(--dibs-fg-muted); font-size: var(--dibs-text-sm); }
+
+/* ⌘M: what a full OpenAI model costs beside its mini (`costNote`). */
+.ask-model-note { display: block; color: var(--dibs-fg-muted); font-size: var(--dibs-text-sm); }
+
+/* ── Opening a link from an answer (`LinkConfirm`) ───────────────────── */
+
+.ask-link-confirm { padding: var(--dibs-pad); }
+.ask-link-confirm:focus { outline: none; }
+.ask-link-title { font-weight: 600; margin-bottom: var(--dibs-pad-xs); }
+.ask-link-url {
+  margin: 0 0 var(--dibs-pad-xs);
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+  word-break: break-all;
+  user-select: text;
+}
+.ask-link-url strong { color: var(--dibs-fg); }
+
+/* ── The once-only offer to turn look-ups on (`LookupOffer`) ─────────── */
+
+.ask-lookup-offer {
+  flex: 0 0 auto;
+  padding: var(--dibs-pad-sm) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  background: var(--ask-tint);
+  font-size: var(--dibs-text-sm);
+}
+.ask-lookup-text { margin: 0; color: var(--dibs-fg); }
+
+/* What a card's call sent to the provider. */
+.ask-tool-sent {
+  display: flex;
+  align-items: baseline;
+  gap: var(--dibs-pad-xs);
+  padding: 0 var(--dibs-pad-sm) var(--dibs-space-xs) calc(var(--dibs-pad-sm) + 1.2em);
+  color: var(--dibs-fg-muted);
+}
+.ask-tool-sent-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dibs-accent);
+  font: inherit;
+  cursor: pointer;
+}
+.ask-tool-sent-toggle:focus-visible { text-decoration: underline; outline: none; }
+.ask-tool-sent + .ask-tool-preview { margin: 0 var(--dibs-pad-sm) var(--dibs-space-xs); }

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>General_Main</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Joining a Wi‑Fi network</string>
+				<key>index</key>
+				<string>AirPort, other networks, known networks, networks, connect</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Wi‑Fi</string>
+				<key>index</key>
+				<string>wireless, 802.11, wifi, wi-fi, turn wi‑fi on, turn wi‑fi off, auto-join networks</string>
+			</dict>
+		</array>
+	</dict>
+	<key>General_Details</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Current network details</string>
+				<key>index</key>
+				<string>IP tracking, WPA, internet, auto-join, low data, low-data, limit tracking</string>
+			</dict>
+		</array>
+	</dict>
+	<key>General_Join</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Ask to join networks</string>
+				<key>index</key>
+				<string>ask to join networks, networks</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Ask to join hotspots</string>
+				<key>index</key>
+				<string>ask to join hotspots, hotspot</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

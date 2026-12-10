@@ -1,0 +1,85 @@
+/* Board rows and the board sheets. The sheet's parts mirror the vault sheet's (`vault.css`) so the
+   two pickers read as one kind of thing; colours are the design system's tokens. */
+
+.dibs-hub-boardrow .dibs-hub-boardcount {
+  margin-left: var(--dibs-pad-sm);
+  color: var(--dibs-fg-muted);
+  white-space: nowrap;
+}
+
+.dibs-hub-boardrow .dibs-hub-boardpreview {
+  margin-left: auto;
+  color: var(--dibs-fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 45%;
+}
+
+.dibs-hub-boardrow[data-kind='empty'] .dibs-hub-commandtitle,
+.dibs-hub-boardrow[data-kind='none'] .dibs-hub-commandtitle {
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-boardsheet-field {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--dibs-pad-xs) var(--dibs-pad-sm);
+  border: 1px solid color-mix(in oklab, var(--dibs-fg-muted) 35%, transparent);
+  border-radius: 6px;
+  background: var(--dibs-surface);
+  color: var(--dibs-fg);
+  font: inherit;
+}
+
+.dibs-hub-boardsheet-list {
+  list-style: none;
+  margin: var(--dibs-pad-sm) 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.dibs-hub-boardsheet-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad-xs) var(--dibs-pad-sm);
+  border-radius: 6px;
+  cursor: default;
+}
+
+.dibs-hub-boardsheet-list li[aria-selected='true'] {
+  background: var(--dibs-accent, var(--dibs-surface));
+  color: var(--dibs-accent-fg, var(--dibs-fg));
+}
+
+.dibs-hub-boardsheet-list li[aria-disabled='true'] {
+  opacity: 0.5;
+}
+
+.dibs-hub-boardsheet-on {
+  margin-left: auto;
+}
+
+.dibs-hub-boardsheet-problem {
+  margin: var(--dibs-pad-xs) 0 0;
+  color: var(--dibs-danger, var(--dibs-fg));
+}
+
+/* "Boards › <name>": a board's name is up to 64 characters, and the chip is `flex: 0 0 auto`
+   (`clipboard.css`), so a long one pushed the search field to nothing at the panel's 420-point
+   minimum (bug hunt 040 #17). This chip alone may shrink, to at most half the field's row, and its
+   label ends in an ellipsis; the whole name is in its tooltip and its accessible name. */
+.dibs-hub-scopechip[data-scope='boards'] {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 50%;
+}
+
+.dibs-hub-scopechip[data-scope='boards'] .dibs-hub-scopelabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

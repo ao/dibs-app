@@ -1,0 +1,9 @@
+{"event":"main","wallMs":1762264000180.5,"pid":4242}
+{"event":"storeOpened","wallMs":1762264000260.25,"pid":4242}
+{"event":"ready","wallMs":1762264000410,"pid":4242}
+{"event":"shownPainted","wallMs":1762264012100,"pid":4242,"pageMs":11849}
+{"event":"listPainted","wallMs":1762264012105,"pid":4242,"pageMs":11850.5,"rows":200}
+{"event":"keystrokePainted","wallMs":1762264013090,"pid":4242,"typedAt":12745,"paintedAt":12830,"queryLength":1,"rows":200}
+{"event":"keystrokePainted","wallMs":1762264013480,"pid":4242,"typedAt":13145,"paintedAt":13220,"queryLength":2,"rows":200}
+{"event":"keystrokePainted","wallMs":1762264013870,"pid":4242,"typedAt":13545,"paintedAt":13610,"queryLength":3,"rows":180}
+{"event":"keystrokePainted","wallMs":1762264016095,"pid":4242,"typedAt":15746,"paintedAt":15834,"queryLength":1,"rows":200}

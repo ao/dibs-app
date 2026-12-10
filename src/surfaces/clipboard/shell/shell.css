@@ -1,0 +1,360 @@
+/*
+ * The `!` scope. Built from the panel's own tokens and row classes, so it reads as part of the
+ * window; the only new colours are the risk tones, mixed from the existing danger and accent.
+ */
+
+.dibs-hub-shell {
+  min-width: 0;
+}
+
+.dibs-hub-shellrow {
+  font-family: var(--dibs-font);
+}
+
+.dibs-hub-shellline {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-space-md);
+  min-width: 0;
+  width: 100%;
+}
+
+.dibs-hub-shellglyph {
+  font-family: var(--dibs-font-mono);
+  flex: 0 0 auto;
+}
+
+.dibs-hub-shellglyph[data-exit='ok'] {
+  color: color-mix(in oklab, rgb(22 163 74) 85%, var(--dibs-fg));
+}
+
+.dibs-hub-shellglyph[data-exit='failed'],
+.dibs-hub-shellglyph[data-exit='timedOut'],
+.dibs-hub-shellglyph[data-exit='stopped'],
+[data-exit='failed'],
+[data-exit='timedOut'] {
+  color: var(--dibs-danger);
+}
+
+.dibs-hub-shellspin {
+  animation: dibs-hub-shellspin 1s linear infinite;
+  display: inline-block;
+}
+
+@keyframes dibs-hub-shellspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dibs-hub-shellspin {
+    animation: none;
+  }
+}
+
+.dibs-hub-shellcmd {
+  font-family: var(--dibs-font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.dibs-hub-shellprose {
+  font-family: var(--dibs-font);
+}
+
+.dibs-hub-shellfirst {
+  color: var(--dibs-fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 0;
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-hub-shellmeta {
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+  white-space: nowrap;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.dibs-hub-shellalias {
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+  padding: 0 var(--dibs-space-xs);
+  border-radius: var(--dibs-radius-xs);
+  background: var(--dibs-selected);
+  flex: 0 0 auto;
+}
+
+.dibs-hub-shellrisk {
+  font-size: var(--dibs-text-sm);
+  padding: 0 var(--dibs-space-sm);
+  border-radius: var(--dibs-radius-pill);
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.dibs-hub-shellrisk[data-risk='lure'] {
+  background: var(--dibs-danger);
+  color: rgb(255 255 255);
+}
+
+.dibs-hub-shellrisk[data-risk='destructive'] {
+  background: color-mix(in oklab, rgb(217 119 6) 22%, transparent);
+  color: color-mix(in oklab, rgb(180 83 9) 90%, var(--dibs-fg));
+}
+
+.dibs-hub-shellrisk[data-risk='interactive'] {
+  background: var(--dibs-selected);
+  color: var(--dibs-accent);
+}
+
+.dibs-hub-shellpane .dibs-hub-shelldetail {
+  position: relative;
+  overflow: auto;
+  padding: var(--dibs-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-space-md);
+}
+
+.dibs-hub-shellvisible,
+.dibs-hub-shellout,
+.dibs-hub-shellanswer {
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+.dibs-hub-shellvisible {
+  padding: var(--dibs-space-md);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+.dibs-hub-shellmark {
+  color: var(--dibs-accent);
+  opacity: 0.85;
+}
+
+.dibs-hub-shellmark[data-hidden] {
+  color: rgb(255 255 255);
+  background: var(--dibs-danger);
+  border-radius: var(--dibs-radius-glyph);
+  padding: 0 2px;
+  font-size: 0.85em;
+}
+
+.dibs-hub-shellout {
+  max-height: none;
+}
+
+.dibs-hub-shellstderr {
+  color: color-mix(in oklab, var(--dibs-danger) 75%, var(--dibs-fg));
+}
+
+.dibs-hub-shellnote,
+.dibs-hub-shellstatus {
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+  margin: 0;
+}
+
+.dibs-hub-shellwarn {
+  color: var(--dibs-danger);
+  font-size: var(--dibs-text-sm);
+  margin: 0;
+}
+
+.dibs-hub-shellreasons {
+  margin: 0;
+  padding-left: var(--dibs-space-xxl);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-hub-shellreasons[data-risk='lure'] {
+  color: var(--dibs-danger);
+  font-weight: 600;
+}
+
+.dibs-hub-shellreasons[data-risk='destructive'] {
+  color: color-mix(in oklab, rgb(180 83 9) 90%, var(--dibs-fg));
+}
+
+.dibs-hub-shellarmed {
+  padding: var(--dibs-space-md);
+  border-radius: var(--dibs-radius-sm);
+  font-size: var(--dibs-text-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  background: var(--dibs-selected);
+}
+
+.dibs-hub-shellarmed[data-risk='lure'] {
+  border-color: var(--dibs-danger);
+  background: color-mix(in oklab, var(--dibs-danger) 12%, transparent);
+}
+
+.dibs-hub-shellreasons[data-risk='opaque'] {
+  color: color-mix(in oklab, rgb(180 83 9) 90%, var(--dibs-fg));
+}
+
+/* How long the command is, under it: padding past the edge cannot go unremarked. */
+.dibs-hub-shellfacts {
+  margin: 0;
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+}
+
+/* Text it would run that is not in the field — above the command, in full. */
+.dibs-hub-shellunseen section {
+  margin: 0 0 var(--dibs-space-md);
+  padding: var(--dibs-space-md);
+  border-radius: var(--dibs-radius-sm);
+  border: var(--dibs-hairline) solid var(--dibs-danger);
+}
+
+.dibs-hub-shellunseen .dibs-hub-shellvisible {
+  max-height: none;
+}
+
+.dibs-hub-shellenable h3 {
+  margin: 0 0 var(--dibs-space-md);
+  font-size: var(--dibs-text-lg);
+}
+
+/* "Turn on shell commands…" and the way to Settings, under the notice that says they are off. */
+.dibs-hub-shellenable-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad);
+  margin-top: var(--dibs-pad-sm);
+}
+
+.dibs-hub-shellenable-on {
+  font: inherit;
+  color: var(--dibs-accent-fg);
+  background: var(--dibs-accent);
+  border: none;
+  border-radius: var(--dibs-radius-md);
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  cursor: default;
+}
+
+.dibs-hub-shellenable-settings {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--dibs-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.dibs-hub-shellenable-settings:hover {
+  text-decoration: underline;
+}
+
+.dibs-hub-shellenable p {
+  margin: 0 0 var(--dibs-space-md);
+}
+
+.dibs-hub-shellthread {
+  margin: 0;
+  padding-left: var(--dibs-space-xxl);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-hub-shellthread li[data-current] {
+  font-weight: 600;
+}
+
+.dibs-hub-shellask {
+  padding: var(--dibs-space-md);
+  border-radius: var(--dibs-radius-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+.dibs-hub-shellask h4 {
+  margin: 0 0 var(--dibs-space-sm);
+  font-size: var(--dibs-text);
+}
+
+.dibs-hub-shellmenu {
+  position: absolute;
+  right: var(--dibs-pad);
+  top: var(--dibs-pad);
+  min-width: 260px;
+  padding: var(--dibs-space-xs);
+  border-radius: var(--dibs-radius);
+  background: var(--dibs-bg);
+  backdrop-filter: var(--dibs-vibrancy);
+  box-shadow: var(--dibs-shadow-overlay);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  z-index: 20;
+}
+
+.dibs-hub-shellmenu-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--dibs-space-xl);
+  padding: var(--dibs-space-sm) var(--dibs-space-md);
+  border-radius: var(--dibs-radius-sm);
+  cursor: default;
+}
+
+.dibs-hub-shellmenu-item[aria-selected='true'] {
+  background: var(--dibs-selected);
+}
+
+.dibs-hub-shellmenu-item[data-destructive] {
+  color: var(--dibs-danger);
+}
+
+.dibs-hub-shell-empty,
+.dibs-hub-shell-error {
+  padding: var(--dibs-pad);
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-shell-error {
+  color: var(--dibs-danger);
+}
+
+/* The scope chip itself is `clipboard.css`'s (design G8): one look for every chip, Shell's
+ * included. These two sit beside it. */
+.dibs-hub-stdinchip,
+.dibs-hub-cwdchip {
+  flex: 0 0 auto;
+  font-size: var(--dibs-text-sm);
+  padding: 0 var(--dibs-space-sm);
+  border-radius: var(--dibs-radius-pill);
+  white-space: nowrap;
+  line-height: 1.6;
+}
+
+.dibs-hub-stdinchip {
+  font-family: var(--dibs-font-mono);
+  background: var(--dibs-selected);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dibs-hub-cwdchip {
+  font-family: var(--dibs-font-mono);
+  color: var(--dibs-fg-muted);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

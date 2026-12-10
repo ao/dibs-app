@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>en</key>
+	<dict>
+		<key>ACCESSIBILITY</key>
+		<string>Accessibility</string>
+		<key>ALL_FILES</key>
+		<string>Full Disk Access</string>
+		<key>APPLICATION_BUNDLES</key>
+		<string>App Management</string>
+		<key>AUTOMATION</key>
+		<string>Automation</string>
+		<key>LISTEN_EVENT</key>
+		<string>Input Monitoring</string>
+		<key>SCREEN_CAPTURE</key>
+		<string>Screen Recording</string>
+	</dict>
+	<key>de</key>
+	<dict>
+		<key>ACCESSIBILITY</key>
+		<string>Bedienungshilfen</string>
+		<key>ALL_FILES</key>
+		<string>Festplattenvollzugriff</string>
+		<key>APPLICATION_BUNDLES</key>
+		<string>App-Verwaltung</string>
+		<key>AUTOMATION</key>
+		<string>Automation</string>
+		<key>LISTEN_EVENT</key>
+		<string>Eingabeüberwachung</string>
+		<key>SCREEN_CAPTURE</key>
+		<string>Bildschirmaufnahme</string>
+	</dict>
+</dict>
+</plist>

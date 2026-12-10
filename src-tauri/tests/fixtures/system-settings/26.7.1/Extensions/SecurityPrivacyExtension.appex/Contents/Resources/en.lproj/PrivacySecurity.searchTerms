@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Privacy_AllFiles</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Allow applications to access all user files</string>
+				<key>index</key>
+				<string>files, full disk access, complete, full, disk</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_ScreenCapture</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Allow applications to record your screen</string>
+				<key>index</key>
+				<string>screen, record, share, video, broadcast, capture, privacy</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_Automation</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Allow applications to automate your Mac</string>
+				<key>index</key>
+				<string>control, other apps, app, automation, privacy</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_Accessibility</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Allow assistive applications to control the computer</string>
+				<key>index</key>
+				<string>Universal, access, accessibility, disabled, impaired, assistive, assistive control, mobility, wheelchair, input, control</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_ListenEvent</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Allow applications to monitor keyboard input</string>
+				<key>index</key>
+				<string>listen, privacy, keyboard, key, type, write, input, monitoring</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_SystemServices</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>System services can access your location</string>
+				<key>index</key>
+				<string>location, service, time, zone, access, ads, find my mac, home, homekit, spotlight, privacy, system services, location based alerts, suggestions, location based suggestions, significant locations &amp; routes, setting time zone, time zone and system customization, time zone, system customization, show location icon in Control Center, allow system services to determine your location, networking, networking and wireless, wireless</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_AppBundles</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Allow applications to update or delete other apps</string>
+				<key>index</key>
+				<string>Apps, app management, management</string>
+			</dict>
+		</array>
+	</dict>
+	<key>FileVault</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>FileVault</string>
+				<key>index</key>
+				<string>disk, encrypt, encrypted, encrypting, encryption, file vault, filevault, recovery, key, crypt, decrypt</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

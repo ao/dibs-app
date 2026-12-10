@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>startupItemsPref</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Bei der Anmeldung öffnen</string>
+				<key>index</key>
+				<string>automatisch, automatisieren, Login, anmelden, anmelden bei, anmelden in, starten, automatisiert, automatisieren, Automatisierung, Apps, Applikationen, Programme, Objekte, starten, Start, Programmstart, Log-in, Anmeldung, einloggen</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>App-Hintergrundaktivitäten</string>
+				<key>index</key>
+				<string>Apps, Applikationen, Programme, Aufgaben, Objekte, Aktivität, laufen, läuft, ausgeführt, in Betrieb, laufender Betrieb, blockieren, nicht erlauben, deaktivieren, verhindern, Login, anmelden, anmelden bei, anmelden in, starten, starten, Start, Programmstart, Log-in, Anmeldung, einloggen, starten, öffnen, Daemon, Agent, Dæmon</string>
+			</dict>
+		</array>
+	</dict>
+	<key>ExtensionItems</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Erweiterungen</string>
+				<key>index</key>
+				<string>Erweiterungen</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Aktionen</string>
+				<key>index</key>
+				<string>markieren, Markierung</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

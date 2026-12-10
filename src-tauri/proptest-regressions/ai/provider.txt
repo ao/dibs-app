@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 0d3d6f81e4eef1524895622b5273143c8b72a63f9589f8355685741a291c92f6 # shrinks to user = "a", secret = "A00AAa", host = "a:443", path = "", query = "a=00000A"

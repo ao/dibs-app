@@ -1,0 +1,230 @@
+[
+  {
+    "id": "app.safari",
+    "title": "Safari",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1.84,
+    "reason": "Safari",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.visual-studio-code",
+    "title": "Visual Studio Code",
+    "keywords": [
+      "Code"
+    ],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1.71,
+    "reason": "Visual Studio Code",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.slack",
+    "title": "Slack",
+    "keywords": [
+      "Slack Beta"
+    ],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1.52,
+    "reason": "Slack",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.terminal",
+    "title": "Terminal",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1.4,
+    "reason": "Terminal",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.figma",
+    "title": "Figma",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1.22,
+    "reason": "Figma",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.obsidian",
+    "title": "Obsidian",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1.18,
+    "reason": "Obsidian",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.calendar",
+    "title": "Calendar",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1.12,
+    "reason": "Calendar",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.mail",
+    "title": "Mail",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1.09,
+    "reason": "Mail",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.notes",
+    "title": "Notes",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1.05,
+    "reason": "Notes",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.calculator",
+    "title": "Calculator",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1,
+    "reason": "Calculator",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.cap",
+    "title": "Cap",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1,
+    "reason": "Cap",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.finder",
+    "title": "Finder",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1,
+    "reason": "Finder",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.sublime-text",
+    "title": "Sublime Text",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1,
+    "reason": "Sublime Text",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.system-settings",
+    "title": "System Settings",
+    "keywords": [],
+    "icon": "app",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "discovered",
+    "tier": "matched",
+    "score": 1,
+    "reason": "System Settings",
+    "appliesToKinds": []
+  }
+]

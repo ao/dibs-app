@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Dibs's app icon: the menu bar's D tile (src-tauri/src/tray_icon.rs) in colour — the owner's pick of
+       2026-12-07, so Finder and the menu bar show one mark. The D is the menu bar icon's geometry scaled
+       from its 22-unit grid (tile 17 units = 1024 here, so 1 unit = 60.24): stem, bars and bowl as the
+       centre line of one stroke with round joins. The tile is placed on the macOS icon grid — an
+       824-pixel rounded square centred on a 1024 canvas, the system corner radius rather than the menu bar glyph's rounder one, with a soft shadow — so it sits at the same
+       size as the icons around it. Regenerate the bundle's icons from this file
+       (src-tauri/icons/source/README.md). -->
+  <defs>
+    <filter id="drop" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity="0.30"/>
+    </filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="0.55" stop-color="#172554"/>
+      <stop offset="1" stop-color="#1e40af"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.28" cy="0.18" r="0.75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g transform="translate(100 100) scale(0.8046875)" filter="url(#drop)">
+    <rect width="1024" height="1024" rx="230" fill="url(#bg)"/>
+    <rect width="1024" height="1024" rx="230" fill="url(#sheen)"/>
+    <!-- The D: stem x 301, bars at y 247 and 777, bowl centre (476, 512) radius 265, stroke 139. -->
+    <path d="M301 247 H476 A265 265 0 0 1 476 777 H301 Z" fill="none" stroke="url(#ink)" stroke-width="139"
+          stroke-linejoin="round" filter="url(#lift)"/>
+  </g>
+</svg>

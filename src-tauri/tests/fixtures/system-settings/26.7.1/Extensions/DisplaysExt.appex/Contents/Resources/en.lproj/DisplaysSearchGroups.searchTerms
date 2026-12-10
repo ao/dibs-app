@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>displaysSection</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Display Settings</string>
+				<key>index</key>
+				<string>AirPlay, displays, mirror, mirrored, mirroring, monitors, screens, sidecar</string>
+			</dict>
+		</array>
+	</dict>
+	<key>nightShiftSection</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Night Shift options</string>
+				<key>index</key>
+				<string>night, shift, night shift, warm, warm color, spectrum, sleep, temperature, sunset, sunrise</string>
+			</dict>
+		</array>
+	</dict>
+	<key>ambienceSection</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Display Brightness</string>
+				<key>index</key>
+				<string>adjusting, adjustments, ambient light, automatically adjust brightness, brighten, darken, dimming, lighten</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>True Tone</string>
+				<key>index</key>
+				<string>ambient light, automatically adjust, brighten, darken, lighten, white balance</string>
+			</dict>
+		</array>
+	</dict>
+	<key>resolutionSection</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Screen Resolution</string>
+				<key>index</key>
+				<string>default resolution, pixels, height, scaled resolution, width</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Display Options</string>
+				<key>index</key>
+				<string>extend display, mirror, mirrored, mirroring</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

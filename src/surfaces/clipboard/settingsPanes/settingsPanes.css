@@ -1,0 +1,6 @@
+/* A System Settings row (`SettingsPaneRowBody`): an application row's shape. The matched keyword
+ * reads as an alias does — muted, beside the title — and in quotes, because it is a word the user
+ * typed rather than another name for the row. */
+.dibs-hub-panerow .dibs-hub-panematched {
+  font-style: normal;
+}

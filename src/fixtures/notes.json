@@ -1,0 +1,66 @@
+{
+  "declaredIn": "40-validation/fixture-contract.md §6.1-6.4 and §6.5-6.6",
+  "orderedBy": "pinned DESC, updated_at DESC, id DESC",
+  "seeded": [
+    "NOTE-RANK-SCRATCH",
+    "NOTE-RANK-STANDUP",
+    "NOTE-RANK-SHOPPING",
+    "NOTE-RANK-RUNBOOK"
+  ],
+  "notes": [
+    {
+      "id": "NOTE-RANK-SCRATCH",
+      "title": "Pinned scratch",
+      "body": "deploy",
+      "createdAt": "2026-07-15T09:12:00.000Z",
+      "updatedAt": "2026-08-01T00:00:00.000Z",
+      "pinned": true,
+      "pinAlias": null
+    },
+    {
+      "id": "NOTE-RANK-STANDUP",
+      "title": "Standup",
+      "body": "Yesterday: the ranking spike. Today: the ordering review. Blocked on nothing.",
+      "createdAt": "2026-09-19T08:55:00.000Z",
+      "updatedAt": "2026-09-22T00:00:00.000Z",
+      "pinned": false,
+      "pinAlias": null
+    },
+    {
+      "id": "NOTE-RANK-SHOPPING",
+      "title": "Shopping",
+      "body": "milk, bread, and a note to deploy nothing",
+      "createdAt": "2026-09-18T17:02:00.000Z",
+      "updatedAt": "2026-09-21T00:00:00.000Z",
+      "pinned": false,
+      "pinAlias": null
+    },
+    {
+      "id": "NOTE-RANK-TIE-NEW",
+      "title": "Tie",
+      "body": "the newer of the two, and it says deploy once",
+      "createdAt": "2026-09-10T11:58:00.000Z",
+      "updatedAt": "2026-09-10T12:00:01.000Z",
+      "pinned": false,
+      "pinAlias": null
+    },
+    {
+      "id": "NOTE-RANK-TIE-OLD",
+      "title": "Tie",
+      "body": "the older of the two, and it says deploy once",
+      "createdAt": "2026-09-10T11:57:00.000Z",
+      "updatedAt": "2026-09-10T12:00:00.000Z",
+      "pinned": false,
+      "pinAlias": null
+    },
+    {
+      "id": "NOTE-RANK-RUNBOOK",
+      "title": "Deploy runbook",
+      "body": "Tag the release, then deploy to staging and watch the logs. Then deploy to production. Never deploy on a Friday.",
+      "createdAt": "2026-06-02T10:30:00.000Z",
+      "updatedAt": "2026-09-01T00:00:00.000Z",
+      "pinned": false,
+      "pinAlias": null
+    }
+  ]
+}

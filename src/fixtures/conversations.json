@@ -1,0 +1,204 @@
+{
+  "conversations": [
+    {
+      "id": "conv-0001",
+      "title": "Why is my NSPanel stealing focus?",
+      "provider": "anthropic",
+      "model": "claude-opus-5",
+      "createdAt": "2026-09-14T11:00:00.000Z",
+      "updatedAt": "2026-09-14T11:00:00.000Z",
+      "messages": [
+        {
+          "id": "conv-0001-msg-1",
+          "conversationId": "conv-0001",
+          "role": "user",
+          "content": "Why is my NSPanel stealing focus?",
+          "createdAt": "2026-09-14T11:00:00.000Z",
+          "usage": null
+        },
+        {
+          "id": "conv-0001-msg-2",
+          "conversationId": "conv-0001",
+          "role": "assistant",
+          "content": "An archived answer to **Why is my NSPanel stealing focus?**\n\nResuming a thread replays it from `get_conversation`, so this text is what the composer opens with.",
+          "createdAt": "2026-09-14T11:00:00.000Z",
+          "usage": {
+            "inputTokens": 128,
+            "outputTokens": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "conv-0002",
+      "title": "Rewrite this changelog entry",
+      "provider": "openai",
+      "model": "gpt-5",
+      "createdAt": "2026-09-14T10:00:00.000Z",
+      "updatedAt": "2026-09-14T10:00:00.000Z",
+      "messages": [
+        {
+          "id": "conv-0002-msg-1",
+          "conversationId": "conv-0002",
+          "role": "user",
+          "content": "Rewrite this changelog entry",
+          "createdAt": "2026-09-14T10:00:00.000Z",
+          "usage": null
+        },
+        {
+          "id": "conv-0002-msg-2",
+          "conversationId": "conv-0002",
+          "role": "assistant",
+          "content": "An archived answer to **Rewrite this changelog entry**\n\nResuming a thread replays it from `get_conversation`, so this text is what the composer opens with.",
+          "createdAt": "2026-09-14T10:00:00.000Z",
+          "usage": {
+            "inputTokens": 128,
+            "outputTokens": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "conv-0003",
+      "title": "Explain SQLite WAL mode",
+      "provider": "compatible",
+      "model": "llama3.3:70b",
+      "createdAt": "2026-09-14T09:00:00.000Z",
+      "updatedAt": "2026-09-14T09:00:00.000Z",
+      "messages": [
+        {
+          "id": "conv-0003-msg-1",
+          "conversationId": "conv-0003",
+          "role": "user",
+          "content": "Explain SQLite WAL mode",
+          "createdAt": "2026-09-14T09:00:00.000Z",
+          "usage": null
+        },
+        {
+          "id": "conv-0003-msg-2",
+          "conversationId": "conv-0003",
+          "role": "assistant",
+          "content": "An archived answer to **Explain SQLite WAL mode**\n\nResuming a thread replays it from `get_conversation`, so this text is what the composer opens with.",
+          "createdAt": "2026-09-14T09:00:00.000Z",
+          "usage": {
+            "inputTokens": 128,
+            "outputTokens": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "conv-0004",
+      "title": "Translate the release note to French",
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "createdAt": "2026-09-14T08:00:00.000Z",
+      "updatedAt": "2026-09-14T08:00:00.000Z",
+      "messages": [
+        {
+          "id": "conv-0004-msg-1",
+          "conversationId": "conv-0004",
+          "role": "user",
+          "content": "Translate the release note to French",
+          "createdAt": "2026-09-14T08:00:00.000Z",
+          "usage": null
+        },
+        {
+          "id": "conv-0004-msg-2",
+          "conversationId": "conv-0004",
+          "role": "assistant",
+          "content": "An archived answer to **Translate the release note to French**\n\nResuming a thread replays it from `get_conversation`, so this text is what the composer opens with.",
+          "createdAt": "2026-09-14T08:00:00.000Z",
+          "usage": {
+            "inputTokens": 128,
+            "outputTokens": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "conv-0005",
+      "title": "jq to flatten nested arrays",
+      "provider": "compatible",
+      "model": "qwen2.5-coder:32b",
+      "createdAt": "2026-09-14T07:00:00.000Z",
+      "updatedAt": "2026-09-14T07:00:00.000Z",
+      "messages": [
+        {
+          "id": "conv-0005-msg-1",
+          "conversationId": "conv-0005",
+          "role": "user",
+          "content": "jq to flatten nested arrays",
+          "createdAt": "2026-09-14T07:00:00.000Z",
+          "usage": null
+        },
+        {
+          "id": "conv-0005-msg-2",
+          "conversationId": "conv-0005",
+          "role": "assistant",
+          "content": "An archived answer to **jq to flatten nested arrays**\n\nResuming a thread replays it from `get_conversation`, so this text is what the composer opens with.",
+          "createdAt": "2026-09-14T07:00:00.000Z",
+          "usage": {
+            "inputTokens": 128,
+            "outputTokens": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "conv-0006",
+      "title": "What does kAXSelectedTextAttribute return for a web view?",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5",
+      "createdAt": "2026-09-14T06:00:00.000Z",
+      "updatedAt": "2026-09-14T06:00:00.000Z",
+      "messages": [
+        {
+          "id": "conv-0006-msg-1",
+          "conversationId": "conv-0006",
+          "role": "user",
+          "content": "What does kAXSelectedTextAttribute return for a web view?",
+          "createdAt": "2026-09-14T06:00:00.000Z",
+          "usage": null
+        },
+        {
+          "id": "conv-0006-msg-2",
+          "conversationId": "conv-0006",
+          "role": "assistant",
+          "content": "An archived answer to **What does kAXSelectedTextAttribute return for a web view?**\n\nResuming a thread replays it from `get_conversation`, so this text is what the composer opens with.",
+          "createdAt": "2026-09-14T06:00:00.000Z",
+          "usage": {
+            "inputTokens": 128,
+            "outputTokens": 96
+          }
+        }
+      ]
+    }
+  ],
+  "savedPrompts": [
+    {
+      "id": "prompt-tr",
+      "keyword": "tr",
+      "title": "Translate to French",
+      "template": "Translate the following into French. Reply with the translation only.\n\n{{query}}",
+      "provider": null,
+      "model": null
+    },
+    {
+      "id": "prompt-ex",
+      "keyword": "ex",
+      "title": "Explain this selection",
+      "template": "Explain this concisely, for a working engineer:\n\n{{selection}}",
+      "provider": null,
+      "model": null
+    },
+    {
+      "id": "prompt-sql",
+      "keyword": "sql",
+      "title": "Write SQL",
+      "template": "Write a single SQL query for: {{query}}\n\nReturn only the query in a code block.",
+      "provider": "compatible",
+      "model": "qwen2.5-coder:32b"
+    }
+  ]
+}

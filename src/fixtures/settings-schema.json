@@ -1,0 +1,1145 @@
+[
+  {
+    "key": "general.launchAtLogin",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "General",
+    "label": "Launch at login",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "general.showInStatusBar",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "General",
+    "label": "Show menu bar icon",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "general.showTourOnLaunch",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "General",
+    "label": "Show the tour when Dibs starts",
+    "tooltip": "Turns itself off once the tour has been shown. Switch it back on to see the keyboard shortcuts again.",
+    "requires": null
+  },
+  {
+    "key": "hotkey.surface.clipboard",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "CmdOrCtrl+Ctrl+V",
+    "section": "Hotkeys",
+    "label": "Open clipboard history",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "hotkey.doubleTapCommand",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Hotkeys",
+    "label": "Tap ⌘ twice to open Dibs",
+    "tooltip": "Either ⌘ key, pressed and let go twice, quickly, with nothing else in between — so ⌘C then ⌘V never counts. Needs Accessibility (Settings › Permissions). While an app protects the keyboard, as a password field does, the taps cannot be seen; the shortcut above still works there.",
+    "requires": null
+  },
+  {
+    "key": "hotkey.surface.ask",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "",
+    "section": "Hotkeys",
+    "label": "Ask AI",
+    "tooltip": "Ask is ⌘5 inside Dibs. Set a shortcut here to open it directly; ⌥Space is free only if Alfred, Raycast and ChatGPT are not using it.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "hotkey.surface.settings",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "",
+    "section": "Hotkeys",
+    "label": "Open settings",
+    "tooltip": "Empty means unbound.",
+    "requires": null
+  },
+  {
+    "key": "hotkey.pin",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "Alt+P",
+    "section": "Hotkeys",
+    "label": "Pin item",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "hotkey.delete",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "Alt+Backspace",
+    "section": "Hotkeys",
+    "label": "Delete item",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "hotkey.ask",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "CmdOrCtrl+Shift+A",
+    "section": "Hotkeys",
+    "label": "Ask AI (inside the window)",
+    "tooltip": "Opens Ask without leaving Dibs, and carries whatever you have typed into the question. The global shortcut that opens Ask from anywhere is \"Ask AI\" above.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "hotkey.secret",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "Alt+S",
+    "section": "Hotkeys",
+    "label": "Hide the selected item's contents",
+    "tooltip": "Marks a clip secret: the list and the preview show its name instead of its contents, it stops matching searches by content, and no action — including Ask AI — will read it. Press again to unhide. The clip still pastes normally, and marking it also keeps it from being evicted. This hides it on screen; it is not encryption on disk.",
+    "requires": null
+  },
+  {
+    "key": "hotkey.togglePreview",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "CmdOrCtrl+Y",
+    "section": "Hotkeys",
+    "label": "Toggle preview",
+    "tooltip": "⌃Space is not offered as a default because macOS claims it for switching input sources.",
+    "requires": null
+  },
+  {
+    "key": "hotkey.rename",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "Alt+R",
+    "section": "Hotkeys",
+    "label": "Name the selected item",
+    "tooltip": "Gives a clip a name, so a saved token reads \"Prod deploy token\" rather than its contents. Naming also keeps it from being evicted. Avoid ⌥E, ⌥I, ⌥U, ⌥N and ⌥` — macOS treats those as dead keys and an app never sees them.",
+    "requires": null
+  },
+  {
+    "key": "hotkey.actions",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "CmdOrCtrl+K",
+    "section": "Hotkeys",
+    "label": "Open the action panel",
+    "tooltip": "Works inside a Dibs panel, not system-wide — ⌘K is already taken by most applications.",
+    "requires": null
+  },
+  {
+    "key": "hotkey.stack.mark",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "Tab",
+    "section": "Hotkeys",
+    "label": "Mark item for the stack",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "hotkey.stack.pasteNext",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "CmdOrCtrl+Shift+V",
+    "section": "Hotkeys",
+    "label": "Paste the next stack item",
+    "tooltip": "Deliberately not ⌘V: intercepting the system paste key application-wide fails in ways users blame on the OS.",
+    "requires": null
+  },
+  {
+    "key": "hotkey.stack.join",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "Alt+CmdOrCtrl+V",
+    "section": "Hotkeys",
+    "label": "Paste the stack joined",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "clipboard.historySize",
+    "kind": {
+      "max": 1000000,
+      "min": 0,
+      "type": "int"
+    },
+    "default": 0,
+    "section": "Storage",
+    "label": "Number of items to keep",
+    "tooltip": "0 means unlimited. Pinned items, and items on a board, are never evicted. Maximum total size still applies. Items removed to stay under this are removed on this Mac only; your other Macs keep theirs.",
+    "requires": null
+  },
+  {
+    "key": "clipboard.maxTotalBytes",
+    "kind": {
+      "max": 1099511627776,
+      "min": 0,
+      "type": "int"
+    },
+    "default": 2147483648,
+    "section": "Storage",
+    "label": "Maximum total size",
+    "tooltip": "About everything the clipboard history occupies on disk: its image files exactly, and an estimate of each clip's share of the database — its text, search index, preview and thumbnail. A history of mostly text can occupy up to about half as much again while its search index catches up, and more if it is mostly random tokens. Notes and conversations are not counted, nor is sync's encrypted copy of what your Macs share, though what this removes goes from that copy too. Deleted items you can still put back are not counted either, and are erased when their days run out. Once this is exceeded, the oldest items are removed — never a pinned item or one on a board. 0 means unlimited. Each item removed frees what it was counted at, so lowering this removes about the difference. A new copy that would not fit beside your pinned items and the items on your boards, its search index included, even with every other item removed gives up its largest clipboard types until it fits, never its plain text, and is not recorded if it still cannot. Dibs says so either way. Items removed to stay under this are removed on this Mac only; your other Macs keep theirs.",
+    "requires": null
+  },
+  {
+    "key": "clipboard.purgeAfterDays",
+    "kind": {
+      "max": 3650,
+      "min": 0,
+      "type": "int"
+    },
+    "default": 0,
+    "section": "Storage",
+    "label": "Remove items older than (days)",
+    "tooltip": "0 keeps items forever. Pinned items, and items on a board, are exempt. With sync on, items removed for their age are removed on your other Macs too.",
+    "requires": null
+  },
+  {
+    "key": "clipboard.concealedTypeExceptions",
+    "kind": {
+      "type": "stringList"
+    },
+    "default": [],
+    "section": "Privacy",
+    "label": "Capture concealed content from these apps anyway",
+    "tooltip": "Bundle identifiers. Only the standard concealed-copy marker is excepted for an app listed here; transient, generated, vendor and Apple-sensitive markers stay refused. Accepted copies are kept on this Mac only and never sync. Password managers stay refused while Never capture from password managers is on. Add apps only when you understand the risk.",
+    "requires": null
+  },
+  {
+    "key": "privacy.excludeFromScreenCapture",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Privacy",
+    "label": "Hide the window from screenshots, not from a shared screen",
+    "tooltip": "Blocks screencapture and legacy CoreGraphics — the path an ordinary screenshot takes. It does not block Zoom, Meet, Teams, QuickTime or ScreenCaptureKit, so a shared screen or a modern screen recording can still show this window. On a display mirrored over AirPlay, Sidecar or DisplayLink, the exclusion can hide the window from you as well.",
+    "requires": null
+  },
+  {
+    "key": "behavior.numericShortcutsEnabled",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Behavior",
+    "label": "Select items with ⌘1–⌘9",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "behavior.keepOpenAfterPaste",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Behavior",
+    "label": "Keep window open after pasting",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "clipboard.sortBy",
+    "kind": {
+      "type": "enum",
+      "variants": [
+        "lastCopiedAt",
+        "firstCopiedAt",
+        "numberOfCopies"
+      ]
+    },
+    "default": "firstCopiedAt",
+    "section": "Storage",
+    "label": "Sort by",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "clipboard.enabledPasteboardTypes",
+    "kind": {
+      "type": "stringList"
+    },
+    "default": [
+      "public.utf8-plain-text",
+      "public.html",
+      "public.png",
+      "public.heic",
+      "public.rtf",
+      "public.tiff",
+      "public.file-url",
+      "public.jpeg",
+      "com.compuserve.gif"
+    ],
+    "section": "Storage",
+    "label": "Clipboard types to capture",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "clipboard.searchMode",
+    "kind": {
+      "type": "enum",
+      "variants": [
+        "exact",
+        "fuzzy",
+        "regex",
+        "mixed"
+      ]
+    },
+    "default": "fuzzy",
+    "section": "Search",
+    "label": "Search mode",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "appearance.highlightMatches",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Search",
+    "label": "Highlight matches",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "appearance.highlightColor",
+    "kind": {
+      "type": "color"
+    },
+    "default": "#1E40AF",
+    "section": "Search",
+    "label": "Highlight colour",
+    "tooltip": null,
+    "requires": "appearance.highlightMatches"
+  },
+  {
+    "key": "appearance.popupAt",
+    "kind": {
+      "type": "enum",
+      "variants": [
+        "cursor",
+        "screenCenter",
+        "windowCenter",
+        "menuBarIcon",
+        "lastPosition"
+      ]
+    },
+    "default": "cursor",
+    "section": "Appearance",
+    "label": "Show window at",
+    "tooltip": "Wherever it opens, Dibs keeps the whole window on screen — clear of the menu bar, the notch and the Dock.",
+    "requires": null
+  },
+  {
+    "key": "appearance.textSize",
+    "kind": {
+      "max": 22,
+      "min": 11,
+      "type": "int"
+    },
+    "default": 15,
+    "section": "Appearance",
+    "label": "Text size",
+    "tooltip": "Row height follows the text size, so the list stays readable rather than cramped. 15 is one step up from the system list size.",
+    "requires": null
+  },
+  {
+    "key": "appearance.previewWidth",
+    "kind": {
+      "max": 1000,
+      "min": 200,
+      "type": "int"
+    },
+    "default": 400,
+    "section": "Appearance",
+    "label": "Preview width",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "appearance.previewAutoOpen",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Appearance",
+    "label": "Show the preview automatically",
+    "tooltip": "Otherwise the preview shortcut opens it for the selected item.",
+    "requires": null
+  },
+  {
+    "key": "appearance.pinnedSectionMaxRows",
+    "kind": {
+      "max": 50,
+      "min": 1,
+      "type": "int"
+    },
+    "default": 6,
+    "section": "Appearance",
+    "label": "Pinned rows before scrolling",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "appearance.showSearch",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Appearance",
+    "label": "Show the search field",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "appearance.showTitle",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Appearance",
+    "label": "Show the title above the search field",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "ui.showTabs",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Appearance",
+    "label": "Show the tab strip above the search field",
+    "tooltip": "The field shows which scope you are in either way; ⌘1–⌘5 switch it.",
+    "requires": null
+  },
+  {
+    "key": "appearance.highlightStyle",
+    "kind": {
+      "type": "enum",
+      "variants": [
+        "bold",
+        "italic",
+        "underline",
+        "color"
+      ]
+    },
+    "default": "bold",
+    "section": "Appearance",
+    "label": "Highlight matches with",
+    "tooltip": null,
+    "requires": "appearance.highlightMatches"
+  },
+  {
+    "key": "appearance.showSpecialSymbols",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Appearance",
+    "label": "Show ⏎ and ⇥ in the list",
+    "tooltip": "Otherwise a multi-line clip looks like a single line.",
+    "requires": null
+  },
+  {
+    "key": "appearance.showApplicationIcons",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Appearance",
+    "label": "Show application icons",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "appearance.showFooter",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Appearance",
+    "label": "Show footer",
+    "tooltip": null,
+    "requires": null
+  },
+  {
+    "key": "behavior.pasteAutomatically",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Behavior",
+    "label": "Paste automatically",
+    "tooltip": "When off, selecting an item only copies it to the clipboard.",
+    "requires": null
+  },
+  {
+    "key": "stacks.joinSeparator",
+    "kind": {
+      "type": "text"
+    },
+    "default": "\\n",
+    "section": "Behavior",
+    "label": "Join stack items with",
+    "tooltip": "Escapes are interpreted: \\n is a newline, \\t a tab.",
+    "requires": null
+  },
+  {
+    "key": "launcher.enabled",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "General",
+    "label": "Launch applications from the field",
+    "tooltip": "Type to launch an installed application. Dibs asks the system to open it.",
+    "requires": null
+  },
+  {
+    "key": "launcher.searchPaths",
+    "kind": {
+      "type": "stringList"
+    },
+    "default": [
+      "/Applications",
+      "/System/Applications",
+      "/System/Library/CoreServices/Applications",
+      "/System/Library/CoreServices/Finder.app",
+      "~/Applications"
+    ],
+    "section": "General",
+    "label": "Look for applications in",
+    "tooltip": "Bundles up to three directories deep. Empty means the defaults.",
+    "requires": "launcher.enabled"
+  },
+  {
+    "key": "ai.enabled",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Ask",
+    "label": "Turn on Ask AI",
+    "tooltip": "While this is off, no AI provider is contacted and no API key is read. On, each question goes to the provider you choose, with your own API key from the Keychain, together with the earlier messages of the conversation, today's date, your time zone and your locale, your About me if you wrote one, anything you attach, and — only if you turn on look-ups in Settings › Ask — what Ask finds in your clips and notes. With Apple's on-device model as the provider, all of that stays on this Mac; where that model can answer, Dibs turns this on by itself once, unless you have switched it off.",
+    "requires": null
+  },
+  {
+    "key": "ai.defaultProvider",
+    "kind": {
+      "type": "enum",
+      "variants": [
+        "anthropic",
+        "openai",
+        "gemini",
+        "compatible",
+        "bedrock",
+        "apple"
+      ]
+    },
+    "default": "anthropic",
+    "section": "Ask",
+    "label": "Default provider",
+    "tooltip": "`compatible` targets any OpenAI-compatible endpoint — Ollama, LM Studio, Groq, OpenRouter. `bedrock` is Amazon Bedrock, signed in with an AWS profile or a Bedrock API key. `apple` is Apple's on-device model: no key, and nothing you ask leaves this Mac.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "ai.defaultModel",
+    "kind": {
+      "type": "text"
+    },
+    "default": "",
+    "section": "Ask",
+    "label": "Default model",
+    "tooltip": "Empty means Dibs picks a recommended model from the ones the provider lists.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "ai.compatibleBaseUrl",
+    "kind": {
+      "type": "text"
+    },
+    "default": "http://localhost:11434/v1",
+    "section": "Ask",
+    "label": "OpenAI-compatible base URL",
+    "tooltip": "Used when the provider is OpenAI-compatible. Defaults to a local Ollama.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "ai.attachSelectionAutomatically",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Ask",
+    "label": "Offer the current selection as context",
+    "tooltip": "Text selected in the frontmost app is offered as a removable chip, shown above the question before you send it. Off, the chip still appears but starts detached, so the selection goes only if you attach it.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "ai.keepConversationHistory",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Ask",
+    "label": "Keep conversation history",
+    "tooltip": "On, each question and its answer are kept on this Mac, never synced, so ⌘Y in Ask can find and resume them. Whatever you attached is kept with its question, until you hide that clip. Off, nothing new is kept; conversations already kept stay until you delete them from ⌘Y or choose Erase everything now in the Clear sheet. On as shipped.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "ai.thinkHarder",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Ask",
+    "label": "Let the model think longer (slower answers)",
+    "tooltip": "Off, Google Gemini is asked to think only briefly and OpenAI models use their own default, so answers start sooner. On, Gemini thinks as long as it likes and OpenAI models are asked for medium reasoning: the first word comes later and more output tokens are billed. Other providers are unaffected.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "clipboard.ignoredApps",
+    "kind": {
+      "type": "stringList"
+    },
+    "default": [],
+    "section": "Privacy",
+    "label": "Never capture from these applications",
+    "tooltip": "Bundle identifiers, e.g. com.apple.Terminal. With sync on, this list and the allowlist switch below go to your other Macs together and replace their lists, unless you take them out of Settings › Sync › Settings that sync.",
+    "requires": null
+  },
+  {
+    "key": "clipboard.ignoredAppsInverted",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Privacy",
+    "label": "Treat the list as an allowlist instead",
+    "tooltip": "When on, ONLY the listed applications are captured — Maccy's 'ignore all apps except listed' behaviour.",
+    "requires": null
+  },
+  {
+    "key": "clipboard.clearHistoryOnQuit",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Privacy",
+    "label": "Clear history when Dibs quits",
+    "tooltip": "Erases this Mac's history only: with sync on, your other Macs keep theirs, and a clip changed on one of them comes back here. Anything this Mac has already sent stays in the sync folder until you choose Erase synced data. Pinned clips and every clip on a board are removed too. Board names and snippets are kept, as notes and Ask conversations are.",
+    "requires": null
+  },
+  {
+    "key": "clipboard.ignoredRegexps",
+    "kind": {
+      "type": "stringList"
+    },
+    "default": [],
+    "section": "Privacy",
+    "label": "Never capture text matching these patterns",
+    "tooltip": "Stays on this Mac unless you add it to Settings › Sync › Settings that sync: a pattern often holds the very secret it keeps out of the history.",
+    "requires": null
+  },
+  {
+    "key": "clipboard.capturePaused",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Privacy",
+    "label": "Pause capturing, and stay paused after a restart",
+    "tooltip": "Nothing new is recorded while this is on, and everything already in the history is kept. This is the same pause as Pause capturing in the menu bar — both move this one setting. Anything copied while paused is still not recorded when capture resumes.",
+    "requires": null
+  },
+  {
+    "key": "clipboard.maxFlavorBytes",
+    "kind": {
+      "max": 1099511627776,
+      "min": 0,
+      "type": "int"
+    },
+    "default": 268435456,
+    "section": "Storage",
+    "label": "Maximum size of one clipboard type",
+    "tooltip": "A copy can carry the same content as several clipboard types, such as PNG and TIFF. A type larger than this is not kept and the copy keeps its other types; if none is left, the copy is not recorded and Dibs says so. Plain text is never cut or dropped by this limit. 0 means no limit.",
+    "requires": null
+  },
+  {
+    "key": "updates.checkAutomatically",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "General",
+    "label": "Check for updates automatically",
+    "tooltip": "Shortly after Dibs starts, and then once a day while it runs, it downloads one small file (latest.json) from Dibs's releases page on GitHub to see whether a newer version exists — asking once more, the same way, if the answer was not that file, and two hours later instead if it could not get one. Nothing about you, this Mac or your clipboard is sent, not even which version you have; GitHub sees an IP address, as with any download. Nothing is installed until you choose Restart to update. A development build (one built from source) never checks on its own, whatever this switch says.",
+    "requires": null
+  },
+  {
+    "key": "clipboard.keepDeletedForDays",
+    "kind": {
+      "max": 3650,
+      "min": 1,
+      "type": "int"
+    },
+    "default": 7,
+    "section": "Storage",
+    "label": "Keep deleted items recoverable for (days)",
+    "tooltip": "A deleted or cleared item can be put back with ⌘Z until then, and is erased from disk after. Hidden items, and items removed because the history is full, are erased at once. With sync on, this number goes to your other Macs.",
+    "requires": null
+  },
+  {
+    "key": "ai.bedrockProfile",
+    "kind": {
+      "type": "text"
+    },
+    "default": "default",
+    "section": "Ask",
+    "label": "AWS profile",
+    "tooltip": "The profile Amazon Bedrock signs in with, by the name the AWS CLI's --profile uses: access keys, credential_process, aws sso login and role_arn all work. Dibs reads ~/.aws/config and ~/.aws/credentials only while Amazon Bedrock is the provider you use or this page is open — here, to show whether the profile exists — and signs in with it only once Amazon Bedrock is the provider you use. A Bedrock API key, if you add one, is used instead.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "ai.bedrockRegion",
+    "kind": {
+      "type": "text"
+    },
+    "default": "",
+    "section": "Ask",
+    "label": "AWS Region",
+    "tooltip": "Where Amazon Bedrock is called, such as us-east-1. Empty means the profile's own region in ~/.aws/config, else us-east-1. Each Region lists its own models.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "answers.live",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Search",
+    "label": "Live answers: currency and weather",
+    "tooltip": "Off, every answer in the search field is worked out on this Mac. On, Dibs fetches two things, and never what you type: the day's exchange-rate table from Frankfurter (api.frankfurter.dev), at most once a day, and the forecast for a city you ask about from Open-Meteo (api.open-meteo.com), sent as that city's coordinates rounded to about a kilometre, at most every 15 minutes per city. City names come from a list built into Dibs, so no place is looked up online.",
+    "requires": null
+  },
+  {
+    "key": "ai.aboutMe",
+    "kind": {
+      "maxChars": 2000,
+      "type": "longText"
+    },
+    "default": "",
+    "section": "Ask",
+    "label": "About me",
+    "tooltip": "Anything Ask should know about you — your work, where you are, how you like answers. Sent word for word with every question, up to 2,000 characters. Today's date, your time zone and your locale go with every question whether or not you write anything here; leave this empty to send nothing more.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "ai.tools",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Ask",
+    "label": "Let Ask look things up in your clips and notes",
+    "tooltip": "Off by default. On, Ask may search your clipboard history and your Dibs notes to answer — by words, and by meaning while that is on — and what it finds is sent to your provider with your question; each look-up is shown in the answer with the exact text that was sent. Hidden clips are never searched. Anything that changes something — a note, your vault, the clipboard, an app — waits for your OK every time. Whether this is on or off, Ask can work out sums, conversions, times and dates on this Mac (exchange rates only with live answers on); those send nothing but your question.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "ai.offerLookups",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Ask",
+    "label": "Offer to turn on look-ups when a question needs them",
+    "tooltip": "While look-ups are off, a question about something you copied or wrote shows a card offering to turn them on. Not now turns this off.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "recall.sourceUrls",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Privacy",
+    "label": "Remember the page each copy came from",
+    "tooltip": "When Chrome, Edge, Brave, Arc or Safari say which web page a copy came from, Dibs keeps its address with the clip, so ⌘O can reopen the page at the copied text. Never for a copy marked concealed — a password manager's, or a private window's that marks them — nor an ignored app's, and never sent anywhere; sign-in details and anything after # are removed. Chrome's Incognito windows and Safari's Private Browsing do not mark their copies, so Dibs cannot tell them apart and keeps their pages too: ignore the browser, or turn this off. Firefox does not say which page a copy came from. Turning this off deletes the pages already kept.",
+    "requires": null
+  },
+  {
+    "key": "recall.semantic",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Search",
+    "label": "Find clips by meaning",
+    "tooltip": "Search also finds clips that mean what you typed without using its words, using the Mac's own language model in the background. Nothing is sent anywhere. Hidden clips are never included. Turning this off deletes what it learned.",
+    "requires": null
+  },
+  {
+    "key": "recall.ocr",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Search",
+    "label": "Search the text in images",
+    "tooltip": "Reads the words in screenshots and other copied images on this Mac, in the background, so search finds them. Hidden images are never read. Turning this off deletes the words it read.",
+    "requires": null
+  },
+  {
+    "key": "hotkey.openSource",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "CmdOrCtrl+O",
+    "section": "Hotkeys",
+    "label": "Open where I copied this",
+    "tooltip": "Opens the web page the selected clip was copied from, scrolled to the copied text. Only for clips copied from Chrome, Edge, Brave, Arc or Safari.",
+    "requires": "recall.sourceUrls"
+  },
+  {
+    "key": "hotkey.pasteAs",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "Alt+Enter",
+    "section": "Hotkeys",
+    "label": "Paste a table as…",
+    "tooltip": "On a clip that holds a table — from a spreadsheet, a CSV, a Markdown answer, a terminal — shows it converted to Markdown, CSV, TSV, JSON or aligned columns, and ↵ pastes the one you pick.",
+    "requires": null
+  },
+  {
+    "key": "vault.enabled",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Obsidian",
+    "label": "Find and add to your Obsidian vault",
+    "tooltip": "Dibs keeps a search index of your vault in its caches folder (vault-index.db, readable only by your account, left out of Time Machine) so notes appear as you type. Obsidian's excluded files, .obsidian, .trash, Syncthing's folders and notes over 1 MB are never read, and nothing in the index leaves this Mac. Ask receives a note's text only after you explicitly attach or choose that note, and sends it only with that question; a note marked private (dibs: private, or #private) is never sent. Dibs writes to the vault only when you ask it to. “Erase everything now” and clearing the history on quit delete the index; turning this off deletes it too.",
+    "requires": null
+  },
+  {
+    "key": "vault.path",
+    "kind": {
+      "type": "text"
+    },
+    "default": "",
+    "section": "Obsidian",
+    "label": "Vault folder",
+    "tooltip": "Empty uses the vault Obsidian opened most recently.",
+    "requires": "vault.enabled"
+  },
+  {
+    "key": "vault.notesAsFiles",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Obsidian",
+    "label": "Copy Dibs notes into the vault",
+    "tooltip": "Lets “Copy notes to the vault” write each Dibs note to <title>.md in the vault's “Dibs” folder, exactly as you wrote it. Your notes stay in Dibs too; nothing is moved or deleted.",
+    "requires": "vault.enabled"
+  },
+  {
+    "key": "shell.enabled",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Shell",
+    "label": "Run shell commands from the field with !",
+    "tooltip": "Type ! then a command and press ↵. Commands run as you, in your login shell's environment, with Dibs's privacy permissions — anything you have allowed Dibs (Accessibility, Full Disk Access, files and folders), a command can use too. Dibs never types a password: commands that need one, or a terminal, open in your terminal app instead. Their history is kept in commands.db beside your clips, as plain text readable only by you, with secrets taken out; it is never synced, and Erase everything erases it.",
+    "requires": null
+  },
+  {
+    "key": "shell.loadAliases",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Shell",
+    "label": "Load my aliases and functions (slower)",
+    "tooltip": "Runs each command in an interactive shell, so the aliases and functions in your .zshrc work. Every command then starts as slowly as a new terminal tab.",
+    "requires": "shell.enabled"
+  },
+  {
+    "key": "shell.timeoutSecs",
+    "kind": {
+      "max": 3600,
+      "min": 5,
+      "type": "int"
+    },
+    "default": 120,
+    "section": "Shell",
+    "label": "Stop a command after (seconds)",
+    "tooltip": "A command still running then is stopped (⌃C, then harder). Choose Keep running on it to give it as long again.",
+    "requires": "shell.enabled"
+  },
+  {
+    "key": "shell.importHistory",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Shell",
+    "label": "Suggest commands from my terminal history",
+    "tooltip": "Reads Atuin's history and your shell's history file (zsh or bash) to suggest commands as you type after !. Read only; nothing is copied into Dibs, and secrets are hidden from the suggestions.",
+    "requires": "shell.enabled"
+  },
+  {
+    "key": "shortcuts.enabled",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Shortcuts",
+    "label": "Find and run my Shortcuts from the field",
+    "tooltip": "Type the start of a shortcut's name and press ↵ to run it; type its whole name and then some text to give it that text. Its output shows in the field, where ↵ pastes it. On a clip, → lists your shortcuts as actions. A shortcut runs as it would from the Shortcuts app, with the permissions you gave it there.",
+    "requires": null
+  },
+  {
+    "key": "agenda.enabled",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Calendar & Reminders",
+    "label": "Answer \"next meeting\", \"agenda\" and \"remind me…\" from the field",
+    "tooltip": "Calendar and Reminders are read, and reminders added, only when you press ↵ on one of these rows — and macOS asks for your permission the first time. A new reminder can be taken back with ⌘Z for 30 seconds.",
+    "requires": null
+  },
+  {
+    "key": "agenda.readAsYouType",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Calendar & Reminders",
+    "label": "Show my agenda as I type, without pressing ↵",
+    "tooltip": "Once you have allowed Calendar, typing \"agenda\" or \"next meeting\" shows what is on before you press ↵. Reminders are still added only on ↵.",
+    "requires": "agenda.enabled"
+  },
+  {
+    "key": "ai.readSelection",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Ask",
+    "label": "Read what is selected in the app in front when Dibs opens",
+    "tooltip": "Offered as the Selection row and as Ask's chip, and sent only if you ask about it. Never read from a password field, an app Dibs ignores, or while capture is paused. Off, Ask never reads another app's selection. A shell command's {selection} still can, with the same refusals.",
+    "requires": "ai.enabled"
+  },
+  {
+    "key": "sync.enabled",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Sync",
+    "label": "Sync across your Macs",
+    "tooltip": "Ready on every Mac with macOS 14 or later: nothing from your history leaves this Mac until it syncs with another of your Macs — one Mac's recovery code typed under Join on the other, in Settings › Sync — or you keep an encrypted copy in the sync folder (below). Then your history, pins, names, notes, boards, snippets and chosen settings sync, encrypted on this Mac before they are written. A clip or snippet hidden before it syncs never leaves this Mac; one hidden after it synced shows only its name on your other Macs from then on.",
+    "requires": null
+  },
+  {
+    "key": "sync.folder",
+    "kind": {
+      "type": "text"
+    },
+    "default": "",
+    "section": "Sync",
+    "label": "Sync folder",
+    "tooltip": "Empty for iCloud Drive's “Dibs Sync” folder. A folder your Macs share works too — in Dropbox, Google Drive, OneDrive, Syncthing or on a network drive — and Dibs says why if it cannot use one.",
+    "requires": "sync.enabled"
+  },
+  {
+    "key": "sync.maxBlobBytes",
+    "kind": {
+      "max": 268435456,
+      "min": 0,
+      "type": "int"
+    },
+    "default": 10485760,
+    "section": "Sync",
+    "label": "Largest clip content to sync (bytes)",
+    "tooltip": "Any type of a clip bigger than this — an image, a long text, a file's contents — stays on the Mac it was copied on; the other Macs show the clip without it.",
+    "requires": "sync.enabled"
+  },
+  {
+    "key": "sync.excludeApps",
+    "kind": {
+      "type": "stringList"
+    },
+    "default": [],
+    "section": "Sync",
+    "label": "Never sync clips from these apps",
+    "tooltip": "Bundle ids, such as com.apple.Terminal. Their clips stay on this Mac.",
+    "requires": "sync.enabled"
+  },
+  {
+    "key": "sync.settings",
+    "kind": {
+      "type": "stringList"
+    },
+    "default": [
+      "appearance.highlightMatches",
+      "appearance.highlightStyle",
+      "appearance.showApplicationIcons",
+      "appearance.showFooter",
+      "appearance.showSpecialSymbols",
+      "appearance.textSize",
+      "behavior.keepOpenAfterPaste",
+      "behavior.numericShortcutsEnabled",
+      "behavior.pasteAutomatically",
+      "clipboard.ignoredApps",
+      "clipboard.ignoredAppsInverted",
+      "clipboard.keepDeletedForDays",
+      "clipboard.searchMode",
+      "clipboard.sortBy",
+      "snippets.dateFormat",
+      "snippets.timeFormat",
+      "stacks.joinSeparator"
+    ],
+    "section": "Sync",
+    "label": "Settings that sync",
+    "tooltip": "How Dibs looks and behaves. Hotkeys, Ask and AI, the shell, Calendar and Reminders, Shortcuts, folders and paths, launch at login, the capture pause and sync's own settings never sync, even if listed: they belong to one Mac. The ignored apps and the switch that makes them an allowlist sync together.",
+    "requires": "sync.enabled"
+  },
+  {
+    "key": "hotkey.addToBoard",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "",
+    "section": "Hotkeys",
+    "label": "Add to board…",
+    "tooltip": "On a clip: choose a board to put it on. Unset by default — → or ⌘K and “board” reach it from any clip.",
+    "requires": null
+  },
+  {
+    "key": "snippets.dateFormat",
+    "kind": {
+      "type": "text"
+    },
+    "default": "yyyy-MM-dd",
+    "section": "Snippets",
+    "label": "Date format for {date}",
+    "tooltip": "A Unicode date pattern, as in Raycast and Alfred: yyyy-MM-dd, d MMMM yyyy, MM/dd/yyyy, EEEE. A snippet can name its own: {date:d MMM}.",
+    "requires": null
+  },
+  {
+    "key": "snippets.timeFormat",
+    "kind": {
+      "type": "text"
+    },
+    "default": "",
+    "section": "Snippets",
+    "label": "Time format for {time}",
+    "tooltip": "Empty follows this Mac's 12- or 24-hour clock. Or a pattern: HH:mm, h:mm a.",
+    "requires": null
+  },
+  {
+    "key": "sync.backup",
+    "kind": {
+      "type": "bool"
+    },
+    "default": false,
+    "section": "Sync",
+    "label": "Keep an encrypted copy in the sync folder, even with one Mac",
+    "tooltip": "Off, nothing from your history leaves this Mac until it syncs with another of your Macs. On, this Mac's history is encrypted and kept in the sync folder, so a Mac you set up later gets it by typing this Mac's recovery code. Turning it off asks whether to remove that copy; kept, it stays in the folder, and what you delete, hide or erase here is removed from it too.",
+    "requires": "sync.enabled"
+  },
+  {
+    "key": "launcher.systemSettings",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "General",
+    "label": "Show System Settings in results",
+    "tooltip": "Type 'display' or 'wi-fi' to open that page of System Settings. Read from macOS itself on this Mac; nothing leaves it.",
+    "requires": null
+  },
+  {
+    "key": "hotkey.stickies.toggle",
+    "kind": {
+      "type": "hotkey"
+    },
+    "default": "",
+    "section": "Hotkeys",
+    "label": "Show or hide stickies",
+    "tooltip": "From any app. With no stickies yet, it makes a new one — the same as the stickies item in the menu bar.",
+    "requires": "stickies.enabled"
+  },
+  {
+    "key": "clipboard.ignorePasswordManagers",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "Privacy",
+    "label": "Never capture from password managers",
+    "tooltip": "Copies from Passwords, Keychain Access and the other password managers named at the top of Settings › Privacy are refused, marked or not, whatever the lists here say. Off, Dibs records them like any copy, and they still never sync.",
+    "requires": null
+  },
+  {
+    "key": "files.enabled",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "General",
+    "label": "Find files with / and ~",
+    "tooltip": "Typed first in the field, / and ~ list folders and files by path and ask Spotlight for a name, in rows above your clips. Off, / and ~ are searched for like any other character.",
+    "requires": null
+  },
+  {
+    "key": "stickies.enabled",
+    "kind": {
+      "type": "bool"
+    },
+    "default": true,
+    "section": "General",
+    "label": "Keep notes on screen as stickies",
+    "tooltip": "A sticky is a Dibs note in a small window of its own, floating over your apps. Off, nothing in Dibs makes a new one: the menu bar item, New sticky, ⌥⌘S and Make a sticky go away. Stickies already open stay until you close them.",
+    "requires": null
+  }
+]

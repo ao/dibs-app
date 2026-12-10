@@ -1,0 +1,254 @@
+/*
+ * A sticky: a coloured card in a transparent window, a header that drags it, and the note's own
+ * editor under it. The editor's rules are `clipboard.css` and `noteEditor.css`, unchanged; this
+ * sheet sets the tokens they read, so the same editor draws in a sticky's colours without a rule
+ * of its own being overridden.
+ */
+
+html[data-surface='sticky'],
+html[data-surface='sticky'] body,
+html[data-surface='sticky'] #root {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* ── Colours ──────────────────────────────────────────────────────────────
+ *
+ * Paper and a darker band for the header, per colour; dark ink in light mode, and in dark mode a
+ * deep tint with light ink — the pastel paper under light text would be unreadable.
+ */
+.stk-root {
+  --stk-paper: rgb(255 244 168);
+  --stk-band: rgb(250 228 110);
+  --dibs-fg: rgb(29 29 31);
+  --dibs-fg-muted: rgb(29 29 31 / 0.55);
+  --dibs-border: rgb(0 0 0 / 0.1);
+  --dibs-surface: rgb(255 255 255 / 0.35);
+  --dibs-selected: rgb(0 0 0 / 0.08);
+}
+
+.stk-root[data-colour='blue'] { --stk-paper: rgb(205 228 255); --stk-band: rgb(170 207 250); }
+.stk-root[data-colour='green'] { --stk-paper: rgb(208 243 196); --stk-band: rgb(175 228 158); }
+.stk-root[data-colour='pink'] { --stk-paper: rgb(255 214 230); --stk-band: rgb(250 183 210); }
+.stk-root[data-colour='purple'] { --stk-paper: rgb(229 214 255); --stk-band: rgb(207 186 250); }
+.stk-root[data-colour='grey'] { --stk-paper: rgb(236 236 238); --stk-band: rgb(214 214 218); }
+
+@media (prefers-color-scheme: dark) {
+  .stk-root {
+    --stk-paper: rgb(72 64 24);
+    --stk-band: rgb(96 85 30);
+    --dibs-fg: rgb(244 244 245);
+    --dibs-fg-muted: rgb(244 244 245 / 0.6);
+    --dibs-border: rgb(255 255 255 / 0.12);
+    --dibs-surface: rgb(0 0 0 / 0.2);
+    --dibs-selected: rgb(255 255 255 / 0.1);
+  }
+  .stk-root[data-colour='blue'] { --stk-paper: rgb(28 52 84); --stk-band: rgb(38 70 112); }
+  .stk-root[data-colour='green'] { --stk-paper: rgb(30 64 34); --stk-band: rgb(40 86 46); }
+  .stk-root[data-colour='pink'] { --stk-paper: rgb(84 34 56); --stk-band: rgb(110 46 74); }
+  .stk-root[data-colour='purple'] { --stk-paper: rgb(58 40 92); --stk-band: rgb(76 54 120); }
+  .stk-root[data-colour='grey'] { --stk-paper: rgb(52 52 56); --stk-band: rgb(68 68 74); }
+}
+
+/* ── The card ─────────────────────────────────────────────────────────── */
+
+.stk-root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: var(--dibs-font);
+  font-size: var(--dibs-text);
+  color: var(--dibs-fg);
+  background: var(--stk-paper);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-md);
+  overflow: hidden;
+  transition: opacity 160ms ease;
+}
+
+/* See-through while another window has the keyboard — and solid again under the pointer, so it
+ * can be read without clicking into it. */
+.stk-root[data-seethrough] {
+  opacity: 0.45;
+}
+
+.stk-root[data-seethrough]:hover {
+  opacity: 1;
+}
+
+.stk-loading {
+  opacity: 0.6;
+}
+
+/* ── The header ───────────────────────────────────────────────────────── */
+
+.stk-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-space-xxs);
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 var(--dibs-space-xs) 0 var(--dibs-space-lg);
+  background: var(--stk-band);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stk-header:focus {
+  outline: none;
+}
+
+.stk-root[data-collapsed] .stk-header {
+  height: 100%;
+}
+
+.stk-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.stk-btn {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--dibs-radius-sm);
+  background: transparent;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  line-height: 22px;
+  cursor: default;
+}
+
+.stk-btn:hover,
+.stk-btn:focus-visible {
+  background: var(--dibs-selected);
+  color: var(--dibs-fg);
+  outline: none;
+}
+
+.stk-btn[data-on] {
+  color: var(--dibs-fg);
+}
+
+/* ── The menu, the confirmation and a problem ────────────────────────── */
+
+.stk-menu,
+.stk-confirm,
+.stk-problem {
+  flex: 0 0 auto;
+  margin: var(--dibs-space-xs);
+  padding: var(--dibs-space-md);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+.stk-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-space-sm);
+}
+
+.stk-swatches {
+  display: flex;
+  gap: var(--dibs-space-sm);
+}
+
+.stk-swatch {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: var(--dibs-radius-pill);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+.stk-swatch[aria-checked='true'] {
+  box-shadow: 0 0 0 2px var(--dibs-fg-muted);
+}
+
+.stk-swatch[data-swatch='yellow'] { background: rgb(250 228 110); }
+.stk-swatch[data-swatch='blue'] { background: rgb(170 207 250); }
+.stk-swatch[data-swatch='green'] { background: rgb(175 228 158); }
+.stk-swatch[data-swatch='pink'] { background: rgb(250 183 210); }
+.stk-swatch[data-swatch='purple'] { background: rgb(207 186 250); }
+.stk-swatch[data-swatch='grey'] { background: rgb(214 214 218); }
+
+.stk-menuitem {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-space-sm);
+}
+
+.stk-menudone {
+  align-self: flex-end;
+}
+
+.stk-problem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dibs-space-sm);
+  color: var(--dibs-danger);
+}
+
+.stk-problem > span {
+  flex: 1 1 auto;
+}
+
+.stk-confirm p {
+  margin: 0 0 var(--dibs-space-md);
+}
+
+.stk-confirmrow {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--dibs-space-md);
+}
+
+.stk-danger {
+  color: var(--dibs-danger);
+}
+
+/* ── The body: the note editor, in the sticky's colours ──────────────── */
+
+.stk-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stk-body[hidden] {
+  display: none;
+}
+
+/* Smaller than in the panel: a sticky is a few lines, not a page. */
+.stk-body .dibs-hub-notehead {
+  padding: var(--dibs-space-xs) var(--dibs-space-lg);
+  border-bottom: none;
+}
+
+.stk-body .dibs-hub-notetitlefield {
+  font-size: var(--dibs-text);
+}
+
+.stk-body .dibs-hub-notebody,
+.stk-body .dibs-hub-noteread {
+  padding: var(--dibs-space-xs) var(--dibs-space-lg) var(--dibs-space-lg);
+}
+
+/* The panel's footer of hints is for a window you learn; a sticky has no room for one. Every key
+ * it named still works. */
+.stk-body .dibs-footer {
+  display: none;
+}

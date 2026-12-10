@@ -1,0 +1,10 @@
+{
+  "name": "@dibs/api",
+  "version": "0.0.0",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "description": "Dibs's shared contracts, generated from Rust. Do not hand-edit src/generated/.",
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}

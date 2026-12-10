@@ -1,0 +1,392 @@
+[package]
+name = "dibs"
+version = "0.5.1"
+description = "Clipboard history, notes and launcher for the keyboard"
+authors = ["Dibs contributors"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/ao/dibs-app"
+edition = "2021"
+rust-version = "1.82"
+
+[lib]
+name = "dibs_lib"
+# `rlib` only. `staticlib` and `cdylib` are the Tauri template's mobile defaults (an
+# iOS archive and an Android .so); a macOS desktop app links the rlib into `main.rs`
+# and uses neither. They were not free: every compile of this crate also wrote a
+# 609 MB `libdibs_lib.a` holding every dependency, which is a large part of why
+# eight parallel worktrees filled the disk on 2026-10-13.
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# `macos-private-api` is required by tauri-nspanel and by transparent windows.
+tauri = { version = "2.8.5", features = ["macos-private-api", "tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+
+# `process` and `io-util` for `shell/run.rs` — a command's process group, its pipes read as they fill.
+# Neither adds a build: `aws-config`'s `credentials-process` already turns on `tokio/process` (see
+# below), and hyper and reqwest already compile `io-util`. Named here rather than relied on through
+# that unification, so removing Bedrock one day cannot quietly break the shell.
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "process", "io-util"] }
+async-trait = "0.1"
+futures-util = "0.3"
+
+# `hooks` for one call, `progress_handler`: the daily integrity check paces itself, and stands aside
+# for an erase's checkpoint, from inside the one long statement it is (`store::integrity`).
+rusqlite = { version = "0.37", features = ["bundled", "hooks"] }
+uuid = { version = "1", features = ["v7", "serde"] }
+sha2 = "0.10"
+hex = "0.4"
+
+# The Nest's encryption, named by design §16.3: age (X25519 + ChaCha20-Poly1305) per
+# file. Deliberately NOT target-gated — the sync engine is the most portable component
+# in the product (pure logic over bytes and files, no platform API), and it must build
+# on Linux and Windows for the same reason the Rust gate already runs in a Linux
+# container: 142 of the sync domain's 147 acceptance criteria are container-testable.
+#
+# `age` describes itself as "[BETA]" on crates.io at 0.12.1. That is the upstream
+# project's own label for its API stability, not a statement about the format: the age
+# v1 FORMAT is frozen and specified, which is what DIBS-379b and the Nest actually
+# depend on — an archive a reader can open without Dibs. The API may move under us;
+# the files we wrote will still decrypt with the `age` CLI. Pinned to one minor so a
+# `cargo update` cannot change the primitive underneath the wire format.
+age = { version = "0.12.1", default-features = false, features = ["armor"] }
+
+# Rust is the source of truth for shared contracts; these are exported to
+# packages/api/src/generated/ when `cargo test` runs. See src/contracts.rs.
+ts-rs = "11"
+
+keyring = { version = "3", features = ["apple-native"] }
+
+nucleo = "0.5"
+regex = "1"
+# `localtime_r`, for the time in a saved image's suggested name (`actions/save.rs`). Already
+# in the graph through half the dependency tree, so naming it adds no build.
+libc = "0.2"
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tauri-plugin-autostart = "2.5.1"
+# NOTE the feature name: reqwest 0.13 renamed the TLS features, so it is
+# `rustls`, NOT `rustls-tls`. Asking for the old name makes `cargo add` fail
+# silently — it prints the available feature list and writes nothing, which looks
+# exactly like success if you only check the exit code.
+# `default-features = false` keeps native-tls (and therefore OpenSSL) out.
+reqwest = { version = "0.13.3", default-features = false, features = ["json", "stream", "rustls", "http2"] }
+# Decoders for clipboard thumbnails. Pinned to the version Tauri already resolves
+# (0.25.10) so this adds decoders, not a second copy of the crate.
+#
+# `default-features = false` then an explicit list, because the default set pulls
+# in every format plus rayon, and a clipboard manager needs exactly the formats
+# macOS puts on a pasteboard. TIFF matters most: macOS frequently declares
+# `public.tiff` *ahead* of PNG, so a PNG-only decoder misses screenshots taken
+# with ⌘⇧4 — which was the reported symptom.
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "tiff", "gif", "bmp"] }
+# Read directly, not only through `image`, because the screenshot check needs the TIFF's tags —
+# its resolution, its alpha's association, how many pages it has — and `image` exposes the
+# profile and the orientation but none of those (`capture::rebuild`). The version and the
+# default features are the ones `image` already compiles, so this adds no build.
+tiff = "0.11.3"
+# SHA-256 on the ARMv8 SHA instructions, for the same check: it hashes a screenshot's samples, 17 MB,
+# twice per capture and once per paste. `sha2` 0.10 uses those instructions only with its `asm`
+# feature, a C build; this is already compiled for TLS (reqwest's rustls), and `default-features =
+# false` asks for nothing it does not already build. Measured on a 2940×1912 screenshot, debug: 51 ms
+# through `sha2`, against the paste's whole budget.
+aws-lc-rs = { version = "1.18.1", default-features = false }
+# In-app updates — `src/updates/`, `docs/distribution.md`.
+#
+# `~2.12.0`, not `2`: 2.13 requires tauri 2.12, so a caret requirement would drag tauri itself
+# up from the 2.11.5 in Cargo.lock as a side effect of adding a plugin.
+#
+# `default-features = false` drops two defaults on purpose, both because Cargo features unify
+# across the graph and the plugin's `reqwest` is the same crate as ours above:
+# - `rustls-tls` compiles `ring` and, on the first update check, installs it as the
+#   process-wide rustls provider — which would quietly move every later AI request from
+#   aws-lc-rs to ring mid-session. TLS still works without it: our `reqwest` enables `rustls`
+#   (aws-lc-rs), so the updater gets exactly the TLS stack every other request uses.
+# - `system-proxy` would switch on macOS proxy discovery for the AI transport too.
+# `zip` is only used on Windows; the macOS `.app.tar.gz` path needs flate2/tar, which the
+# plugin depends on unconditionally there.
+tauri-plugin-updater = { version = "~2.12.0", default-features = false }
+# One copy of Dibs per login: a second launch hands its argv to the running one and exits, so two
+# capture loops never write one SQLite file and two processes never race for one global chord
+# (TKT-044). What the running one does with that handoff — including relaunching into a build
+# that replaced it on disk — is `instance.rs`.
+#
+# `~2.4`, NOT `2`: every 2.5.x release requires tauri `^2.12`, and this lock has 2.11.5. A caret
+# here lets the resolver take 2.5 and drag tauri (and every crate under it) up with it, which is
+# an upgrade nobody asked for hiding inside a dependency add. 2.4.1 requires `^2.10`.
+tauri-plugin-single-instance = "~2.4.1"
+# ── Amazon Bedrock (`ai/bedrock.rs`, `ai/aws.rs`) ────────────────────────────
+# Asked for by the user: "can we use AWS Bedrock for the 'ask'? and use keys or local profiles".
+#
+# `aws-config` resolves a named profile the way the AWS CLI does — static keys,
+# `credential_process`, an `aws sso login` session, `role_arn` + `source_profile` — which is
+# several hundred lines of security-sensitive parsing and token handling Dibs should not
+# rewrite. Configured minimally, and every reason is a feature it would otherwise unify:
+# - `default-features = false` drops `default-https-client`, which is aws-smithy-http-client:
+#   hyper-rustls plus `rustls/prefer-post-quantum`, and a second HTTP client with its own pool,
+#   proxy discovery and redirect policy. The STS and SSO calls a profile can need go through
+#   `transport.rs` instead (`ai::aws::ThroughTransport`), so the socket stays one file wide.
+# - `credentials-process` turns on `tokio/process`, which every tokio dependant then compiles
+#   with once. It is the price of `credential_process`, the route corporate SSO tools use.
+# - `sso` brings aws-sdk-sso and aws-sdk-ssooidc (and `sha1`, for the token cache's file name).
+# - `rt-tokio` is the sleep the SDK's own timeouts need; tokio's `rt` is already on.
+# Not `credentials-login` (`aws login`): it adds `p256`, `rand` and aws-sdk-signin, and a
+# profile that needs it fails with the SDK's own words for why (`ai::aws::explain`).
+aws-config = { version = "1.13.0", default-features = false, features = ["rt-tokio", "credentials-process", "sso"] }
+# The `ProvideCredentials` trait and `Credentials` (whose secret half is zeroed on drop), named
+# directly because `aws-config` returns them. Already compiled by `aws-config`.
+aws-credential-types = "1.3.1"
+# SigV4. Signs the plain `HttpRequestSpec` the providers already build, so a signed request is
+# sent by `transport.rs` like every other — no SDK client for Bedrock itself, and no event-stream
+# decoder from it either (`ai/eventstream.rs` is ~150 lines and frames what this transport hands
+# it). Already compiled by `aws-config` (through aws-runtime).
+aws-sigv4 = "1.6.2"
+# The two traits `ThroughTransport` implements (`HttpClient`, `HttpConnector`) and the body type
+# they carry. Both already compiled by `aws-config`; named because the adapter is ours.
+aws-smithy-runtime-api = { version = "1.19.1", features = ["client"] }
+aws-smithy-types = "1.9.0"
+# `EnvConfigFiles`, which names the two files a profile is read from. `aws-config` re-exports it
+# only under a deprecated alias, which `-D warnings` refuses. Already compiled by `aws-config`.
+aws-runtime = "1.10.2"
+# The event stream's two CRC32s (`ai/eventstream.rs`). Already compiled for `png` and `flate2`.
+crc32fast = "1.5"
+# The host a user-typed `ai.compatibleBaseUrl` connects to (`ai/compatible.rs`), and what a logged
+# URL leaves out (`ai/provider.rs::redacted_url`): decided on what reqwest will connect to and
+# send, so decided by the parser reqwest connects with. Hand-written splits disagreed with it about
+# `\`, about `127.x.attacker.test` and about `https:////user:key@host` — found by `fuzz/`'s
+# `url_safety`. Already compiled for reqwest and tauri.
+url = "2.5.8"
+# Grapheme clusters, so the identifier verbs keep a combining mark with the letter it belongs to
+# (`actions/text.rs::words`). Already compiled for nucleo-matcher and tao, so naming it adds no build.
+unicode-segmentation = "1.13.3"
+# Time zones and dates for `answers/` — `3pm PST in Dubai`, `time in tokyo`, `days until christmas`:
+# IANA zones from the Mac's own tz database, DST-correct conversion, and calendar arithmetic that
+# clamps `Jan 31 + 1 month` rather than overflowing it. Already compiled at this version (serde_with
+# depends on it), so naming it adds no crate; the default features add reading /etc/localtime and
+# /usr/share/zoneinfo, which is the point.
+jiff = "0.2.37"
+# How many terminal columns a string takes, for "paste as aligned columns" and padded Markdown
+# tables (`actions/structure/width.rs`): a CJK ideograph or a wide emoji is two, a combining mark
+# none. It is the Unicode East Asian Width data, generated from the UCD by the same unicode-rs
+# project as `unicode-segmentation` above, with no dependencies of its own. A hand-written range
+# table would be right for one Unicode version and quietly wrong after the next. The one crate
+# "paste as structure" adds: CSV, Markdown, aligned text, HTML tables and the order-keeping JSON
+# reader are hand-written (each module says why).
+unicode-width = "0.2"
+# ── The Obsidian vault (`src/vault/`) ────────────────────────────────────────
+# The vault index's walk. Already in Cargo.lock (2.5.0, through the Tauri build crates), and the
+# one thing it does that a hand-written `read_dir` recursion would have to re-learn is not
+# following a symlink loop while still reporting each entry's own file type.
+walkdir = "2.5"
+# Unicode canonical composition (NFC) at one boundary only: the provider gate's match of Obsidian's
+# excluded files against the opened note's path (`vault/config.rs::canonical`). APFS treats
+# canonically equivalent names as one name, and the search fold in `store/normalize.rs` is not NFC:
+# it never composes Hangul or a second mark, and it width-folds, which APFS does not (review 23).
+# From the unicode-rs project, like `unicode-segmentation` and `unicode-width`; its one dependency,
+# `tinyvec`, is already in Cargo.lock, and `fuzz/` already uses this 0.1 line.
+unicode-normalization = "0.1"
+# The vault's watcher: FSEvents on macOS (`macos_fsevent`, the default, through `fsevent-sys` —
+# C bindings to CoreServices, no objc2), inotify on Linux, so the module stays portable and its
+# tests run on the Linux builder. `~8.1.0`, NOT `8`: 8.2 declares `rust-version = 1.85` and moves
+# its macOS backend to `objc2-core-services`; this crate's MSRV is 1.82 and its objc2 is pinned
+# to tauri-nspanel's. 8.1 declares 1.77.
+notify = "~8.1.0"
+# System Settings from the field (`settings_panes/`): the panes' `Info.plist`s, their `.loctable`s and
+# their `.searchTerms` — XML and binary plists on the sealed system volume, plus the `.prefPane`s in
+# the two `PreferencePanes` folders, read with bounded sizes. A dependency of the app now, not only
+# of the tests: already compiled for every target by `tauri-utils`, so naming it adds no build. The
+# recall web archives are still read by `recall::source::bplist`'s own walker, because this crate's
+# general reader follows every shared reference; its tests write those archives with this crate.
+plist = "1"
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt"] }
+# Property tests for the parsers of untrusted input — round trips, idempotence, chunk boundaries —
+# so the invariants the fuzz targets in `fuzz/` check also run in every `cargo test`, at a few
+# hundred cases each.
+#
+# `~1.9.0`, not `1.9`: 1.9 is the newest whose `rust-version` is this crate's MSRV (1.82). A caret
+# resolved to 1.12, which needs 1.88 — a dev-dependency moving the MSRV without anyone choosing to.
+# `default-features = false` drops `fork` and `timeout`, which run each case in a child process
+# (rusty-fork, wait-timeout) and would only slow down tests that are pure functions.
+proptest = { version = "~1.9.0", default-features = false, features = ["std"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+# `unwind`, not `abort`, despite the size cost.
+#
+# The clipboard poller wraps each iteration in `catch_unwind` so one hostile clip
+# cannot kill the loop. Under `panic = "abort"` that guard is inert, so a single
+# panic in a capture would silently stop all capture for the rest of the session
+# — and the user would not find out until they went looking for something they
+# copied an hour ago. A clipboard manager that quietly stops recording is worse
+# than a slightly larger binary.
+panic = "unwind"
+strip = true
+
+# Debug builds are run interactively during development; a little optimisation
+# makes the 200ms clipboard poller and the FTS queries behave like the real thing.
+[profile.dev]
+opt-level = 1
+# Line tables, not full debuginfo: a panic backtrace still names the file and line,
+# which is what the crash log needs, while the build stops carrying the variable-level
+# debug info nobody steps through. Full debuginfo across ~620 crates made a warm
+# target directory 11 GB and each worktree's own rebuild of this crate several more.
+debug = "line-tables-only"
+
+# Dependencies carry no debuginfo at all. Nobody debugs inside tauri or rusqlite from
+# here, and this is most of the target directory's size.
+[profile.dev.package."*"]
+debug = false
+
+# `cargo test` (and `cargo clippy --all-targets`' test targets) carry none either, Dibs's own crate
+# included: the line tables `dev` keeps are for the app the owner runs, and a test binary is read by
+# nobody's debugger. A failing test still names its file and line — a panic's location is not
+# debuginfo — and `RUST_BACKTRACE=1` still names every function; for line numbers in a backtrace,
+# run that one test with `CARGO_PROFILE_TEST_DEBUG=line-tables-only`. Cargo strips std's debuginfo too
+# when a profile asks for none. Measured on the EC2 builder, 2026-10-29 (cold `cargo test --no-run`,
+# then `cargo clippy --all-targets`): 3.87 GB → 2.71 GB, the 25 test and app binaries 1.31 GB →
+# 0.33 GB, and a one-line edit's rebuild of the tests 68 s → 62 s. On the Mac, where line tables stay
+# in the object files beside each binary (`split-debuginfo = "unpacked"`), it also ends the 2 GB of
+# `.o` files the shared target had kept. `test` inherits `dev`'s opt-level and its dependency override.
+[profile.test]
+debug = false
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Pinned to an exact rev: a branch dependency moves under you and breaks a
+# sibling stream's build for no reason. v2.1 is the active line for Tauri 2.
+tauri-nspanel = { git = "https://github.com/ahkohd/tauri-nspanel", rev = "c9ec2130422200f0863b23dfdad02b133a529b07", version = "2.1.0" }
+
+# These versions MUST match tauri-nspanel 2.1.0's own objc2 dependencies
+# (objc2 0.6.1 / objc2-app-kit 0.3.1 / objc2-foundation 0.3.1). Mismatched
+# majors produce two incompatible copies of NSWindow and the panel handoff
+# stops type-checking. Verify with `cargo tree -d | grep objc2` after changes.
+objc2 = "0.6.1"
+# Blocks for AppKit's event monitors (`platform/macos/double_tap.rs`). Already in the
+# graph — objc2-app-kit depends on it — so naming it adds no build.
+block2 = "0.6"
+objc2-app-kit = { version = "0.3.1", features = [
+  # `addGlobalMonitorForEventsMatchingMask:handler:` and its local twin take a block.
+  "block2",
+  "NSApplication",
+  "NSEvent",
+  "NSGraphics",
+  "NSPanel",
+  "NSPasteboard",
+  "NSResponder",
+  "NSRunningApplication",
+  # *Save image as…* (`platform/macos/save_dialog.rs`).
+  "NSSavePanel",
+  # Settings › Obsidian's "Choose folder…" (`platform/macos/save_dialog.rs`, `MacFolderDialog`).
+  "NSOpenPanel",
+  # The shell's enable dialog, in front of the panel (`platform/macos/alert.rs`). Already compiled —
+  # another crate turns on objc2-app-kit's defaults — so naming them adds no build.
+  "NSAlert",
+  "NSButton",
+  "NSControl",
+  "NSScreen",
+  "NSView",
+  "NSWindow",
+  "NSWorkspace",
+  # `NSBitmapImageRep` from a PNG and its `TIFFRepresentation` (`platform/macos/image.rs`).
+  # Already compiled — another crate turns on objc2-app-kit's defaults — so naming them adds no build.
+  "NSBitmapImageRep",
+  "NSImageRep",
+  "NSColorSpace",
+  # `pasteboardItems`, so a copy of several files is read item by item
+  # (`platform/macos/clipboard.rs`, `file_urls`). Already compiled, like the three above.
+  "NSPasteboardItem",
+  # `iconForContentType:`, a System Settings pane's own sidebar icon by its declared type, and
+  # `openURLs:withApplicationAtURL:…` for a third-party `.prefPane` (`platform/macos/system_settings.rs`).
+  "objc2-uniform-type-identifiers",
+] }
+# The `UTType` `iconForContentType:` takes (`platform/macos/system_settings.rs`): the objc2 framework
+# crate of the release already in the lock (0.3.2, as objc2-natural-language and objc2-vision below),
+# so it adds bindings and no second objc2. Defaults off; `UTType` is the one class used.
+objc2-uniform-type-identifiers = { version = "0.3.2", default-features = false, features = ["std", "UTType"] }
+# Wi‑Fi on and off (`settings_panes::extras`, `platform/macos/system_settings.rs`): CoreWLAN's
+# `CWWiFiClient.interface` and `-[CWInterface setPower:error:]`, public since 10.6. Power only — never
+# the network's name, which needs Location. Measured on macOS 26.7.1: a set asks for nothing unless
+# the user turned on Wi‑Fi's "require administrator" option. Same release as the line above.
+objc2-core-wlan = { version = "0.3.2", default-features = false, features = ["std", "CWInterface", "CWWiFiClient"] }
+objc2-foundation = { version = "0.3.1", features = [
+  "NSArray",
+  # `preferredLanguages`, for the language System Settings' panes are named in
+  # (`platform/macos/system_settings.rs`). Already compiled — another crate turns on
+  # objc2-foundation's defaults — so naming it adds no build.
+  "NSLocale",
+  # `NSBundle` reads a *binary* Info.plist, which the XML sniffing in
+  # `actions::apps` cannot — that is why the app verbs use it for the version.
+  "NSBundle",
+  "NSData",
+  "NSDictionary",
+  "NSEnumerator",
+  "NSError",
+  # `trashItemAtURL:` — moving an application bundle to the Trash rather than
+  # deleting it, so "Delete them" stays recoverable.
+  "NSFileManager",
+  "NSGeometry",
+  # `addObserverForName:object:queue:usingBlock:` for the display-change observer
+  # (`platform/macos/panel.rs`): the centre is in NSNotification, the main queue in
+  # NSOperation, and the block form needs `block2`.
+  "NSNotification",
+  "NSOperation",
+  "block2",
+  "NSString",
+  "NSURL",
+  # `stringForKey:` for `AppleInterfaceStyle` (dark mode, read) and
+  # `initWithSuiteName:` + `setBool:forKey:` for Finder's `CreateDesktop` — the
+  # two system verbs that are a preference rather than a call.
+  "NSUserDefaults",
+] }
+
+# Recall (`platform/macos/natural_language.rs`, `platform/macos/vision.rs`): Apple's on-device
+# sentence embedding (`NLEmbedding`) and text recognition (`VNRecognizeTextRequest`), the two
+# engines behind "find by meaning" and "text in images". The objc2 framework crates of the same
+# release as the objc2-foundation 0.3.2 / objc2 0.6.4 already in the lock (both require
+# objc2 >=0.6.2, objc2-foundation 0.3.2), so they add bindings and no second objc2. Default
+# features off: each crate's defaults are every class in the framework, and these are the only
+# ones used. They link NaturalLanguage.framework and Vision.framework, both in macOS 13.
+objc2-natural-language = { version = "0.3.2", default-features = false, features = ["std", "NLEmbedding", "NLLanguage"] }
+# Vision, for both readers over one request (`platform/macos/vision.rs`): recall's text of an
+# image clip (`MacRecognizer`, `recall::ocr::Recognizer`) and structure's lines with their pixel
+# boxes for a table in a screenshot (`MacTextRecognizer`, `actions::structure::image::TextRecognizer`,
+# in `vision_text.rs`). One line with the union of both streams' features: std + VNObservation +
+# VNRecognizeTextRequest + VNRequest + VNRequestHandler for the text, and `VNTypes` (a line's
+# confidence) and `objc2-core-foundation` (the `CGRect` of `boundingBox`; objc2-core-foundation
+# 0.3.2 is already compiled for AppKit) for the boxes.
+objc2-vision = { version = "0.3.2", default-features = false, features = [
+  "std",
+  "VNObservation",
+  "VNRecognizeTextRequest",
+  "VNRequest",
+  "VNRequestHandler",
+  "VNTypes",
+  "objc2-core-foundation",
+] }
+
+# Synthetic ⌘V (CGEventPost) and the Accessibility API.
+core-graphics = "0.24"
+core-foundation = "0.10"
+# Whether a key is in the login keychain without reading it (`secrets::Secrets::stored`): an
+# attribute-only `SecItemCopyMatching`, which `keyring` has no call for. The 3.7 already in the lock
+# as keyring's own, so nothing new is compiled.
+security-framework = "3"
+
+# `cfg(fuzzing)` is set by `cargo fuzz` (`src-tauri/fuzz/`), and is what compiles `src/fuzzing.rs`
+# into the library the fuzz targets link. Declared so the stable build's `unexpected_cfgs` lint —
+# an error under the gate's `-D warnings` — knows it is a name on purpose rather than a typo.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(fuzzing)"] }

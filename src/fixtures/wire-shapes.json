@@ -1,0 +1,73 @@
+{
+  "ask_on_device_status": {
+    "appleChosen": "boolean",
+    "askOn": "boolean",
+    "canOpenSettings": "boolean",
+    "detail": "string",
+    "notice": "string",
+    "reason": "string",
+    "state": "string",
+    "title": "string"
+  },
+  "ask_selection": {
+    "appName": "string",
+    "bundleId": "string",
+    "chars": "number",
+    "text": "string",
+    "truncated": "boolean"
+  },
+  "ask_verb": {
+    "chars": "number",
+    "onDevice": "boolean",
+    "sourceLabel": "string",
+    "started": "boolean",
+    "title": "string",
+    "truncated": "boolean",
+    "via": "string"
+  },
+  "get_conversation": {
+    "conversation": {
+      "createdAt": "string",
+      "id": "string",
+      "model": "string",
+      "provider": "string",
+      "title": "string",
+      "updatedAt": "string"
+    },
+    "messages": [
+      {
+        "content": "string",
+        "conversationId": "string",
+        "createdAt": "string",
+        "id": "string",
+        "role": "string",
+        "usage": {
+          "inputTokens": "number",
+          "outputTokens": "number"
+        }
+      }
+    ]
+  },
+  "list_conversations": [
+    {
+      "createdAt": "string",
+      "id": "string",
+      "messageCount": "number",
+      "model": "string",
+      "preview": "string",
+      "provider": "string",
+      "title": "string",
+      "updatedAt": "string"
+    }
+  ],
+  "list_saved_prompts": [
+    {
+      "id": "string",
+      "keyword": "string",
+      "model": "string",
+      "provider": "string",
+      "template": "string",
+      "title": "string"
+    }
+  ]
+}

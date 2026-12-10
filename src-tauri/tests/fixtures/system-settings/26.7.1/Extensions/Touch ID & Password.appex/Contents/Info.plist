@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.Touch-ID-Settings.extension</string>
+	<key>CFBundleDisplayName</key>
+	<string>Touch ID &amp; Password</string>
+	<key>CFBundleName</key>
+	<string>Touch ID &amp; Password</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>EXAppExtensionAttributes</key>
+	<dict>
+		<key>EXExtensionPointIdentifier</key>
+		<string>com.apple.Settings.extension.ui</string>
+		<key>SettingsExtensionAttributes</key>
+		<dict>
+			<key>allowsXAppleSystemPreferencesURLScheme</key>
+			<true/>
+			<key>searchTermsFileName</key>
+			<string>TouchIDPassword</string>
+			<key>representations</key>
+			<array>
+				<dict>
+					<key>hidden</key>
+					<true/>
+					<key>predicate</key>
+					<string>user.isguest == YES</string>
+				</dict>
+				<dict>
+					<key>hiddenSearchAnchors</key>
+					<array>
+						<string>TouchID</string>
+					</array>
+					<key>predicate</key>
+					<string>device.touchID != YES</string>
+					<key>sidebar-iconUTTypeIdentifier</key>
+					<string>com.apple.Touch-ID-Settings.Sidebar-password</string>
+					<key>sidebar-name</key>
+					<string>Login Password</string>
+					<key>sidebar-uuid</key>
+					<string>TouchIDPasswordPrefs</string>
+				</dict>
+				<dict>
+					<key>predicate</key>
+					<string>device.touchID == YES</string>
+					<key>sidebar-iconUTTypeIdentifier</key>
+					<string>com.apple.Touch-ID-Settings.Sidebar-touch-id</string>
+					<key>sidebar-name</key>
+					<string>Touch ID &amp; Password</string>
+					<key>sidebar-uuid</key>
+					<string>TouchIDPasswordPrefs</string>
+				</dict>
+			</array>
+			<key>hasPersonalities</key>
+			<true/>
+			<key>legacyBundleIdentifier</key>
+			<string>com.apple.preferences.password</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

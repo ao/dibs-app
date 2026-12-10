@@ -1,0 +1,115 @@
+{
+  "about": "Which words are snippet names: Rust's snippets::names::validate and the field's isValidName (route.ts) are both held to these answers. Rust's rule is char::is_alphanumeric, Unicode's Alphabetic or Numeric, which is wider than the letters and numbers categories: it takes the vowel signs of Thai and the Indic scripts and Arabic's vowel marks.",
+  "cases": [
+    {
+      "in": "sig",
+      "valid": true,
+      "why": "a plain name"
+    },
+    {
+      "in": "SIG",
+      "valid": true,
+      "why": "capitals"
+    },
+    {
+      "in": "a.b-c_d",
+      "valid": true,
+      "why": "the three marks a name may hold"
+    },
+    {
+      "in": "9lives",
+      "valid": true,
+      "why": "a digit may start it"
+    },
+    {
+      "in": "café",
+      "valid": true,
+      "why": "a precomposed accent is a letter"
+    },
+    {
+      "in": "日本",
+      "valid": true,
+      "why": "Han"
+    },
+    {
+      "in": "½cup",
+      "valid": true,
+      "why": "a numeric fraction is a number"
+    },
+    {
+      "in": "สวัสดี",
+      "valid": true,
+      "why": "Thai: its vowel signs are Alphabetic, not letters"
+    },
+    {
+      "in": "दे",
+      "valid": true,
+      "why": "Devanagari: a vowel sign is Alphabetic"
+    },
+    {
+      "in": "মা",
+      "valid": true,
+      "why": "Bengali: a vowel sign is Alphabetic"
+    },
+    {
+      "in": "سَلام",
+      "valid": true,
+      "why": "Arabic: a fatha is Alphabetic"
+    },
+    {
+      "in": "Ⓐ1",
+      "valid": true,
+      "why": "a circled letter is Alphabetic"
+    },
+    {
+      "in": "ssssssssssssssssssssssssssssssss",
+      "valid": true,
+      "why": "thirty-two characters, the most"
+    },
+    {
+      "in": "sssssssssssssssssssssssssssssssss",
+      "valid": false,
+      "why": "thirty-three characters"
+    },
+    {
+      "in": "",
+      "valid": false,
+      "why": "empty"
+    },
+    {
+      "in": "-sig",
+      "valid": false,
+      "why": "a mark may not start it"
+    },
+    {
+      "in": "_sig",
+      "valid": false,
+      "why": "nor an underscore"
+    },
+    {
+      "in": "my sig",
+      "valid": false,
+      "why": "a space ends a name"
+    },
+    {
+      "in": "sig;",
+      "valid": false,
+      "why": "punctuation"
+    },
+    {
+      "in": "नमस्ते",
+      "valid": false,
+      "why": "a virama is not Alphabetic, so today's rule refuses the word: a gap in the rule, not a wish — widen both sides together"
+    },
+    {
+      "in": "café",
+      "valid": false,
+      "why": "an accent typed apart (NFD) is not Alphabetic, so today's rule refuses it: the same gap"
+    },
+    {
+      "in": "🐦",
+      "valid": false,
+      "why": "an emoji is a symbol"
+    }
+  ]
+}

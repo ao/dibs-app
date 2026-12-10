@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Privacy_AllFiles</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Apps den Zugriff auf alle Benutzerdateien erlauben</string>
+				<key>index</key>
+				<string>Dateien, Vollzugriff auf die Festplatte, vollständig, voll, Festplatte</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_ScreenCapture</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Apps das Aufnehmen deines Bildschirms erlauben</string>
+				<key>index</key>
+				<string>Bildschirm, aufnehmen, Aufnahme, teilen, Video, senden, aufzeichnen, Aufzeichnung, Datenschutz</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_Automation</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Apps die Automatisierung deines Mac erlauben</string>
+				<key>index</key>
+				<string>steuern, Steuerung, andere Apps, App, Automation, Automatisierung, Datenschutz</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_Accessibility</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Apps für die Bedienungshilfe die Steuerung dieses Computers erlauben</string>
+				<key>index</key>
+				<string>Universal, Zugriff, Bedienungshilfen, behindert, versehrt, AssistiveControl, Mobilität, Rollstuhl, Eingabe, Steuerung</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_ListenEvent</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Apps die Überwachung der Tastatureingaben erlauben</string>
+				<key>index</key>
+				<string>hören, Datenschutz, Tastatur, Taste, Eingabe, eingeben, schreiben, überwachen</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_SystemServices</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Systemdiensten den Zugriff auf deinen Standort erlauben</string>
+				<key>index</key>
+				<string>Ort, Standort, Dienst, Zeit, Zone, Zugriff, Werbung, meinen Mac finden, meinen Mac suchen, wo ist mein Mac, Home, HomeKit, Spotlight, Datenschutz, Privatsphäre, Systemdienste, ortsbezogene Hinweise, ortsabhängige Hinweise, Vorschläge, ortsbezogene Vorschläge, ortsabhängige Vorschläge, wichtige Orte und Routen, Zeitzone festlegen, Zeitzone und Systemanpassung, Zeitzone &amp; Systemanpassung, Zeitzone, Systemanpassung, Standortsymbol im Kontrollzentrum anzeigen, Systemdiensten Bestimmung deines Standorts erlauben, Standortsymbol im Kontrollzentrum einblenden, Netzwerk, Netzwerk und kabellose Kommunikation, Netzwerk und drahtlose Kommunikation, kabellos, drahtlos</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Privacy_AppBundles</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Apps das Aktualisieren oder Löschen anderer Apps erlauben</string>
+				<key>index</key>
+				<string>Apps, App-Verwaltung, Verwaltung</string>
+			</dict>
+		</array>
+	</dict>
+	<key>FileVault</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>FileVault</string>
+				<key>index</key>
+				<string>Festplatte, Volume, verschlüsseln, verschlüsselt, Verschlüsselung, FileVault, Wiederherstellung, Schlüssel, Wiederherstellungsschlüssel, entschlüsseln</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

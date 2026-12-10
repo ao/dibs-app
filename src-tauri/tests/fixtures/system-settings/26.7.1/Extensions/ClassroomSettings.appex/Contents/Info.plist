@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.Classroom-Settings.extension</string>
+	<key>CFBundleDisplayName</key>
+	<string>Classroom</string>
+	<key>CFBundleName</key>
+	<string>ClassroomSettings</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>EXAppExtensionAttributes</key>
+	<dict>
+		<key>EXExtensionPointIdentifier</key>
+		<string>com.apple.Settings.extension.ui</string>
+		<key>SettingsExtensionAttributes</key>
+		<dict>
+			<key>allowsXAppleSystemPreferencesURLScheme</key>
+			<true/>
+			<key>searchTermsFileName</key>
+			<string>Classroom</string>
+			<key>providesAvailabilityCheck</key>
+			<true/>
+			<key>legacyBundleIdentifier</key>
+			<string>com.apple.ClassroomSettings</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ScreenSaver</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Bildschirmschoner starten, wenn inaktiv</string>
+				<key>index</key>
+				<string>deaktivieren, starten, aktivieren, anpassen, ändern, Bildschirmschoner, deaktiviert, aktiviert, angepasst, Anpassung, Änderung, Verzögerung</string>
+			</dict>
+		</array>
+	</dict>
+	<key>DisplayOff</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Display bei Inaktivität deaktivieren</string>
+				<key>index</key>
+				<string>Displays, Bildschirme, Monitore, heller, dimmen, Ruhezustand, aufwecken, ausschalten, starten, Strom, ein, aus, Elektrizität, grün, einsparen, sparen, Einsparung, erhalten, Umgebung, Ladung, Stecker, abgesteckt, optimieren, Performance, Leistung, Prozessor, automatisch, Helligkeit, schwarz, leer, dunkler, gedimmt, abdunkeln, schlafen, Ruhemodus, aktivieren, Aktivierung, Ruhezustand beenden, runterfahren, ausmachen, einschalten, Erhaltung, geladen, laden, angesteckt, anschließen, nicht angeschlossen, netzunabhängig, optimiert, optimal, Optimierung, automatisiert, automatisieren, Automatik, Batterie, Adapter</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Password</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Zum Beenden des Ruhezustands Passwort anfordern</string>
+				<key>index</key>
+				<string>Bildschirm, schonen, Passwort, Kennwort, Authentifizierung, sperren, entsperren, ruhen, aufwecken, schlafen, Ruhezustand, Bildschirmschoner, Passwort, authentifiziert, Authentisierung, Authentifizierung, gesperrt, Sperren, Ruhe</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Sicherheitseinstellungen</string>
+				<key>index</key>
+				<string>sicher, sichern, Datenschutz, Sicherheit, Schutz, geschützt, gesichert, schützen, Sicherung</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

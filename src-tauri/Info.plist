@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Merged by Tauri's bundler into the Info.plist it generates.
+
+  The usage strings macOS shows when Dibs first does something that needs a privacy
+  permission. Without them the request fails with no prompt at all (an Apple Events call
+  gets -1743), which is how sleep, restart, shut down, log out and dark mode would have
+  failed silently: they are AppleScript sent to System Events (platform/macos/system.rs).
+  The same key covers Finder: the shell's folder chip asks Finder for its front window
+  (platform/macos/shell.rs), which is where the Automation prompt for Finder comes from;
+  typing ~ asks Finder only once that is granted, and never prompts itself.
+  The Bluetooth verbs read and set the controller's power state through IOBluetooth.
+
+  The folder strings are for typing a path in the field (`~/Desktop`, `~/Library/CloudStorage`,
+  `/Volumes`): macOS asks the first time Dibs lists one of those folders, which is only ever
+  because the user typed or chose it (src-tauri/src/files/). The File Provider string also covers
+  sync's folder in any cloud provider (FX-P): ready is not sending (the owner's ruling 1), so it
+  says sync keeps a copy only once another Mac joins or the user asks for one (`sync.backup`).
+
+  Calendars and Reminders are EventKit (src-tauri/src/agenda/): the *FullAccess* keys are macOS 14+'s, the
+  plain ones macOS 13's older single grant — without the one for the running OS, EventKit's
+  request ends the process rather than asking.
+-->
+<plist version="1.0">
+<dict>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>Dibs asks System Events to sleep, restart, shut down or log out of your Mac, or to switch dark mode, when you choose one of those actions. It asks Finder which folder its front window shows, so a shell command you run from Finder runs there, and ~ can offer that folder.</string>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>Dibs turns Bluetooth on or off when you choose that action.</string>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>Dibs lists your Desktop when you type a path to it, so you can open, Quick Look or act on its files.</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>Dibs lists your Documents when you type a path to them, so you can open, Quick Look or act on your files.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>Dibs lists your Downloads when you type a path to them, so you can open, Quick Look or act on your files.</string>
+  <key>NSRemovableVolumesUsageDescription</key>
+  <string>Dibs lists a USB disk or memory card when you type a path to it or choose it under ~.</string>
+  <key>NSNetworkVolumesUsageDescription</key>
+  <string>Dibs lists a network disk when you type a path to it or choose it under ~.</string>
+  <key>NSFileProviderDomainUsageDescription</key>
+  <string>Dibs lists your OneDrive, Google Drive, Dropbox or iCloud folders when you type a path to them, and never downloads a file you have not asked for. If you set up sync, it also keeps an encrypted copy of your history in its own “Dibs Sync” folder — only once it syncs with another of your Macs, or you ask it to — and downloads what your other Macs put there.</string>
+  <key>NSCalendarsFullAccessUsageDescription</key>
+  <string>Dibs reads your calendar when you ask it something like "next meeting" or "agenda" and press Return. Nothing is read while you type unless you turn that on, and nothing leaves your Mac.</string>
+  <key>NSCalendarsUsageDescription</key>
+  <string>Dibs reads your calendar when you ask it something like "next meeting" or "agenda" and press Return. Nothing is read while you type unless you turn that on, and nothing leaves your Mac.</string>
+  <key>NSRemindersFullAccessUsageDescription</key>
+  <string>Dibs adds a reminder when you type something like "remind me at 5 to call Sam" and press Return, and can take it back right after with Command-Z.</string>
+  <key>NSRemindersUsageDescription</key>
+  <string>Dibs adds a reminder when you type something like "remind me at 5 to call Sam" and press Return, and can take it back right after with Command-Z.</string>
+</dict>
+</plist>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>General_Main</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Mit WLAN verbinden</string>
+				<key>index</key>
+				<string>AirPort, andere Netzwerke, bekannte Netzwerke, Netzwerke, verbinden</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>WLAN</string>
+				<key>index</key>
+				<string>drahtlos, 802.11, WLAN, WiFi, Wi-Fi, WLAN aktivieren, WLAN einschalten, WLAN deaktivieren, WLAN ausschalten, automatisch mit Netzwerken verbinden</string>
+			</dict>
+		</array>
+	</dict>
+	<key>General_Details</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Aktuelle Netzwerkdetails</string>
+				<key>index</key>
+				<string>IP-Tracking, WPA, Internet, automatisch verbinden, geringe Daten, wenig Daten, Tracking beschränken, Tracking einschränken</string>
+			</dict>
+		</array>
+	</dict>
+	<key>General_Join</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Auf Netzwerke hinweisen</string>
+				<key>index</key>
+				<string>auf Netzwerke hinweisen, Netzwerke</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Zugriff auf Hotspots anfordern</string>
+				<key>index</key>
+				<string>Zugriff auf Hotspots anfordern, Hotspot</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

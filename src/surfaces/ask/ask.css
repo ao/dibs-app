@@ -1,0 +1,757 @@
+/*
+ * Ask surface styles.
+ *
+ * Every colour here is a `tokens.css` custom property, or a `color-mix()`
+ * derived from one. Nothing is a literal. That is not tidiness for its own
+ * sake — it is the only way the light and dark palettes both stay correct
+ * without a second stylesheet, and it means a change to `--dibs-accent` moves the
+ * syntax highlighting, the badges and the caret with it.
+ *
+ * Syntax highlighting needs more hues than the six tokens define, so it derives
+ * them: keywords take the accent, strings and numbers are mixed off the danger
+ * hue, comments are the muted foreground. A first-class syntax palette belongs in
+ * `tokens.css` eventually (see the stream report); until then these live here and
+ * are still, strictly, derived from the design system.
+ */
+
+/* ── The window box ───────────────────────────────────────────────────────── */
+
+/*
+ * The browser's default `body { margin: 8px }` plus `.dibs-root { height: 100vh }`
+ * makes the panel 16px taller than the window that contains it, pushing the
+ * footer past the bottom edge. In the shipped 640×480 Ask window
+ * (`tauri.conf.json`) that clips the model name and the key hints clean off —
+ * the default case, not an edge case.
+ *
+ * Scoped to `[data-surface='ask']`, which `main.tsx` sets on `<html>`. A reset
+ * this global really belongs in `tokens.css`, but that file is
+ * orchestrator-owned, and the clipboard surface has the same latent bug — see
+ * the stream report. The descendant selector is also what keeps the height
+ * override winning over `.dibs-root`'s `100vh` no matter which stylesheet the
+ * bundler emits first.
+ */
+html[data-surface='ask'],
+html[data-surface='ask'] body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  /* Only the panel's own regions scroll; a document-level scrollbar on a
+   * floating overlay is never right. */
+  overflow: hidden;
+  /* The window is `transparent: true`, so an opaque body would square off the
+   * panel's rounded corners. */
+  background: transparent;
+}
+
+html[data-surface='ask'] #root { height: 100%; }
+
+.ask-root {
+  /* `.dibs-toast` and the overlays are absolutely positioned against this. */
+  position: relative;
+
+  /* 100% of the real window, rather than 100vh of a viewport that the body
+   * margin has already offset. `border-box` matters as much as the height:
+   * `.dibs-root` draws a 1px hairline border, and under the default `content-box`
+   * that makes the panel two pixels taller than the window and shaves the
+   * bottom off the footer. */
+  box-sizing: border-box;
+  height: 100%;
+  max-height: 100%;
+
+  /* A reading measure, not a full-width paragraph. Long streamed answers at
+   * panel width are unreadable, and the panel is 450px wide by default. */
+  --ask-measure: 70ch;
+  --ask-prose-size: calc(var(--dibs-text) + var(--dibs-hairline));
+  --ask-prose-leading: 1.62;
+
+  --ask-tint: color-mix(in oklab, var(--dibs-accent) 8%, var(--dibs-surface));
+  --ask-code-bg: color-mix(in oklab, var(--dibs-surface) 88%, var(--dibs-fg));
+  --ask-syntax-comment: var(--dibs-fg-muted);
+  --ask-syntax-keyword: var(--dibs-accent);
+  --ask-syntax-string: color-mix(in oklab, var(--dibs-danger) 72%, var(--dibs-fg));
+  --ask-syntax-number: color-mix(in oklab, var(--dibs-danger) 42%, var(--dibs-accent));
+  --ask-syntax-punct: color-mix(in oklab, var(--dibs-fg-muted) 65%, var(--dibs-fg));
+}
+
+/* ── Composer ─────────────────────────────────────────────────────────────── */
+
+.ask-composer {
+  resize: none;
+  overflow-y: auto;
+  /* About six lines at the composer's own size, so a pasted paragraph scrolls
+   * rather than eating the thread. Derived, because a literal would stop being six
+   * lines the moment the text dial moved. */
+  max-height: calc(var(--dibs-text-lg) * 1.45 * 6);
+  line-height: 1.45;
+  font-family: inherit;
+}
+
+/* The hub's Ask chip, at the composer's left in one row: the row takes the composer's
+ * rule, and the composer takes what is left of the width. */
+.ask-fieldrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+.ask-fieldrow > .dibs-hub-scopechip {
+  margin-left: var(--dibs-pad);
+}
+
+.ask-fieldrow > .ask-composer {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  border-bottom: none;
+}
+
+/* ── Saved-prompt suggestions ─────────────────────────────────────────────── */
+
+.ask-suggestions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: var(--dibs-pad-sm);
+  align-items: center;
+  padding: var(--dibs-pad-xs) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  overflow-x: auto;
+}
+
+.ask-suggestion {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dibs-pad-xs);
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.ask-suggestion[data-primary] {
+  background: var(--dibs-selected);
+  color: var(--dibs-fg);
+}
+
+.ask-suggestion-title { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
+.ask-suggestion-hint { margin-left: var(--dibs-pad-xs); }
+
+/* ── Context chip ─────────────────────────────────────────────────────────── */
+
+.ask-context {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dibs-pad-xs);
+  padding: var(--dibs-pad-sm) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  background: var(--ask-tint);
+}
+
+.ask-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+.ask-chip-icon { color: var(--dibs-accent); }
+.ask-chip-source { font-weight: 600; }
+.ask-chip-count { color: var(--dibs-fg-muted); font-variant-numeric: tabular-nums; }
+
+/* Not a warning colour by accident — a truncated attachment is the case where
+ * what the chip says and what the user assumes diverge. */
+.ask-chip-warn { color: var(--dibs-danger); }
+
+.ask-chip-detach {
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  line-height: 1;
+  padding: var(--dibs-space-xs) var(--dibs-space-sm);
+  cursor: default;
+}
+
+/* Detaching the context is the destructive half of the chip, so it colours on
+ * approach — by pointer *or* by keyboard, which is the half that was missing. */
+.ask-chip-detach:hover,
+.ask-chip-detach:focus-visible { color: var(--dibs-danger); }
+
+.ask-chip-preview {
+  flex: 1 0 100%;
+  max-height: 8em;
+  margin: var(--dibs-pad-xs) 0 0;
+  padding: var(--dibs-pad-sm);
+  overflow: auto;
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg-muted);
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+/* ── Inline API key prompt ────────────────────────────────────────────────── */
+
+/*
+ * Sits directly under the composer, where the question it is holding up still
+ * is. Tinted like the context chip rather than coloured like an error: a missing
+ * key is a setup step, not a failure, and the field is the whole point.
+ */
+.ask-keyprompt {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-pad-xs);
+  padding: var(--dibs-pad-sm) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  background: var(--ask-tint);
+}
+
+.ask-keyprompt-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--dibs-pad-sm); }
+.ask-keyprompt-title { font-weight: 600; }
+.ask-keyprompt-note { color: var(--dibs-fg-muted); font-size: var(--dibs-text-sm); }
+
+.ask-keyprompt-row { display: flex; align-items: center; gap: var(--dibs-pad-xs); }
+
+/* `.dibs-search` is full-width by design; here it shares the row with two buttons. */
+.ask-keyprompt-field { flex: 1; min-width: 0; margin: 0; }
+
+.ask-keyprompt-save,
+.ask-keyprompt-cancel {
+  flex: 0 0 auto;
+  padding: var(--dibs-space-xs) var(--dibs-space-lg);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+.ask-keyprompt-save {
+  border-color: color-mix(in oklab, var(--dibs-accent) 45%, var(--dibs-border));
+  color: var(--dibs-accent);
+}
+
+.ask-keyprompt-save:disabled,
+.ask-keyprompt-cancel:disabled { opacity: 0.5; }
+
+.ask-keyprompt-error { color: var(--dibs-danger); font-size: var(--dibs-text-sm); }
+
+/* ── Setting Ask up ─────────────────────────────────────────────────────────
+ *
+ * Two cards share this: `AskOff`, the Ask tab while Ask AI is off, and the empty state's
+ * "add a key / choose a model" step. Tinted like the key prompt, for the same reason: this is
+ * a setup step, not a failure. One primary action each, so the next keystroke has an obvious
+ * home.
+ */
+.ask-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--dibs-pad-xs);
+  max-width: 46ch;
+  padding: var(--dibs-pad) var(--dibs-pad);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-md);
+  background: var(--ask-tint);
+}
+
+/* The off card stands alone in the pane, so it is placed rather than stacked. */
+.ask-off { margin: var(--dibs-pad) auto; }
+
+/* Focused only so the hub has somewhere to put the keyboard that is not the switch
+ * (`focusAsk`). It is not a control, so it draws no ring: a ring around the whole card read as
+ * "selected", and the switch inside it keeps its own for whoever tabs to it. */
+.ask-off:focus { outline: none; }
+
+.ask-setup-title { margin: 0; font-size: var(--dibs-text); font-weight: 600; }
+.ask-setup-text { margin: 0; }
+.ask-setup-note { color: var(--dibs-fg-muted); font-size: var(--dibs-text-sm); }
+.ask-setup-question { font-size: var(--dibs-text-sm); }
+
+.ask-setup-action {
+  margin-top: var(--dibs-pad-xs);
+  padding: var(--dibs-space-xs) var(--dibs-space-lg);
+  border: var(--dibs-hairline) solid color-mix(in oklab, var(--dibs-accent) 45%, var(--dibs-border));
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-surface);
+  color: var(--dibs-accent);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+.ask-setup-action:focus-visible { outline-offset: var(--dibs-focus-inset); }
+
+/* ── Empty state ──────────────────────────────────────────────────────────── */
+
+.ask-empty {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-pad);
+  padding: var(--dibs-pad) var(--dibs-pad) var(--dibs-pad-sm);
+}
+
+.ask-model-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-pill);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+.ask-model-pill-name { font-weight: 600; }
+.ask-model-pill-provider { color: var(--dibs-fg-muted); }
+
+.ask-empty-hint { margin: 0; color: var(--dibs-fg-muted); }
+
+.ask-empty-columns { display: flex; flex-direction: column; gap: var(--dibs-pad); }
+
+.ask-empty-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 var(--dibs-pad-xs);
+  font-size: var(--dibs-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dibs-fg-muted);
+}
+
+.ask-empty-more,
+.ask-empty-more-note {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  text-transform: none;
+  letter-spacing: normal;
+  cursor: default;
+}
+
+.ask-empty-list { list-style: none; margin: 0; padding: 0; }
+
+.ask-empty-row {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  width: 100%;
+  padding: var(--dibs-space-sm) var(--dibs-pad-sm);
+  border: none;
+  border-radius: var(--dibs-radius);
+  background: none;
+  color: var(--dibs-fg);
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+/* A row of the empty state is a real `<button>` and the whole point of the screen —
+ * it is what a first-time user presses. Hover said so; focus did not. */
+.ask-empty-row:hover,
+.ask-empty-row:focus-visible { background: var(--dibs-selected); }
+
+.ask-empty-row:focus-visible { outline-offset: var(--dibs-focus-inset); }
+.ask-empty-row-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-empty-row-aside { flex: 0 0 auto; color: var(--dibs-fg-muted); font-size: var(--dibs-text-sm); }
+.ask-empty-keyword { flex: 0 0 auto; min-width: 2.5em; text-align: center; }
+
+/* ── Thread ───────────────────────────────────────────────────────────────── */
+
+.ask-thread-wrap { flex: 1; min-height: 0; position: relative; display: flex; }
+
+/*
+ * The scroll region, and a real tab stop.
+ *
+ * `Thread` gives this `tabIndex={0}` so ⇥ reaches it and ↑/↓/⇞/⇟ scroll a long
+ * answer without the composer having to give up focus — and it carried
+ * `outline: none`, so the one element in the surface a user can *deliberately* tab
+ * to was the one with no focus state. Inset rather than outset, because the region
+ * is flush with the panel's edges and an outset ring would be half-clipped.
+ */
+.ask-thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--dibs-pad);
+  /* Growth at the bottom must not shove earlier text upward mid-read. */
+  overflow-anchor: none;
+}
+
+.ask-thread:focus-visible {
+  outline-offset: var(--dibs-focus-inset);
+}
+
+.ask-turn { margin: 0 0 var(--dibs-pad); }
+.ask-turn:last-child { margin-bottom: 0; }
+
+.ask-turn-user {
+  padding-left: var(--dibs-pad-sm);
+  border-left: var(--dibs-space-xxs) solid var(--dibs-accent);
+}
+
+.ask-turn-question {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-weight: 600;
+  user-select: text;
+}
+
+.ask-turn-context {
+  margin-top: var(--dibs-space-xxs);
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.ask-turn-assistant { user-select: text; }
+
+.ask-note { margin-top: var(--dibs-pad-xs); color: var(--dibs-fg-muted); font-size: var(--dibs-text-sm); }
+
+@keyframes ask-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* "Thinking…" while a turn has no text yet. A slow breath rather than the caret's blink:
+ * it is words, and text that flashes on and off is hard to read and harder to bear for the
+ * seconds a large model can take. Replaced by the answer on its first delta. */
+@keyframes ask-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.ask-thinking {
+  color: var(--dibs-fg-muted);
+  animation: ask-breathe 1.6s ease-in-out infinite;
+}
+
+/* The streaming caret rides the end of the last rendered block, so it costs no
+ * layout of its own and never reflows the paragraphs above it. */
+.ask-turn-assistant[data-streaming] .ask-md > :last-child::after {
+  content: '▍';
+  margin-left: var(--dibs-space-xxs);
+  color: var(--dibs-accent);
+  animation: ask-blink 1.1s steps(1) infinite;
+}
+
+.ask-jump {
+  position: absolute;
+  bottom: var(--dibs-pad-sm);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-pill);
+  background: var(--dibs-surface);
+  backdrop-filter: blur(10px);
+  color: var(--dibs-fg);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+/* ── Error ────────────────────────────────────────────────────────────────── */
+
+.ask-error {
+  margin-top: var(--dibs-pad-sm);
+  padding: var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid color-mix(in oklab, var(--dibs-danger) 40%, var(--dibs-border));
+  border-radius: var(--dibs-radius-md);
+  background: color-mix(in oklab, var(--dibs-danger) 8%, var(--dibs-surface));
+}
+
+.ask-error-head { font-size: var(--dibs-text-sm); font-weight: 600; color: var(--dibs-danger); }
+.ask-error-message { margin-top: var(--dibs-space-xxs); white-space: pre-wrap; word-break: break-word; user-select: text; }
+.ask-error-hint { margin-top: var(--dibs-pad-xs); color: var(--dibs-fg-muted); font-size: var(--dibs-text-sm); }
+
+/* The key remedy: the sentence and the button that does it, on one line where they fit. */
+.ask-error-remedy { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--dibs-space-xs) var(--dibs-pad-sm); }
+
+.ask-error-action {
+  flex: 0 0 auto;
+  padding: var(--dibs-space-xxs) var(--dibs-space-md);
+  border: var(--dibs-hairline) solid color-mix(in oklab, var(--dibs-accent) 45%, var(--dibs-border));
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-surface);
+  color: var(--dibs-accent);
+  font: inherit;
+  cursor: default;
+}
+
+/* ── Markdown ─────────────────────────────────────────────────────────────── */
+
+.ask-md {
+  max-width: var(--ask-measure);
+  font-size: var(--ask-prose-size);
+  line-height: var(--ask-prose-leading);
+}
+
+.ask-md > :first-child { margin-top: 0; }
+.ask-md > :last-child { margin-bottom: 0; }
+
+.ask-md-p { margin: 0 0 0.7em; word-break: break-word; }
+.ask-md-h { margin: 1.1em 0 0.4em; line-height: 1.3; }
+h1.ask-md-h { font-size: 1.35em; }
+h2.ask-md-h { font-size: 1.2em; }
+h3.ask-md-h { font-size: 1.08em; }
+h4.ask-md-h, h5.ask-md-h, h6.ask-md-h { font-size: 1em; }
+
+.ask-md-ul, .ask-md-ol { margin: 0 0 0.7em; padding-left: 1.4em; }
+.ask-md-li { margin: 0.15em 0; }
+.ask-md-task { margin-right: 0.4em; color: var(--dibs-fg-muted); }
+
+.ask-md-quote {
+  margin: 0 0 0.7em;
+  padding: 0 0 0 var(--dibs-pad-sm);
+  border-left: var(--dibs-space-xxs) solid var(--dibs-border);
+  color: var(--dibs-fg-muted);
+}
+
+.ask-md-hr { margin: 1em 0; border: none; border-top: var(--dibs-hairline) solid var(--dibs-border); }
+
+.ask-md-codespan {
+  padding: 1px var(--dibs-space-xs);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--ask-code-bg);
+  font-family: var(--dibs-font-mono);
+  font-size: 0.92em;
+}
+
+/* A link in an answer is the only thing in the thread a user can tab to and
+ * activate, so it gets the same ring every other control has. */
+/* `cursor` because these anchors have no `href` (`Markdown.tsx`, `OsLink`), and an anchor
+   without one gets no pointer of its own. */
+.ask-md-link { color: var(--dibs-accent); text-decoration: underline; text-underline-offset: var(--dibs-space-xxs); cursor: pointer; }
+.ask-md-link:focus-visible { border-radius: var(--dibs-radius-glyph); }
+.ask-md-link-blocked { color: var(--dibs-fg-muted); text-decoration: line-through; }
+.ask-md-image { color: var(--dibs-fg-muted); font-size: var(--dibs-text-sm); }
+a.ask-md-image { cursor: pointer; }
+
+.ask-md-table { margin: 0 0 0.7em; border-collapse: collapse; font-size: 0.95em; }
+.ask-md-table th, .ask-md-table td {
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  text-align: left;
+}
+.ask-md-table th { color: var(--dibs-fg-muted); font-weight: 600; }
+
+.ask-md-html { display: contents; }
+
+/* ── Code blocks ──────────────────────────────────────────────────────────── */
+
+.ask-code {
+  margin: 0 0 0.7em;
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-md);
+  background: var(--ask-code-bg);
+  overflow: hidden;
+}
+
+.ask-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-space-xxs) var(--dibs-pad-sm);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+}
+
+.ask-code-lang { font-family: var(--dibs-font-mono); }
+/* An unrecognised fence tag is dimmed rather than coloured, because the block
+ * below it is deliberately unhighlighted and the two should agree. */
+.ask-code-lang[data-known='false'] { opacity: 0.6; }
+
+.ask-code-copy {
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  padding: 1px var(--dibs-pad-sm);
+  cursor: default;
+}
+
+.ask-code-copy:hover,
+.ask-code-copy:focus-visible { color: var(--dibs-fg); }
+
+.ask-code-pre {
+  margin: 0;
+  padding: var(--dibs-pad-sm);
+  overflow-x: auto;
+  font-family: var(--dibs-font-mono);
+  font-size: 0.9em;
+  line-height: 1.5;
+  white-space: pre;
+  user-select: text;
+}
+
+.ask-tok-comment { color: var(--ask-syntax-comment); font-style: italic; }
+.ask-tok-keyword { color: var(--ask-syntax-keyword); }
+.ask-tok-string { color: var(--ask-syntax-string); }
+.ask-tok-number { color: var(--ask-syntax-number); }
+.ask-tok-punct { color: var(--ask-syntax-punct); }
+
+/* ── Overlays ─────────────────────────────────────────────────────────────── */
+
+.ask-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--dibs-bg);
+  /* The panel recipe, not a second blur that happens to look similar. */
+  backdrop-filter: var(--dibs-vibrancy);
+}
+
+.ask-overlay-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.ask-overlay-panel .dibs-list { flex: 1; min-height: 0; }
+.ask-overlay-footer { display: flex; gap: var(--dibs-pad-xs); align-items: center; }
+
+.ask-model-name { display: block; overflow: hidden; text-overflow: ellipsis; }
+.ask-history-title { display: block; overflow: hidden; text-overflow: ellipsis; }
+.ask-history-meta { display: block; color: var(--dibs-fg-muted); font-size: var(--dibs-text-sm); }
+
+/*
+ * ⌘M's provider headers — one per provider, each saying how it stands (`providerStatus`)
+ * and offering the key verb it needs. Drawn in `List`'s header row (`.dibs-row-header`), so
+ * they are labels of the models under them and never a selection.
+ */
+.ask-provider-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dibs-space-xs) var(--dibs-pad-sm);
+  width: 100%;
+  min-width: 0;
+}
+
+.ask-provider-name { flex: 0 0 auto; font-weight: 600; color: var(--dibs-fg); }
+
+.ask-provider-status {
+  flex: 1 1 12em;
+  min-width: 0;
+  /* The backend's sentence, whatever length it is. */
+  overflow-wrap: break-word;
+}
+
+/* The state as a word first and a colour second — "No key" reads without the red. */
+.ask-provider-head[data-tone='missing'] .ask-provider-status,
+.ask-provider-head[data-tone='failed'] .ask-provider-status { color: var(--dibs-danger); }
+
+.ask-provider-action,
+.ask-overlay-refresh {
+  flex: 0 0 auto;
+  padding: var(--dibs-space-xxs) var(--dibs-space-md);
+  border: var(--dibs-hairline) solid color-mix(in oklab, var(--dibs-accent) 45%, var(--dibs-border));
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-surface);
+  color: var(--dibs-accent);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+.ask-overlay-refresh:disabled { opacity: 0.5; }
+
+/* The list row is a fixed height built for one line; these carry two. */
+.ask-overlay .dibs-row { height: auto; min-height: var(--dibs-row-height); padding-block: var(--dibs-pad-xs); }
+
+/* ── Badges ───────────────────────────────────────────────────────────────── */
+
+.ask-badge-local {
+  padding: 0 var(--dibs-space-sm);
+  border: var(--dibs-hairline) solid color-mix(in oklab, var(--dibs-accent) 45%, var(--dibs-border));
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-selected);
+  color: var(--dibs-accent);
+  font-size: var(--dibs-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+
+/* Pinned, and stated locally rather than inherited: the footer is the only
+ * place the current model and the key map are visible, so it must never be the
+ * thing that gets squeezed out when a thread grows. */
+.ask-root > .ask-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dibs-pad-sm);
+  min-width: 0;
+}
+
+.ask-footer-model {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--dibs-pad-xs);
+  min-width: 0;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+/* The only way to the model picker with a pointer, and the footer is where a
+ * keyboard user ends up after the thread — so it rings. */
+.ask-footer-model:hover,
+.ask-footer-model:focus-visible { color: var(--dibs-fg); }
+.ask-footer-model-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-footer-model-provider { opacity: 0.75; }
+.ask-footer-hints { flex: 0 0 auto; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-thinking,
+  .ask-turn-assistant[data-streaming] .ask-md > :last-child::after {
+    animation: none;
+  }
+}
+
+/* An answer the renderer could not draw (`Thread.tsx`): its own words, plainly. */
+.ask-md-fallback pre { white-space: pre-wrap; word-break: break-word; font-family: var(--dibs-font-mono); }
+.ask-md-fallback-note { color: var(--dibs-fg-muted); font-size: var(--dibs-text-sm); }

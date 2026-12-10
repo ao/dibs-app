@@ -1,0 +1,574 @@
+/* Design tokens. Every surface reads these; no component hardcodes a colour. */
+:root {
+  /* ── Spacing: one 2px scale ─────────────────────────────────────────────
+   *
+   * Steps of 2 up to `xl`, then 20 and 28. Every value is even and named, which
+   * is why nothing in here needs 14, 16 or 18 at panel scale: those are the sizes
+   * you reach for when the scale is too coarse to say what you mean.
+   *
+   * `--dibs-pad` / `-sm` / `-xs` are the three names every stylesheet already uses.
+   * They are kept as aliases onto the scale rather than renamed: a rename would
+   * touch every file and change nothing on screen, and these three are the most
+   * common values, so having a short name for them is a feature. The finer steps
+   * are additive — reach for `--dibs-space-sm` (6) where a rule was rounded up to 8
+   * only because 6 did not exist.
+   */
+  --dibs-space-xxs: 2px;
+  --dibs-space-xs: 4px;
+  --dibs-space-sm: 6px;
+  --dibs-space-md: 8px;
+  --dibs-space-lg: 10px;
+  --dibs-space-xl: 12px;
+  --dibs-space-xxl: 20px;
+  --dibs-space-xxxl: 28px;
+
+  --dibs-pad: var(--dibs-space-xl);
+  --dibs-pad-sm: var(--dibs-space-md);
+  --dibs-pad-xs: var(--dibs-space-xs);
+
+  /* ── Radii: one ladder ──────────────────────────────────────────────────
+   *
+   * A panel and a keycap must not share a curve, which is what two rungs forced.
+   * The ladder, smallest first, with what each rung is *for* — a radius is a
+   * statement about the size of the thing it is on, so the names are sizes and
+   * the comments are the uses:
+   *
+   *   glyph  2  a mark small enough that 6 would round it into a circle
+   *   xs     4  a thumbnail, a colour swatch, an app tile
+   *   sm     6  a keycap, a badge, a chip
+   *   md     8  a bar control, a field, a button
+   *   (base) 10 a list row, a card
+   *   lg    16  a panel edge — the window's own silhouette
+   *   xl    20  a dialog or sheet
+   *   pill      a capsule
+   *
+   * `--dibs-radius-pill` is 999px, and that is not a fudge: CSS reduces a radius
+   * that exceeds the box proportionally, so 999px on any real box resolves to
+   * exactly height/2 — the same shape a capsule is, without having to know the
+   * height. Nothing here is ever `50%` on a rectangle, which is the shape that
+   * squashes with its box.
+   *
+   * **What CSS cannot do: `.continuous`.** `border-radius` is a circular arc, so
+   * a corner drawn with it meets its edges with a visible curvature step where
+   * Apple's continuous corner does not. `corner-shape: squircle` (below) is the
+   * nearest honest thing — a superellipse, not Apple's exact curve — and it is
+   * applied only where the radius is large enough for the difference to be
+   * visible at all: the panel and the sheet. Below about 10px the two are
+   * indistinguishable, so the small rungs are left alone rather than being given
+   * an approximation nobody can see.
+   */
+  --dibs-radius-glyph: 2px;
+  --dibs-radius-xs: 4px;
+  --dibs-radius-sm: 6px;
+  --dibs-radius-md: 8px;
+  --dibs-radius: 10px;
+  --dibs-radius-lg: 16px;
+  --dibs-radius-xl: 20px;
+  --dibs-radius-pill: 999px;
+
+  /*
+   * The hairline, named once.
+   *
+   * Every border and rail in the app is this. Naming it is what makes "draw it at
+   * 1/displayScale on Retina" a one-line change rather than ninety.
+   */
+  --dibs-hairline: 1px;
+
+  --dibs-row-height: 44px;
+
+  --dibs-font: ui-sans-serif, -apple-system, "SF Pro Text", system-ui, sans-serif;
+  --dibs-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --dibs-text: 13px;
+  --dibs-text-sm: 11px;
+  /*
+   * One step above body: a sheet's title, a note's title, the Settings heading,
+   * Ask's composer. Four rules had this as a literal `15px`, which was one step
+   * above body only while body was the 13px fallback — at the shipped
+   * `appearance.textSize` of 15 a "title" was exactly body size and the hierarchy
+   * was gone. Derived — but a `var()` here is resolved on `:root`, against the 13px
+   * fallback, so this alone was 15px at every setting and the hierarchy stayed gone
+   * (TKT-080). `textSizeStyle` (`textMetrics.ts`) re-emits it beside `--dibs-text` on
+   * every panel that applies the dial; this is the fallback for windows that apply none.
+   */
+  --dibs-text-lg: calc(var(--dibs-text) + var(--dibs-space-xxs));
+  /*
+   * The command field.
+   *
+   * Far above body text on purpose. This is the one element the user is always looking
+   * at and always typing into, and at 13px it reads as a form field — a thing you fill
+   * in — rather than as a command line. Spotlight, Alfred, Raycast and Tinycast all set
+   * it well above their row text.
+   *
+   * Overridden per-panel by `textMetrics`, which derives it from `appearance.textSize`
+   * so the field grows with the preference instead of being the one thing that ignores
+   * it. This literal is the fallback for surfaces that set no text size of their own.
+   */
+  --dibs-field: 20px;
+
+  /*
+   * ── The leading slot ─────────────────────────────────────────────────────
+   *
+   * One width for every mark that can begin a row — a clip's kind glyph, a colour
+   * swatch, an image thumbnail, an application's or a note's or a conversation's
+   * outline glyph, a command's icon, the calculator's `=`. Before this each one
+   * set its own width (13, 15, 15.4, 18 and 30 px all existed), so the title
+   * column stepped sideways as the kinds of row on screen changed — most visibly
+   * in the single list, where six kinds are interleaved.
+   *
+   * The rule is Tinycast's, and it is worth stating the way they state it: the
+   * slot is one width *whatever fills it*, and a mark smaller than the slot is
+   * centred inside it rather than allowed to size it. Their 16pt checkbox sits in
+   * a 24pt slot for exactly this reason — "so switching palette modes doesn't jog
+   * the column sideways".
+   *
+   * `1.6 × --dibs-text`, so it tracks the one text-size dial like everything else.
+   * At the shipped 15px text that is **24px**, which is also `--dibs-row-height`
+   * (36) less `--dibs-space-sm` above and below — the same relationship Tinycast
+   * derives its 24pt slot from, arrived at independently from the row.
+   *
+   * **The dial moves it from `textMetrics.ts`, not from here.** A `var()` in a
+   * custom property is resolved where the property is declared, so this `calc` is
+   * resolved once on `:root` against the 13px fallback and inherited as 20.8px —
+   * which is what every row's slot was, at every text size, until `textSizeStyle`
+   * started emitting `--dibs-icon` and `--dibs-icon-glyph` beside `--dibs-text` (TKT-080).
+   * The ratios live there as `ICON_RATIO` and `GLYPH_RATIO`; these declarations are
+   * the fallback for windows that apply no dial (stickies), and
+   * `textMetrics.test.ts` holds the two to the same numbers. The SVG marks used to
+   * carry `width="13" height="13"` in JSX, which was the same number written twice;
+   * they take their size from these tokens now.
+   */
+  --dibs-icon: calc(var(--dibs-text) * 1.6);
+  /* The drawn size of a line glyph inside that slot — smaller than the slot on
+   * purpose, so the slot is a column and not a bounding box. */
+  --dibs-icon-glyph: calc(var(--dibs-text) * 0.9);
+
+  /*
+   * ── Focus ────────────────────────────────────────────────────────────────
+   *
+   * Dibs is driven from the keyboard, so an invisible focus ring is a bug and
+   * not a matter of taste: it is the only thing on screen that answers "what will
+   * ↵ or Space do now". Before this token every ring was hand-written, five
+   * different mixes of `--dibs-accent` existed, and a dozen interactive elements had
+   * no ring at all — see the `:focus-visible` floor at the bottom of this file.
+   *
+   * Derived from the accent so a palette change moves it, but deliberately *not*
+   * the accent: `--dibs-selected` is also accent-derived, and a ring at full accent
+   * strength next to a selected row reads as a second selection rather than as the
+   * keyboard's position.
+   */
+  --dibs-focus: color-mix(in oklab, var(--dibs-accent) 70%, transparent);
+  --dibs-focus-ring: 2px;
+  --dibs-focus-offset: 2px;
+  /* For a control whose own container clips it — a reveal wrapper mid-animation,
+   * a row inside a scroller — where an outset ring would be cut in half. */
+  --dibs-focus-inset: calc(var(--dibs-focus-offset) * -1);
+
+  /*
+   * ── Elevation: the panel edge ────────────────────────────────────────────
+   *
+   * The panel is alpha over vibrancy, and above a transparency threshold a drop
+   * shadow under a translucent surface stops reading as depth and starts reading
+   * as a grey halo — the backdrop shows through the shadow. Tinycast's answer is
+   * to switch the native shadow off past that threshold and let the *edge* carry
+   * the elevation: a 1pt gradient border, brighter at the top, `[highlight, ×0.35,
+   * ×0.65]` top to bottom.
+   *
+   * Two inset hairlines rather than a gradient border, and the difference is worth
+   * being honest about: `border-image` with a gradient ignores `border-radius`, and
+   * the mask-composite recipe that does follow it needs a positioned pseudo-element
+   * on a root that two surfaces already use as their positioning context. Inset
+   * `box-shadow` follows the rounded corner for free. What is lost is the *ramp*:
+   * the top and bottom rails are graded against each other, the side edges keep the
+   * flat `--dibs-border` hairline instead of easing between them. At a 16px corner on
+   * an 800px-tall panel that is the part nobody can see.
+   *
+   * The second thing to know: an inset shadow paints above the element's own
+   * background but *below* its children's, so a child with an opaque fill flush to an
+   * edge covers the rail there — the degraded banner across the top of the clipboard
+   * panel, the Settings sidebar down its left. In both of those the child *is*
+   * deliberately the panel's edge for as long as it is on screen, so that is the right
+   * trade rather than a bug to route around with a stacking context.
+   *
+   * The direction is `--dibs-fg`, which inverts with the theme the way `--dibs-border`
+   * already does: in Dark that is the white highlight Tinycast describes, in Light a
+   * darker top rail against a lighter bottom one. What carries the elevation is the
+   * *grade* between the two, not which way it runs.
+   */
+  --dibs-elevation:
+    inset 0 var(--dibs-hairline) 0 color-mix(in oklab, var(--dibs-fg) 16%, transparent),
+    inset 0 calc(var(--dibs-hairline) * -1) 0 color-mix(in oklab, var(--dibs-fg) 10%, transparent);
+
+  /*
+   * The one drop shadow allowed *inside* a panel, and the only elevation in the app
+   * that is a shadow rather than an edge: a surface that covers the list — the ⌘K
+   * overlay, a sheet — has to read as floating above it rather than as part of it.
+   * Two stylesheets wrote this recipe out identically; now they share it, so "the
+   * modal shadow" is one fact and a change to it cannot land in one of the two.
+   */
+  --dibs-shadow-overlay: 0 8px 32px rgb(0 0 0 / 0.28);
+
+  /*
+   * The panel's vibrancy, once. `.dibs-root` and Ask's own full-bleed overlay both need
+   * to *be* the panel surface, and a blur radius that differs between them by a
+   * couple of pixels is a difference you can see when one opens over the other.
+   */
+  --dibs-vibrancy: saturate(180%) blur(20px);
+
+  --dibs-bg: rgb(246 246 248 / 0.86);
+  --dibs-surface: rgb(255 255 255 / 0.7);
+  --dibs-fg: rgb(24 24 27);
+  --dibs-fg-muted: rgb(113 113 122);
+  --dibs-border: rgb(0 0 0 / 0.08);
+  --dibs-accent: rgb(30 64 175);
+  --dibs-accent-fg: rgb(255 255 255);
+  --dibs-selected: rgb(30 64 175 / 0.12);
+  --dibs-danger: rgb(185 28 28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dibs-bg: rgb(24 24 27 / 0.84);
+    --dibs-surface: rgb(39 39 42 / 0.7);
+    --dibs-fg: rgb(244 244 245);
+    --dibs-fg-muted: rgb(161 161 170);
+    --dibs-border: rgb(255 255 255 / 0.1);
+    --dibs-accent: rgb(96 165 250);
+    --dibs-accent-fg: rgb(9 9 11);
+    --dibs-selected: rgb(96 165 250 / 0.18);
+    --dibs-danger: rgb(248 113 113);
+  }
+}
+
+/* The panel is a floating vibrancy surface, not a document. */
+.dibs-root {
+  font-family: var(--dibs-font);
+  font-size: var(--dibs-text);
+  color: var(--dibs-fg);
+  background: var(--dibs-bg);
+  backdrop-filter: var(--dibs-vibrancy);
+  /* The window's own silhouette, and the top of the radius ladder that is
+   * actually used. It shared `--dibs-radius` with a settings card until now, which
+   * is the case the ladder exists to prevent: a 450px-wide floating panel and a
+   * 24px-tall row cannot want the same curve. */
+  border-radius: var(--dibs-radius-lg);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  box-shadow: var(--dibs-elevation);
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * As close to `.continuous` as CSS gets.
+ *
+ * A superellipse rather than a circular arc, so the corner meets the edge without
+ * the curvature step `border-radius` leaves. It is *not* Apple's curve — the
+ * exponent is fixed and theirs is not published — and it is only worth applying
+ * where the radius is large enough to tell: the panel and the sheet. Behind
+ * `@supports` because a WKWebView that does not know `corner-shape` must fall back
+ * to the arc rather than to a square.
+ */
+@supports (corner-shape: squircle) {
+  .dibs-root {
+    corner-shape: squircle;
+  }
+}
+
+/* A real text field, not an NSMenu search box — ⌘A, ⌥←/→ and ⌘←/→ just work
+ * because it is an <input>. Hairline border separates it from the list rather
+ * than a shadow, per the "no heavy shadows inside the panel" rule. */
+.dibs-search {
+  flex: 0 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--dibs-pad-sm) var(--dibs-pad);
+  border: none;
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--dibs-fg);
+  font: inherit;
+  /* After `font: inherit`, which would otherwise reset the size back to the body's. */
+  font-size: var(--dibs-field);
+  outline: none;
+}
+
+.dibs-search::placeholder {
+  color: var(--dibs-fg-muted);
+}
+
+/* Ask is a peer surface with a bigger, single-purpose command field. */
+.dibs-search-ask {
+  padding: var(--dibs-pad) var(--dibs-pad);
+  font-size: var(--dibs-text-lg);
+}
+
+.dibs-list { flex: 1; overflow-y: auto; outline: none; padding: var(--dibs-space-xs); }
+
+/* Compact rows, not large tiles — density is a feature (many items visible
+ * at once beats a handful of big tiles; see spec §15.4). */
+.dibs-row {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  height: var(--dibs-row-height);
+  padding: 0 var(--dibs-pad);
+  /* A row, on the row rung. It shared the keycap's 6px until the ladder had a
+   * rung for each: a selection pill and a `<kbd>` inside it are not the same size
+   * of thing, and drawing them with the same curve says they are. */
+  border-radius: var(--dibs-radius);
+  cursor: default;
+  user-select: none;
+}
+
+.dibs-row[aria-selected='true'] { background: var(--dibs-selected); }
+
+/* A header row (`List`'s `isHeader`): the label of the options under it, never one of
+ * them, so it takes no selection and reads one step quieter than a row. Not `--dibs-row-height`
+ * — what it holds (a status, an action) is the surface's to decide. */
+.dibs-row-header {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  min-height: var(--dibs-row-height);
+  padding: var(--dibs-space-xs) var(--dibs-pad);
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+  cursor: default;
+  user-select: none;
+}
+
+.dibs-row-header + .dibs-row-header,
+.dibs-row + .dibs-row-header { margin-top: var(--dibs-space-xs); }
+
+/*
+ * The leading slot — see `--dibs-icon`.
+ *
+ * `flex-basis` rather than `width`, so the slot is the one thing that decides the
+ * column and a mark cannot widen it by being wide. The clipboard's own marks (a
+ * swatch, a thumbnail, four outline glyphs) join this rule from `clipboard.css`,
+ * which is where those classes live.
+ */
+.dibs-row-kind {
+  flex: 0 0 var(--dibs-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+}
+
+/*
+ * A line glyph is drawn at its own size and centred in the slot, not stretched to
+ * fill it — the checkbox-in-a-24pt-slot rule. This is also why the four SVG marks
+ * no longer carry `width="13" height="13"` in JSX: the drawn size is a design
+ * token now, stated once, and it moves with the text dial wherever `textSizeStyle`
+ * re-emits it (see `--dibs-icon`).
+ */
+.dibs-row-kind > svg {
+  flex: 0 0 auto;
+  inline-size: var(--dibs-icon-glyph);
+  block-size: var(--dibs-icon-glyph);
+}
+
+/* The one place truncation is allowed — list rows are one line each, so
+ * density holds. The full, untruncated text lives in Detail. */
+.dibs-row-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dibs-row-badge {
+  flex: 0 0 auto;
+  /* Below the scale's smallest step on the block axis, and that is deliberate: a
+   * badge sits inside a row whose height the text dial already owns, so 2px here
+   * would make a two-badge row taller than a one-badge row at the smallest size. */
+  padding: 1px var(--dibs-space-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-footer {
+  flex: 0 0 auto;
+  padding: var(--dibs-pad-xs) var(--dibs-pad);
+  border-top: var(--dibs-hairline) solid var(--dibs-border);
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad);
+  color: var(--dibs-fg-muted);
+  text-align: center;
+}
+
+/* A part that failed to draw (`ErrorBoundary.tsx`): said in place, with the way out. */
+.dibs-crashed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad);
+  color: var(--dibs-fg-muted);
+}
+.dibs-crashed-title { color: var(--dibs-fg); font-weight: 600; }
+.dibs-crashed-detail { font-size: var(--dibs-text-sm); word-break: break-word; }
+.dibs-crashed-actions { display: flex; gap: var(--dibs-pad-sm); }
+.dibs-crashed-window { height: 100vh; justify-content: center; align-items: center; text-align: center; }
+
+/* A keycap, on the keycap rung — the same 6px Tinycast gives its `KeyCapChip`. */
+kbd {
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+  padding: 1px var(--dibs-space-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-detail { border-top: var(--dibs-hairline) solid var(--dibs-border); padding: var(--dibs-pad); overflow-y: auto; }
+.dibs-detail-title { font-weight: 600; margin-bottom: var(--dibs-pad-sm); }
+.dibs-detail-body { font-family: var(--dibs-font-mono); white-space: pre-wrap; word-break: break-word; }
+.dibs-detail-meta { display: grid; grid-template-columns: auto 1fr; gap: var(--dibs-space-xxs) var(--dibs-pad-sm);
+  margin: var(--dibs-pad) 0 0; font-size: var(--dibs-text-sm); color: var(--dibs-fg-muted); }
+.dibs-detail-meta div { display: contents; }
+.dibs-detail-meta dt { opacity: 0.8; }
+.dibs-detail-meta dd { margin: 0; }
+
+/* A transient floating message, so a capsule — the shape macOS gives a HUD, and
+ * `--dibs-radius-pill` resolves to exactly its own height/2. */
+.dibs-toast { position: absolute; bottom: var(--dibs-pad); left: 50%; transform: translateX(-50%);
+  padding: var(--dibs-pad-sm) var(--dibs-pad); border-radius: var(--dibs-radius-pill);
+  background: var(--dibs-surface); border: var(--dibs-hairline) solid var(--dibs-border);
+  font-size: var(--dibs-text-sm); }
+.dibs-toast[data-variant='error'] { color: var(--dibs-danger); }
+/* The Undo after a delete (DIBS-M55): a text button inside the capsule, in the accent so it
+   reads as the one thing to press, and spaced from the message by margin rather than by a
+   literal space (see the JSX note in Toast.tsx). */
+.dibs-toast-action { margin-left: var(--dibs-pad-sm); padding: 0; border: 0; background: none;
+  color: var(--dibs-accent); font: inherit; font-weight: 600; cursor: pointer; }
+
+/*
+ * ── The focus floor ────────────────────────────────────────────────────────
+ *
+ * Last in the file, and bare on purpose: a single pseudo-class selector, so every
+ * per-component ring below it in specificity still wins, while anything that has
+ * *no* ring gets one. That is the point — the failure mode this replaces is not a
+ * wrong ring, it is a control nobody wrote a rule for.
+ *
+ * The audit that produced it (grep `:focus`, then every `<button`, `<input`, `<a`
+ * and `tabIndex` in `src/`) found **21** such controls. All fifteen in `ask.css`,
+ * which contained no `:focus` rule of any kind — including `.ask-thread`, which
+ * `Thread` gives `tabIndex={0}` and which then set `outline: none`, so the one
+ * element on that surface a user can deliberately tab to was the one that could not
+ * show it. Then the ⌘K panel's retry; the clipboard's retry, scope chip and mode
+ * tabs; the note editor's task checkbox; and `.dibs-hub-back`, which had no rule in any
+ * stylesheet at all and drew as a platform default button.
+ *
+ * `main.tsx` imports this file *after* every surface, so a floor at this
+ * specificity also beats a surface's bare `outline: none` — which is why the two
+ * places that genuinely must not ring say so explicitly below rather than relying
+ * on order.
+ */
+:focus-visible {
+  outline: var(--dibs-focus-ring) solid var(--dibs-focus);
+  outline-offset: var(--dibs-focus-offset);
+}
+
+/*
+ * The exceptions, and there is one test for all of them: the element is focused
+ * *by default* rather than by the user's choice, so a ring on it would be permanent
+ * chrome rather than a signal. The two that belong to the design system:
+ *
+ * - The command field has focus from the moment a panel opens. Its caret is its
+ *   focus indicator, and it is the only element in the panel whose focus never
+ *   moves.
+ * - A list container is never focused: the command field above owns focus for the
+ *   panel's whole lifetime, so a list is addressed rather than focused — the field
+ *   carries `role="combobox"` with `aria-controls` naming the listbox and
+ *   `aria-activedescendant` naming the live row. `tabIndex={-1}` is on `List` and
+ *   `VirtualList` to keep either out of the tab ring, not to receive focus, and the
+ *   document-level keymap works because it is on the document; the selected row's own
+ *   tint is the indicator — Tinycast's rule verbatim, "the selection fill *is* the
+ *   focus indicator".
+ *
+ * Four more are surface-local and state themselves where they live, each with the
+ * same test applied and the answer written down: `.dibs-hub-vlist` and `.dibs-hub-rename`
+ * (`clipboard.css`), `.dibs-hub-notebody` / `.dibs-hub-notetitlefield` and `.dibs-hub-noteread`
+ * (`clipboard.css`, `noteEditor.css`). They are `:focus`/`:focus-visible` rules
+ * rather than bare `outline: none` declarations for a reason worth repeating: a bare
+ * one is the same specificity as the floor, so which wins would depend on the order
+ * the bundler emits the imports in — and an invisible focus state must never be
+ * decided by import order.
+ */
+.dibs-search:focus-visible,
+.dibs-list:focus-visible {
+  outline: none;
+}
+
+/*
+ * ── The Reduce Motion floor ────────────────────────────────────────────────
+ *
+ * Every animation and transition in the app *is* covered by a named rule in
+ * `ask.css` (the streaming caret, twice) and `settings.css` (the reveal, the switch
+ * track and knob, the tour bar) — that was audited, not assumed. This is the floor
+ * under those, because an enumerated list is only correct until the next
+ * `transition` is written, and the person writing it will not be reading this file.
+ *
+ * `0.01ms` rather than `none`, because that is the form that still fires
+ * `transitionend`/`animationend`: nothing here listens for either today, and a
+ * silent floor that breaks the first thing that does would be a worse bug than the
+ * one it prevents. `!important` is the one use of it that is not a smell — a user's
+ * accessibility preference has to outrank an author's animation.
+ *
+ * The named rules above are kept rather than deleted: `animation: none` on the caret
+ * is more precise than a 0.01ms blink, and a reader looking at the caret should find
+ * the decision beside it.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * ── Drag regions ───────────────────────────────────────────────────────────
+ *
+ * A deep `data-tauri-drag-region` (the panel's chrome: the field's row, the hint line, the
+ * footers, the action bar) is a handle, and its text is not there to be selected: a press in it
+ * moves the window, and a second press is cancelled so the field keeps the keyboard
+ * (`ui/dragRegion.ts`). Unselectable as well, so a selection dragged in from the list does not
+ * light it up either (re-check of fx-drag, 2026-10-30, #10).
+ *
+ * Its fields stay selectable — the search field, Ask's composer and a note's title are in deep
+ * rows — and so does a `"false"` opt-out: the build stamp in the action bar, there to be copied
+ * into a bug report. Both spellings, because WebKit has long read only the prefixed one.
+ */
+[data-tauri-drag-region='deep'] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+[data-tauri-drag-region='deep'] :is(input, textarea, [contenteditable]:not([contenteditable='false'])),
+[data-tauri-drag-region='false'] {
+  -webkit-user-select: text;
+  user-select: text;
+}

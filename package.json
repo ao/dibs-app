@@ -1,0 +1,56 @@
+{
+  "name": "dibs",
+  "private": true,
+  "version": "0.5.1",
+  "type": "module",
+  "description": "Clipboard history, notes and launcher for the keyboard",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ao/dibs-app.git"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "dev:web": "vite",
+    "dev:signed": "./scripts/dev-bundle.sh",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "fixtures": "node scripts/generate-fixtures.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:web": "./scripts/tier1.sh",
+    "screenshots": "playwright test -c playwright.screenshots.config.ts",
+    "typecheck": "tsc --noEmit",
+    "check:contracts": "./scripts/check-contracts.sh",
+    "check:name": "node scripts/check-name.mjs",
+    "check": "npm run typecheck && npm test && cd src-tauri && cargo test",
+    "verify:gate": "./scripts/verify-gate.sh"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-global-shortcut": "^2",
+    "dompurify": "^3.4.15",
+    "marked": "^18.0.13",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@tauri-apps/cli": "^2",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/dompurify": "^3.0.5",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^6.0.2",
+    "jsdom": "^26.1.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16",
+    "vitest": "^3.2.4"
+  }
+}

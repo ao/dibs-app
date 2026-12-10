@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.LoginItems-Settings.extension</string>
+	<key>CFBundleDisplayName</key>
+	<string>LoginItems</string>
+	<key>CFBundleName</key>
+	<string>LoginItems</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>EXAppExtensionAttributes</key>
+	<dict>
+		<key>EXExtensionPointIdentifier</key>
+		<string>com.apple.Settings.extension.ui</string>
+		<key>SettingsExtensionAttributes</key>
+		<dict>
+			<key>allowsXAppleSystemPreferencesURLScheme</key>
+			<true/>
+			<key>searchTermsFileName</key>
+			<string>LoginItems</string>
+			<key>alt_name</key>
+			<string>Login Items &amp; Extensions</string>
+			<key>url_alias</key>
+			<array>
+				<string>com.apple.ExtensionsPreferences</string>
+			</array>
+		</dict>
+	</dict>
+</dict>
+</plist>

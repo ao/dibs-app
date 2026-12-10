@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ScreenSaver</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Start Screen Saver when inactive</string>
+				<key>index</key>
+				<string>disable, start, customize, screensavers, disabling, starting, customized, customizing, customization, delay</string>
+			</dict>
+		</array>
+	</dict>
+	<key>DisplayOff</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Turn off display when inactive</string>
+				<key>index</key>
+				<string>displays, screens, monitors, brighten, dim, sleep, wake, shut down, start up, power, on, off, electricity, green, save, conserve, conservation, preserve, environmental, charge, plug, unplugged, optimize, performance, processor, automatic, brightness, black, blank, darkening, dimmed, dimming, sleeping, asleep, waking, awake, awaken, awakening, shutdown, shutting, powering, turn, turning, saving, conserving, preserving, charged, charging, plugged, plugging, un-plugged, unplugging, un-plugging, optimized, optimizing, optimization, automated, automating, automatically, battery, adaptor, adapter</string>
+			</dict>
+		</array>
+	</dict>
+	<key>Password</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Require password to wake computer</string>
+				<key>index</key>
+				<string>screen, saver, password, authenticate, lock, unlock, sleep, wake, screensaver, screen saver, pass word, authenticated, authenticating, authentication, locked, locking, unlocked, unlocking, sleeping, waking</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Security settings</string>
+				<key>index</key>
+				<string>secure, safe, safety, protect, protection, secured, securing, protected, protecting</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

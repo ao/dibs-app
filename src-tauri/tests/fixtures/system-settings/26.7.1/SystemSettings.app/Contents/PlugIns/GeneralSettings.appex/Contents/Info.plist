@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.apple.systempreferences.GeneralSettings</string>
+	<key>CFBundleDisplayName</key>
+	<string>GeneralSettings</string>
+	<key>CFBundleName</key>
+	<string>GeneralSettings</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>EXAppExtensionAttributes</key>
+	<dict>
+		<key>EXExtensionPointIdentifier</key>
+		<string>com.apple.Settings.extension.ui</string>
+		<key>SettingsExtensionAttributes</key>
+		<dict>
+			<key>allowsXAppleSystemPreferencesURLScheme</key>
+			<true/>
+			<key>hosted_bundles</key>
+			<array>
+				<string>com.apple.SystemProfiler.AboutExtension</string>
+				<string>com.apple.Software-Update-Settings.extension</string>
+				<string>com.apple.settings.Storage</string>
+				<string>com.apple.AirDrop-Handoff-Settings.extension</string>
+				<string>com.apple.LoginItems-Settings.extension</string>
+				<string>com.apple.Coverage-Settings.extension</string>
+				<string>com.apple.Localization-Settings.extension</string>
+				<string>com.apple.Date-Time-Settings.extension</string>
+				<string>com.apple.Sharing-Settings.extension</string>
+				<string>com.apple.Time-Machine-Settings.extension</string>
+				<string>com.apple.Transfer-Reset-Settings.extension</string>
+				<string>com.apple.Startup-Disk-Settings.extension</string>
+				<string>com.apple.Profiles-Settings.extension</string>
+			</array>
+		</dict>
+	</dict>
+</dict>
+</plist>

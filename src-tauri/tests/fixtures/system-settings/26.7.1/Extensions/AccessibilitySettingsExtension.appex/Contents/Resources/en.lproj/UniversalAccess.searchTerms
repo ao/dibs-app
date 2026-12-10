@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AX_ENHANCE_CONTRAST</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Display contrast</string>
+				<key>index</key>
+				<string>Display contrast</string>
+			</dict>
+		</array>
+	</dict>
+	<key>AX_ANIMATED_IMAGES</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Auto-play animated images</string>
+				<key>index</key>
+				<string>Auto-play animated images</string>
+			</dict>
+		</array>
+	</dict>
+	<key>AX_DWELL_AUTO_REVERT</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Auto revert to left click</string>
+				<key>index</key>
+				<string></string>
+			</dict>
+		</array>
+	</dict>
+	<key>AX_SWITCH_AUTOSCAN</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Auto scanning</string>
+				<key>index</key>
+				<string>Auto scanning</string>
+			</dict>
+		</array>
+	</dict>
+	<key>display</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Display</string>
+				<key>index</key>
+				<string></string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

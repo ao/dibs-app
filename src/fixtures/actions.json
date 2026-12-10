@@ -1,0 +1,2513 @@
+[
+  {
+    "id": "board.add",
+    "title": "Add to board…",
+    "keywords": [
+      "board",
+      "boards",
+      "pinboard",
+      "collection",
+      "folder",
+      "group",
+      "keep",
+      "save",
+      "organise",
+      "organize",
+      "file"
+    ],
+    "icon": "🗂",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Add to board…",
+    "appliesToKinds": []
+  },
+  {
+    "id": "window.almostmaximise",
+    "title": "Almost Maximise",
+    "keywords": [
+      "almost",
+      "nearly",
+      "maximise",
+      "maximize",
+      "big",
+      "window"
+    ],
+    "icon": "▣",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Almost Maximise",
+    "appliesToKinds": []
+  },
+  {
+    "id": "obsidian.appendTo",
+    "title": "Append to note…",
+    "keywords": [
+      "obsidian",
+      "vault",
+      "append",
+      "add to",
+      "note"
+    ],
+    "icon": "🪶",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Append to note…",
+    "appliesToKinds": [
+      "text",
+      "url",
+      "json",
+      "code",
+      "color",
+      "email",
+      "rtf",
+      "html",
+      "git-sha",
+      "base64",
+      "number"
+    ]
+  },
+  {
+    "id": "obsidian.append",
+    "title": "Append to today's note",
+    "keywords": [
+      "obsidian",
+      "daily",
+      "journal",
+      "today",
+      "vault",
+      "append",
+      "log"
+    ],
+    "icon": "🪶",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Append to today's note",
+    "appliesToKinds": [
+      "text",
+      "url",
+      "json",
+      "code",
+      "color",
+      "email",
+      "rtf",
+      "html",
+      "git-sha",
+      "base64",
+      "number"
+    ]
+  },
+  {
+    "id": "ai.ask",
+    "title": "Ask AI about this",
+    "keywords": [
+      "ask",
+      "ai",
+      "explain",
+      "chat",
+      "gpt",
+      "claude",
+      "gemini"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Ask AI about this",
+    "appliesToKinds": []
+  },
+  {
+    "id": "ai.structure",
+    "title": "Ask AI to structure this as a table",
+    "keywords": [
+      "ai",
+      "table",
+      "structure",
+      "convert",
+      "markdown",
+      "columns",
+      "parse"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Ask AI to structure this as a table",
+    "appliesToKinds": [
+      "text"
+    ]
+  },
+  {
+    "id": "files.ask",
+    "title": "Ask about this",
+    "keywords": [
+      "ai",
+      "ask",
+      "question",
+      "explain",
+      "summarise",
+      "summarize",
+      "chat"
+    ],
+    "icon": "✦",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Ask about this",
+    "appliesToKinds": []
+  },
+  {
+    "id": "base64.decode",
+    "title": "Base64 decode",
+    "keywords": [
+      "b64",
+      "unbase64"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Base64 decode",
+    "appliesToKinds": [
+      "base64"
+    ]
+  },
+  {
+    "id": "base64.encode",
+    "title": "Base64 encode",
+    "keywords": [
+      "b64"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Base64 encode",
+    "appliesToKinds": []
+  },
+  {
+    "id": "window.bottom",
+    "title": "Bottom Half",
+    "keywords": [
+      "bottom",
+      "lower",
+      "half",
+      "snap",
+      "window"
+    ],
+    "icon": "▼",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Bottom Half",
+    "appliesToKinds": []
+  },
+  {
+    "id": "window.bottomleft",
+    "title": "Bottom Left Quarter",
+    "keywords": [
+      "bottom left",
+      "quarter",
+      "corner",
+      "snap",
+      "window"
+    ],
+    "icon": "◱",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Bottom Left Quarter",
+    "appliesToKinds": []
+  },
+  {
+    "id": "window.bottomright",
+    "title": "Bottom Right Quarter",
+    "keywords": [
+      "bottom right",
+      "quarter",
+      "corner",
+      "snap",
+      "window"
+    ],
+    "icon": "◲",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Bottom Right Quarter",
+    "appliesToKinds": []
+  },
+  {
+    "id": "window.centre",
+    "title": "Centre",
+    "keywords": [
+      "centre",
+      "center",
+      "middle",
+      "window"
+    ],
+    "icon": "⊹",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Centre",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.zip",
+    "title": "Compress",
+    "keywords": [
+      "zip",
+      "compress",
+      "archive"
+    ],
+    "icon": "🗜",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Compress",
+    "appliesToKinds": []
+  },
+  {
+    "id": "color.toHex",
+    "title": "Convert colour to hex",
+    "keywords": [
+      "hex",
+      "#"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Convert colour to hex",
+    "appliesToKinds": [
+      "color"
+    ]
+  },
+  {
+    "id": "color.toHsl",
+    "title": "Convert colour to hsl()",
+    "keywords": [
+      "hsl",
+      "hsla",
+      "hue"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Convert colour to hsl()",
+    "appliesToKinds": [
+      "color"
+    ]
+  },
+  {
+    "id": "color.toRgb",
+    "title": "Convert colour to rgb()",
+    "keywords": [
+      "rgb",
+      "rgba"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Convert colour to rgb()",
+    "appliesToKinds": [
+      "color"
+    ]
+  },
+  {
+    "id": "files.sha256",
+    "title": "Copy SHA-256",
+    "keywords": [
+      "sha",
+      "sha256",
+      "hash",
+      "checksum",
+      "digest",
+      "verify"
+    ],
+    "icon": "#",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy SHA-256",
+    "appliesToKinds": []
+  },
+  {
+    "id": "structure.copyCsv",
+    "title": "Copy as CSV",
+    "keywords": [
+      "copy as",
+      "table",
+      "convert",
+      "csv",
+      "comma",
+      "spreadsheet",
+      "export"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy as CSV",
+    "appliesToKinds": [
+      "text",
+      "code",
+      "html",
+      "rtf",
+      "json"
+    ]
+  },
+  {
+    "id": "structure.copyJson",
+    "title": "Copy as JSON",
+    "keywords": [
+      "copy as",
+      "table",
+      "convert",
+      "json",
+      "array",
+      "objects",
+      "export"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy as JSON",
+    "appliesToKinds": [
+      "text",
+      "code",
+      "html",
+      "rtf",
+      "json"
+    ]
+  },
+  {
+    "id": "structure.copyJsonStrings",
+    "title": "Copy as JSON, all values as text",
+    "keywords": [
+      "copy as",
+      "table",
+      "convert",
+      "json",
+      "strings",
+      "text"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy as JSON, all values as text",
+    "appliesToKinds": [
+      "text",
+      "code",
+      "html",
+      "rtf",
+      "json"
+    ]
+  },
+  {
+    "id": "structure.copyMarkdown",
+    "title": "Copy as Markdown table",
+    "keywords": [
+      "copy as",
+      "table",
+      "convert",
+      "markdown",
+      "md",
+      "gfm",
+      "obsidian"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy as Markdown table",
+    "appliesToKinds": [
+      "text",
+      "code",
+      "html",
+      "rtf",
+      "json"
+    ]
+  },
+  {
+    "id": "structure.copyTsv",
+    "title": "Copy as TSV",
+    "keywords": [
+      "copy as",
+      "table",
+      "convert",
+      "tsv",
+      "tab",
+      "excel",
+      "sheets",
+      "numbers",
+      "spreadsheet"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy as TSV",
+    "appliesToKinds": [
+      "text",
+      "code",
+      "html",
+      "rtf",
+      "json"
+    ]
+  },
+  {
+    "id": "structure.copyAligned",
+    "title": "Copy as aligned columns",
+    "keywords": [
+      "copy as",
+      "table",
+      "convert",
+      "aligned",
+      "columns",
+      "fixed width",
+      "monospace",
+      "plain"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy as aligned columns",
+    "appliesToKinds": [
+      "text",
+      "code",
+      "html",
+      "rtf",
+      "json"
+    ]
+  },
+  {
+    "id": "files.copyContents",
+    "title": "Copy contents as a clip",
+    "keywords": [
+      "contents",
+      "text",
+      "copy",
+      "read",
+      "cat"
+    ],
+    "icon": "📋",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy contents as a clip",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.copyPath",
+    "title": "Copy path",
+    "keywords": [
+      "path",
+      "location",
+      "copy path",
+      "directory"
+    ],
+    "icon": "⌘",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy path",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.path",
+    "title": "Copy path",
+    "keywords": [
+      "path",
+      "location",
+      "copy path",
+      "directory",
+      "folder"
+    ],
+    "icon": "⌘",
+    "kind": "app",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy path",
+    "appliesToKinds": []
+  },
+  {
+    "id": "structure.fromImage",
+    "title": "Copy table from image",
+    "keywords": [
+      "table",
+      "ocr",
+      "screenshot",
+      "extract",
+      "read",
+      "text",
+      "markdown",
+      "convert"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy table from image",
+    "appliesToKinds": [
+      "image"
+    ]
+  },
+  {
+    "id": "files.pdfText",
+    "title": "Copy text from PDF",
+    "keywords": [
+      "pdf",
+      "text",
+      "extract",
+      "copy text"
+    ],
+    "icon": "📄",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy text from PDF",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.ocr",
+    "title": "Copy text from image",
+    "keywords": [
+      "ocr",
+      "text",
+      "recognise",
+      "recognize",
+      "scan",
+      "image text"
+    ],
+    "icon": "🔍",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy text from image",
+    "appliesToKinds": []
+  },
+  {
+    "id": "image.copyText",
+    "title": "Copy text from image",
+    "keywords": [
+      "ocr",
+      "text",
+      "scan",
+      "extract",
+      "read",
+      "recognise",
+      "recognize",
+      "image text",
+      "screenshot",
+      "words",
+      "copy text",
+      "copy"
+    ],
+    "icon": "🔍",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy text from image",
+    "appliesToKinds": [
+      "image"
+    ]
+  },
+  {
+    "id": "files.copyFile",
+    "title": "Copy the file",
+    "keywords": [
+      "copy",
+      "file",
+      "attach",
+      "share",
+      "clipboard"
+    ],
+    "icon": "⧉",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy the file",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.copyTo",
+    "title": "Copy to…",
+    "keywords": [
+      "copy",
+      "cp",
+      "duplicate to",
+      "backup"
+    ],
+    "icon": "⇉",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Copy to…",
+    "appliesToKinds": []
+  },
+  {
+    "id": "text.stats",
+    "title": "Count lines, words and characters",
+    "keywords": [
+      "wc",
+      "length",
+      "size"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Count lines, words and characters",
+    "appliesToKinds": []
+  },
+  {
+    "id": "board.deleteFromHistory",
+    "title": "Delete from history",
+    "keywords": [
+      "delete",
+      "remove",
+      "erase",
+      "forget",
+      "history",
+      "trash",
+      "bin"
+    ],
+    "icon": "🗑",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Delete from history",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.duplicate",
+    "title": "Duplicate",
+    "keywords": [
+      "duplicate",
+      "copy",
+      "clone"
+    ],
+    "icon": "⧉",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Duplicate",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.eject",
+    "title": "Eject",
+    "keywords": [
+      "eject",
+      "unmount",
+      "disk",
+      "volume",
+      "usb"
+    ],
+    "icon": "⏏",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Eject",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.eject",
+    "title": "Eject All Disks",
+    "keywords": [
+      "eject",
+      "unmount",
+      "disk",
+      "volume",
+      "drive",
+      "usb"
+    ],
+    "icon": "⏏",
+    "kind": "global",
+    "needs": [],
+    "destructive": true,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Eject All Disks",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.emptytrash",
+    "title": "Empty Trash — cannot be undone",
+    "keywords": [
+      "trash",
+      "empty",
+      "bin",
+      "delete",
+      "clean",
+      "purge"
+    ],
+    "icon": "🗑",
+    "kind": "global",
+    "needs": [],
+    "destructive": true,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Empty Trash — cannot be undone",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.info",
+    "title": "Get info",
+    "keywords": [
+      "info",
+      "size",
+      "how big",
+      "modified",
+      "details",
+      "properties"
+    ],
+    "icon": "ℹ️",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Get info",
+    "appliesToKinds": []
+  },
+  {
+    "id": "window.left",
+    "title": "Left Half",
+    "keywords": [
+      "left",
+      "half",
+      "snap",
+      "split",
+      "tile",
+      "window"
+    ],
+    "icon": "◀",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Left Half",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.obsidianLink",
+    "title": "Link in today's note",
+    "keywords": [
+      "obsidian",
+      "daily",
+      "today",
+      "journal",
+      "link",
+      "note",
+      "vault"
+    ],
+    "icon": "🪶",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Link in today's note",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.lock",
+    "title": "Lock Screen",
+    "keywords": [
+      "lock",
+      "screen",
+      "secure",
+      "away",
+      "afk",
+      "screensaver"
+    ],
+    "icon": "🔒",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Lock Screen",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.logout",
+    "title": "Log Out",
+    "keywords": [
+      "log out",
+      "logout",
+      "sign out",
+      "session",
+      "switch user"
+    ],
+    "icon": "🚪",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": true,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Log Out",
+    "appliesToKinds": []
+  },
+  {
+    "id": "note.fromClip",
+    "title": "Make a note",
+    "keywords": [
+      "note",
+      "notes",
+      "new note",
+      "save as note",
+      "write down",
+      "keep",
+      "remember"
+    ],
+    "icon": "📝",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Make a note",
+    "appliesToKinds": [
+      "text",
+      "url",
+      "json",
+      "code",
+      "color",
+      "email",
+      "rtf",
+      "html",
+      "git-sha",
+      "base64",
+      "number",
+      "file"
+    ]
+  },
+  {
+    "id": "note.fromImage",
+    "title": "Make a note from image text",
+    "keywords": [
+      "ocr",
+      "text",
+      "scan",
+      "extract",
+      "read",
+      "recognise",
+      "recognize",
+      "image text",
+      "screenshot",
+      "words",
+      "note",
+      "notes",
+      "make a note",
+      "new note",
+      "write down",
+      "keep"
+    ],
+    "icon": "📝",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Make a note from image text",
+    "appliesToKinds": [
+      "image"
+    ]
+  },
+  {
+    "id": "sticky.fromClip",
+    "title": "Make a sticky",
+    "keywords": [
+      "sticky",
+      "stickies",
+      "sticky note",
+      "new sticky",
+      "keep on screen",
+      "on top",
+      "reminder",
+      "pin to screen"
+    ],
+    "icon": "🗒️",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Make a sticky",
+    "appliesToKinds": [
+      "text",
+      "url",
+      "json",
+      "code",
+      "color",
+      "email",
+      "rtf",
+      "html",
+      "git-sha",
+      "base64",
+      "number",
+      "file"
+    ]
+  },
+  {
+    "id": "sticky.fromImage",
+    "title": "Make a sticky from image text",
+    "keywords": [
+      "ocr",
+      "text",
+      "scan",
+      "extract",
+      "read",
+      "recognise",
+      "recognize",
+      "image text",
+      "screenshot",
+      "words",
+      "sticky",
+      "stickies",
+      "sticky note",
+      "make a sticky",
+      "keep on screen",
+      "on top"
+    ],
+    "icon": "🗒️",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Make a sticky from image text",
+    "appliesToKinds": [
+      "image"
+    ]
+  },
+  {
+    "id": "window.maximise",
+    "title": "Maximise",
+    "keywords": [
+      "maximise",
+      "maximize",
+      "full",
+      "fill",
+      "zoom",
+      "window"
+    ],
+    "icon": "⛶",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Maximise",
+    "appliesToKinds": []
+  },
+  {
+    "id": "json.minify",
+    "title": "Minify JSON",
+    "keywords": [
+      "compact",
+      "one line"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Minify JSON",
+    "appliesToKinds": [
+      "json"
+    ]
+  },
+  {
+    "id": "window.nextdisplay",
+    "title": "Move to Next Display",
+    "keywords": [
+      "next",
+      "display",
+      "monitor",
+      "screen",
+      "move",
+      "throw"
+    ],
+    "icon": "🖧",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Move to Next Display",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.trash",
+    "title": "Move to Trash",
+    "keywords": [
+      "delete",
+      "remove",
+      "trash",
+      "bin",
+      "rm"
+    ],
+    "icon": "🗑",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Move to Trash",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.trash",
+    "title": "Move to Trash",
+    "keywords": [
+      "delete",
+      "remove",
+      "uninstall",
+      "trash",
+      "bin"
+    ],
+    "icon": "🗑",
+    "kind": "app",
+    "needs": [],
+    "destructive": true,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Move to Trash",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.moveTo",
+    "title": "Move to…",
+    "keywords": [
+      "move",
+      "mv",
+      "file into",
+      "organise",
+      "organize"
+    ],
+    "icon": "➜",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Move to…",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.mute",
+    "title": "Mute or Unmute",
+    "keywords": [
+      "mute",
+      "unmute",
+      "silence",
+      "sound",
+      "audio",
+      "volume"
+    ],
+    "icon": "🔇",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Mute or Unmute",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.newFolder",
+    "title": "New folder",
+    "keywords": [
+      "new folder",
+      "mkdir",
+      "create folder",
+      "directory"
+    ],
+    "icon": "📁",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "New folder",
+    "appliesToKinds": []
+  },
+  {
+    "id": "obsidian.newNote",
+    "title": "New note from clip…",
+    "keywords": [
+      "obsidian",
+      "vault",
+      "new note",
+      "create",
+      "save",
+      "capture"
+    ],
+    "icon": "🪶",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "New note from clip…",
+    "appliesToKinds": [
+      "text",
+      "url",
+      "json",
+      "code",
+      "color",
+      "email",
+      "rtf",
+      "html",
+      "git-sha",
+      "base64",
+      "number"
+    ]
+  },
+  {
+    "id": "snippet.fromClip",
+    "title": "New snippet from clip…",
+    "keywords": [
+      "snippet",
+      "template",
+      "text expansion",
+      "keyword",
+      "abbreviation",
+      "save as snippet",
+      ";"
+    ],
+    "icon": "✂️",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "New snippet from clip…",
+    "appliesToKinds": [
+      "text",
+      "url",
+      "json",
+      "code",
+      "color",
+      "email",
+      "rtf",
+      "html",
+      "git-sha",
+      "base64",
+      "number"
+    ]
+  },
+  {
+    "id": "files.terminal",
+    "title": "Open in Terminal",
+    "keywords": [
+      "terminal",
+      "shell",
+      "iterm",
+      "ghostty",
+      "cd",
+      "command line"
+    ],
+    "icon": "›_",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Open in Terminal",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.editor",
+    "title": "Open in editor",
+    "keywords": [
+      "edit",
+      "code",
+      "vscode",
+      "zed",
+      "cursor",
+      "sublime",
+      "bbedit",
+      "editor"
+    ],
+    "icon": "✎",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Open in editor",
+    "appliesToKinds": []
+  },
+  {
+    "id": "url.open",
+    "title": "Open link",
+    "keywords": [
+      "open",
+      "browser",
+      "visit",
+      "go",
+      "url",
+      "link",
+      "web"
+    ],
+    "icon": "🔗",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Open link",
+    "appliesToKinds": [
+      "url",
+      "email"
+    ]
+  },
+  {
+    "id": "recall.openSource",
+    "title": "Open where I copied this",
+    "keywords": [
+      "take me back",
+      "source",
+      "page",
+      "origin",
+      "website",
+      "where",
+      "back",
+      "browser"
+    ],
+    "icon": "↩",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Open where I copied this",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.openWith",
+    "title": "Open with…",
+    "keywords": [
+      "open",
+      "with",
+      "app",
+      "application"
+    ],
+    "icon": "↗",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Open with…",
+    "appliesToKinds": []
+  },
+  {
+    "id": "structure.pasteCsv",
+    "title": "Paste as CSV",
+    "keywords": [
+      "paste as",
+      "table",
+      "convert",
+      "structure",
+      "csv",
+      "comma",
+      "spreadsheet",
+      "export"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Paste as CSV",
+    "appliesToKinds": [
+      "text",
+      "code",
+      "html",
+      "rtf",
+      "json"
+    ]
+  },
+  {
+    "id": "structure.pasteJson",
+    "title": "Paste as JSON",
+    "keywords": [
+      "paste as",
+      "table",
+      "convert",
+      "structure",
+      "json",
+      "array",
+      "objects",
+      "export"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Paste as JSON",
+    "appliesToKinds": [
+      "text",
+      "code",
+      "html",
+      "rtf",
+      "json"
+    ]
+  },
+  {
+    "id": "structure.pasteMarkdown",
+    "title": "Paste as Markdown table",
+    "keywords": [
+      "paste as",
+      "table",
+      "convert",
+      "structure",
+      "markdown",
+      "md",
+      "gfm",
+      "obsidian"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Paste as Markdown table",
+    "appliesToKinds": [
+      "text",
+      "code",
+      "html",
+      "rtf",
+      "json"
+    ]
+  },
+  {
+    "id": "structure.pasteTsv",
+    "title": "Paste as TSV",
+    "keywords": [
+      "paste as",
+      "table",
+      "convert",
+      "structure",
+      "tsv",
+      "tab",
+      "excel",
+      "sheets",
+      "numbers",
+      "spreadsheet"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Paste as TSV",
+    "appliesToKinds": [
+      "text",
+      "code",
+      "html",
+      "rtf",
+      "json"
+    ]
+  },
+  {
+    "id": "recall.pasteQuote",
+    "title": "Paste as quote with link",
+    "keywords": [
+      "quote",
+      "cite",
+      "citation",
+      "markdown",
+      "blockquote",
+      "link",
+      "source"
+    ],
+    "icon": "❝",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Paste as quote with link",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.pasteAs",
+    "title": "Paste as…",
+    "keywords": [
+      "paste",
+      "path",
+      "link",
+      "markdown",
+      "wiki",
+      "quoted",
+      "insert"
+    ],
+    "icon": "⌥",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Paste as…",
+    "appliesToKinds": []
+  },
+  {
+    "id": "structure.pasteAs",
+    "title": "Paste table as…",
+    "keywords": [
+      "paste as",
+      "table",
+      "convert",
+      "structure",
+      "format",
+      "as"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Paste table as…",
+    "appliesToKinds": [
+      "text",
+      "code",
+      "html",
+      "rtf",
+      "json"
+    ]
+  },
+  {
+    "id": "files.pin",
+    "title": "Pin as a place",
+    "keywords": [
+      "pin",
+      "place",
+      "favourite",
+      "favorite",
+      "bookmark",
+      "remember"
+    ],
+    "icon": "📌",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Pin as a place",
+    "appliesToKinds": []
+  },
+  {
+    "id": "shell.pipe",
+    "title": "Pipe into command…",
+    "keywords": [
+      "shell",
+      "command",
+      "pipe",
+      "stdin",
+      "jq",
+      "terminal",
+      "run"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Pipe into command…",
+    "appliesToKinds": []
+  },
+  {
+    "id": "json.pretty",
+    "title": "Pretty-print JSON",
+    "keywords": [
+      "format",
+      "beautify",
+      "indent"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Pretty-print JSON",
+    "appliesToKinds": [
+      "json"
+    ]
+  },
+  {
+    "id": "files.quickLook",
+    "title": "Quick Look",
+    "keywords": [
+      "preview",
+      "look",
+      "space",
+      "peek",
+      "view"
+    ],
+    "icon": "👁",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Quick Look",
+    "appliesToKinds": []
+  },
+  {
+    "id": "lines.dedupe",
+    "title": "Remove duplicate lines",
+    "keywords": [
+      "unique",
+      "uniq",
+      "distinct"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Remove duplicate lines",
+    "appliesToKinds": []
+  },
+  {
+    "id": "board.remove",
+    "title": "Remove from board…",
+    "keywords": [
+      "board",
+      "boards",
+      "pinboard",
+      "remove",
+      "take off",
+      "unfile"
+    ],
+    "icon": "🗂",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Remove from board…",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.rename",
+    "title": "Rename…",
+    "keywords": [
+      "rename",
+      "name",
+      "retitle",
+      "mv"
+    ],
+    "icon": "✏️",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Rename…",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.restart",
+    "title": "Restart",
+    "keywords": [
+      "restart",
+      "reboot",
+      "reset"
+    ],
+    "icon": "🔄",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": true,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Restart",
+    "appliesToKinds": []
+  },
+  {
+    "id": "files.reveal",
+    "title": "Reveal in Finder",
+    "keywords": [
+      "finder",
+      "show",
+      "reveal",
+      "locate",
+      "where"
+    ],
+    "icon": "📁",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Reveal in Finder",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.reveal",
+    "title": "Reveal in Finder",
+    "keywords": [
+      "finder",
+      "show",
+      "open in finder",
+      "locate",
+      "where"
+    ],
+    "icon": "📁",
+    "kind": "app",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Reveal in Finder",
+    "appliesToKinds": []
+  },
+  {
+    "id": "file.reveal",
+    "title": "Reveal in Finder",
+    "keywords": [
+      "finder",
+      "show",
+      "open in finder",
+      "folder",
+      "locate",
+      "where"
+    ],
+    "icon": "📁",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Reveal in Finder",
+    "appliesToKinds": [
+      "file"
+    ]
+  },
+  {
+    "id": "lines.reverse",
+    "title": "Reverse line order",
+    "keywords": [
+      "flip",
+      "invert"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Reverse line order",
+    "appliesToKinds": []
+  },
+  {
+    "id": "window.right",
+    "title": "Right Half",
+    "keywords": [
+      "right",
+      "half",
+      "snap",
+      "split",
+      "tile",
+      "window"
+    ],
+    "icon": "▶",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Right Half",
+    "appliesToKinds": []
+  },
+  {
+    "id": "hash.sha256",
+    "title": "SHA-256",
+    "keywords": [
+      "hash",
+      "digest",
+      "checksum",
+      "shasum"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "SHA-256",
+    "appliesToKinds": []
+  },
+  {
+    "id": "hash.sha512",
+    "title": "SHA-512",
+    "keywords": [
+      "hash",
+      "digest",
+      "checksum"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "SHA-512",
+    "appliesToKinds": []
+  },
+  {
+    "id": "image.save",
+    "title": "Save image as…",
+    "keywords": [
+      "save",
+      "save as",
+      "export",
+      "download",
+      "file",
+      "write",
+      "disk"
+    ],
+    "icon": "💾",
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Save image as…",
+    "appliesToKinds": [
+      "image"
+    ]
+  },
+  {
+    "id": "system.screenshot",
+    "title": "Screenshot Region",
+    "keywords": [
+      "screenshot",
+      "capture",
+      "region",
+      "selection",
+      "grab",
+      "snip"
+    ],
+    "icon": "📸",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Screenshot Region",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.desktopicons",
+    "title": "Show or Hide Desktop Icons",
+    "keywords": [
+      "desktop",
+      "icons",
+      "clean",
+      "hide",
+      "show",
+      "clutter"
+    ],
+    "icon": "🖥",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Show or Hide Desktop Icons",
+    "appliesToKinds": []
+  },
+  {
+    "id": "app.info",
+    "title": "Show size and version",
+    "keywords": [
+      "size",
+      "filesize",
+      "how big",
+      "version",
+      "disk",
+      "info"
+    ],
+    "icon": "ℹ️",
+    "kind": "app",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Show size and version",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.shutdown",
+    "title": "Shut Down",
+    "keywords": [
+      "shut down",
+      "shutdown",
+      "power off",
+      "off",
+      "halt"
+    ],
+    "icon": "⏻",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": true,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Shut Down",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.sleep",
+    "title": "Sleep",
+    "keywords": [
+      "sleep",
+      "suspend",
+      "standby",
+      "nap",
+      "power"
+    ],
+    "icon": "😴",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Sleep",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.displaysleep",
+    "title": "Sleep Displays",
+    "keywords": [
+      "display",
+      "monitor",
+      "screen off",
+      "blank",
+      "dim",
+      "backlight"
+    ],
+    "icon": "🌙",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Sleep Displays",
+    "appliesToKinds": []
+  },
+  {
+    "id": "lines.sort",
+    "title": "Sort lines",
+    "keywords": [
+      "alphabetise",
+      "alphabetize",
+      "order"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Sort lines",
+    "appliesToKinds": []
+  },
+  {
+    "id": "url.stripTracking",
+    "title": "Strip tracking parameters",
+    "keywords": [
+      "utm",
+      "clean link",
+      "share"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Strip tracking parameters",
+    "appliesToKinds": [
+      "url"
+    ]
+  },
+  {
+    "id": "files.summary",
+    "title": "Summarise folder",
+    "keywords": [
+      "summary",
+      "summarise",
+      "summarize",
+      "what is in",
+      "contents",
+      "overview",
+      "count"
+    ],
+    "icon": "∑",
+    "kind": "file",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Summarise folder",
+    "appliesToKinds": []
+  },
+  {
+    "id": "case.title",
+    "title": "Title Case",
+    "keywords": [
+      "capitalise",
+      "capitalize",
+      "headline"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Title Case",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.bluetooth",
+    "title": "Toggle Bluetooth",
+    "keywords": [
+      "bluetooth",
+      "wireless",
+      "radio",
+      "headphones",
+      "airpods"
+    ],
+    "icon": "📶",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Toggle Bluetooth",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.appearance",
+    "title": "Toggle Dark Mode",
+    "keywords": [
+      "dark",
+      "light",
+      "mode",
+      "appearance",
+      "theme",
+      "night"
+    ],
+    "icon": "🌗",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Toggle Dark Mode",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.dnd",
+    "title": "Toggle Do Not Disturb",
+    "keywords": [
+      "dnd",
+      "focus",
+      "notifications",
+      "quiet",
+      "disturb",
+      "silence"
+    ],
+    "icon": "🌜",
+    "kind": "global",
+    "needs": [
+      "shell"
+    ],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Toggle Do Not Disturb",
+    "appliesToKinds": []
+  },
+  {
+    "id": "window.top",
+    "title": "Top Half",
+    "keywords": [
+      "top",
+      "upper",
+      "half",
+      "snap",
+      "window"
+    ],
+    "icon": "▲",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Top Half",
+    "appliesToKinds": []
+  },
+  {
+    "id": "window.topleft",
+    "title": "Top Left Quarter",
+    "keywords": [
+      "top left",
+      "quarter",
+      "corner",
+      "snap",
+      "window"
+    ],
+    "icon": "◰",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Top Left Quarter",
+    "appliesToKinds": []
+  },
+  {
+    "id": "window.topright",
+    "title": "Top Right Quarter",
+    "keywords": [
+      "top right",
+      "quarter",
+      "corner",
+      "snap",
+      "window"
+    ],
+    "icon": "◳",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Top Right Quarter",
+    "appliesToKinds": []
+  },
+  {
+    "id": "text.trim",
+    "title": "Trim whitespace",
+    "keywords": [
+      "strip",
+      "clean"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Trim whitespace",
+    "appliesToKinds": []
+  },
+  {
+    "id": "case.upper",
+    "title": "UPPERCASE",
+    "keywords": [
+      "caps",
+      "shout"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "UPPERCASE",
+    "appliesToKinds": []
+  },
+  {
+    "id": "url.decode",
+    "title": "URL-decode",
+    "keywords": [
+      "percent decode",
+      "unescape",
+      "uri"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "URL-decode",
+    "appliesToKinds": [
+      "url"
+    ]
+  },
+  {
+    "id": "url.encode",
+    "title": "URL-encode",
+    "keywords": [
+      "percent encode",
+      "escape",
+      "uri"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "URL-encode",
+    "appliesToKinds": []
+  },
+  {
+    "id": "image.fullscreen",
+    "title": "View image full size",
+    "keywords": [
+      "fullscreen",
+      "full screen",
+      "preview",
+      "zoom",
+      "look",
+      "big"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "View image full size",
+    "appliesToKinds": [
+      "image"
+    ]
+  },
+  {
+    "id": "system.volumedown",
+    "title": "Volume Down",
+    "keywords": [
+      "volume",
+      "quieter",
+      "down",
+      "sound",
+      "audio"
+    ],
+    "icon": "🔉",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Volume Down",
+    "appliesToKinds": []
+  },
+  {
+    "id": "system.volumeup",
+    "title": "Volume Up",
+    "keywords": [
+      "volume",
+      "louder",
+      "up",
+      "sound",
+      "audio"
+    ],
+    "icon": "🔊",
+    "kind": "global",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "Volume Up",
+    "appliesToKinds": []
+  },
+  {
+    "id": "case.camel",
+    "title": "camelCase",
+    "keywords": [
+      "javascript"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "camelCase",
+    "appliesToKinds": [
+      "code"
+    ]
+  },
+  {
+    "id": "case.kebab",
+    "title": "kebab-case",
+    "keywords": [
+      "dashes",
+      "slug",
+      "hyphen"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "kebab-case",
+    "appliesToKinds": [
+      "code"
+    ]
+  },
+  {
+    "id": "case.lower",
+    "title": "lowercase",
+    "keywords": [
+      "downcase"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "lowercase",
+    "appliesToKinds": []
+  },
+  {
+    "id": "case.snake",
+    "title": "snake_case",
+    "keywords": [
+      "underscore",
+      "python"
+    ],
+    "icon": null,
+    "kind": "clip",
+    "needs": [],
+    "destructive": false,
+    "source": "registry",
+    "tier": "matched",
+    "score": 1.0,
+    "reason": "snake_case",
+    "appliesToKinds": [
+      "code"
+    ]
+  }
+]

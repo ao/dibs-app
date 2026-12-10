@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>mouseTab</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Mouse sensitivity</string>
+				<key>index</key>
+				<string>double-click, click, track, drag, faster, speed, slow, cursor, arrow, pointer, clicking, tracking, dragging, slower, slowing</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Mouse buttons</string>
+				<key>index</key>
+				<string>primary, secondary, secondary click, shortcut, scroll, scrolling, ball, wheel, scrollball, scrollwheel, mouseball, mousewheel, Mighty Mouse, Magic Mouse</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

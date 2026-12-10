@@ -1,0 +1,271 @@
+/*
+ * The one field's Ask: the Ask row in All, and the inline answer card ⌘↵ streams into.
+ *
+ * Its own sheet, imported by `FieldAnswerCard`, so the clipboard sheet other streams edit is not
+ * touched. Tokens only, so both themes follow.
+ */
+
+/* ── The Ask row ─────────────────────────────────────────────────────────── */
+
+.dibs-hub-askrow {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  width: 100%;
+  min-width: 0;
+}
+
+.dibs-hub-askglyph {
+  color: var(--dibs-accent);
+}
+
+.dibs-hub-askrow[data-enabled='false'] .dibs-hub-askglyph {
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-asktitle {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dibs-hub-askquestion {
+  font-weight: 600;
+}
+
+.dibs-hub-askwhy {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+/* ── The card ────────────────────────────────────────────────────────────── */
+
+/*
+ * A fixed frame: the card is as tall as it will ever be from the first frame, and the answer
+ * scrolls inside it. `flex: 0 0 auto` with an explicit height, so the list below neither moves
+ * as words arrive nor squeezes the card when it has many rows of its own.
+ */
+.dibs-hub-fieldcard {
+  /* The link question (`LinkConfirm`, an `.ask-overlay`) is drawn over the card. */
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-pad-xs);
+  height: min(260px, 62%);
+  margin: var(--dibs-pad-xs) var(--dibs-pad-sm);
+  padding: var(--dibs-pad-sm) var(--dibs-pad);
+  border: 1px solid color-mix(in oklab, var(--dibs-accent) 35%, var(--dibs-border));
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-surface);
+  box-shadow: var(--dibs-elevation);
+  min-height: 0;
+}
+
+.dibs-hub-fieldcard-question {
+  display: flex;
+  align-items: baseline;
+  gap: var(--dibs-pad-xs);
+  min-width: 0;
+  font-weight: 600;
+}
+
+.dibs-hub-fieldcard-question q {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dibs-hub-fieldcard-glyph {
+  color: var(--dibs-accent);
+}
+
+.dibs-hub-fieldcard-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-xs);
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 1px var(--dibs-pad-sm);
+  border: 1px solid var(--dibs-border);
+  border-radius: var(--dibs-radius-pill);
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+  min-width: 0;
+}
+
+.dibs-hub-fieldcard-chipsource {
+  color: var(--dibs-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dibs-hub-fieldcard-chipwarn {
+  color: var(--dibs-danger);
+}
+
+.dibs-hub-fieldcard-withheld,
+.dibs-hub-fieldcard-waiting,
+.dibs-hub-fieldcard-stopped {
+  margin: 0;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-hub-fieldcard-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  user-select: text;
+}
+
+.dibs-hub-fieldcard-error,
+.dibs-hub-fieldcard-blocked {
+  margin: 0;
+  color: var(--dibs-danger);
+}
+
+.dibs-hub-fieldcard-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dibs-pad-sm);
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+/* The list behind the card is still there to read, and no longer where the keys go. */
+.dibs-hub-main[data-card] .dibs-hub-unified {
+  opacity: 0.55;
+}
+
+/* A lone Ask row sits above the empty state rather than stretching over it. */
+.dibs-hub-main[data-only-ask] .dibs-hub-unified {
+  flex: 0 0 auto;
+}
+
+/* The row hints stand down while the card holds the keys. `hidden` alone loses to the
+ * stylesheet's own `display` on `.dibs-hub-hints`. */
+.dibs-hub-hints[hidden] {
+  display: none;
+}
+
+/* Who answers, beside the question. */
+.dibs-hub-fieldcard-via {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-weight: normal;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-hub-fieldcard-more {
+  margin: 0;
+  color: var(--dibs-accent);
+  font-size: var(--dibs-text-sm);
+}
+
+/*
+ * The link question over the card (`LinkConfirm`): the whole address before a link in the answer
+ * opens. Laid out here rather than by Ask's stylesheet, which this card does not import.
+ */
+.dibs-hub-fieldcard > .ask-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  border-radius: inherit;
+  background: var(--dibs-surface);
+}
+
+/* ── Chips: the rows ⌘↵ attached (0.3.0) ─────────────────────────────────── */
+
+/* A wrapping row of the chip above, one per thing attached, so five still read at a glance. */
+.dibs-hub-fieldcard-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dibs-pad-xs);
+  min-width: 0;
+}
+
+.dibs-hub-fieldcard-chipkind {
+  color: var(--dibs-fg-muted);
+}
+
+/* A chip Rust would not read: struck through, with its reason beside it — not silently missing. */
+.dibs-hub-fieldcard-chip[data-refused] .dibs-hub-fieldcard-chipsource {
+  text-decoration: line-through;
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-fieldcard-chipremove {
+  padding: 0 var(--dibs-space-xxs);
+  border: none;
+  background: transparent;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  cursor: default;
+}
+
+.dibs-hub-fieldcard-chipremove:hover {
+  color: var(--dibs-fg);
+}
+
+/* A verb's card names what it made and from what: "Summary · Deploy runbook". */
+.dibs-hub-fieldcard-verbsource {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+  font-weight: 400;
+}
+
+.dibs-hub-fieldcard-door {
+  align-self: flex-start;
+  padding: var(--dibs-space-xxs) var(--dibs-space-md);
+  border: var(--dibs-hairline) solid color-mix(in oklab, var(--dibs-accent) 45%, var(--dibs-border));
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-surface);
+  color: var(--dibs-accent);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+/* The Selection row (`SelectionRow.tsx`): the preview, then the count, muted, as an answer's why. */
+.dibs-hub-selectionrow {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  width: 100%;
+  min-width: 0;
+}
+
+.dibs-hub-selectionglyph {
+  color: var(--dibs-accent);
+}
+
+.dibs-hub-selectiontext {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dibs-hub-selectioncount {
+  flex: 0 0 auto;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}

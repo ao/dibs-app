@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Game Controllers</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Gamecontroller-Einstellungen</string>
+				<key>index</key>
+				<string>Spiel, Spiele, Spieler, Spielerin, Spieler:in, Gamecontroller, Spielecontroller, Controller, Eingabe, neu belegen, Steuerung, Steuerungen, Gerät, Zubehör, Profil, Partner, Partnerin, Partner:in, Partnercontroller, Spielpartner, Spielpartnerin, Spielpartner:in, Gamer Buddy, Haptik, haptisch, Vibration, vibrieren, Lichtleiste, Xbox, DualSense, Dual Sense, Dual Shock, DualShock, ds4, ps4, ps5, Joystick, joy stick, Gamepad, game pad, Highlight aufnehmen, Spiel wiederholen, Highlight, Joy-Con, joy con, Switch, Switch Pro, Nintendo, Pro-Controller</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

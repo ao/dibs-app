@@ -1,0 +1,27 @@
+/* Shortcut rows and the card a run's output lands in. The card is `fieldAsk.css`'s frame; these are
+   only the parts a shortcut has and an answer does not. Colours are the design system's tokens. */
+
+.dibs-hub-shortcutrow .dibs-hub-shortcutinput {
+  margin-left: auto;
+  color: var(--dibs-fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 50%;
+}
+
+.dibs-hub-shortcutcard .dibs-hub-shortcutname {
+  font-weight: 600;
+}
+
+.dibs-hub-shortcutcard .dibs-hub-shortcutoutput {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Chosen with ↑ from the top row: its ↵ pastes the output, as a selected row's pastes the row. */
+.dibs-hub-shortcutcard[data-selected] {
+  box-shadow: inset 0 0 0 var(--dibs-hairline) color-mix(in oklab, var(--dibs-accent) 28%, transparent);
+}

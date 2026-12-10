@@ -1,0 +1,94 @@
+/*
+ * Sync's own styles: the footer word and the banner stack. Everything else reuses the settings and
+ * clipboard classes, so a sync row looks like every other row.
+ */
+
+.dibs-sync-indicator {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dibs-space-xxs, 4px);
+  min-width: 0;
+  padding: 0 var(--dibs-pad-xs, 4px);
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dibs-sync-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dibs-fg-muted);
+}
+
+.dibs-sync-indicator[data-state='synced'] .dibs-sync-dot {
+  background: var(--dibs-success, #34c759);
+}
+
+.dibs-sync-indicator[data-state='syncing'] .dibs-sync-dot {
+  background: var(--dibs-accent, #0a84ff);
+}
+
+.dibs-sync-indicator[data-state='ready'] .dibs-sync-dot {
+  background: var(--dibs-success, #34c759);
+  opacity: 0.55;
+}
+
+.dibs-sync-indicator[data-state='problem'] {
+  color: var(--dibs-danger);
+}
+
+.dibs-sync-indicator[data-state='problem'] .dibs-sync-dot {
+  background: var(--dibs-danger);
+}
+
+.dibs-sync-banners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-space-xxs, 4px);
+}
+
+.dibs-sync-banner-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dibs-sync-code {
+  font-family: var(--dibs-font-mono, ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  /* Never selectable: ⌘C on a selection would put the Nest's secret in the clipboard history,
+     unconcealed (sync-security #9). The Copy button beside it is Dibs's own concealed write. */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dibs-sync-devices {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+/* The provider picker (SyncFolderPicker): the choices as a plain list, what happens there below. */
+.dibs-sync-picker {
+  margin: 0.5rem 0;
+}
+.dibs-sync-choices,
+.dibs-sync-check {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 0;
+  list-style: none;
+}
+/* What the folder check found is said in the hint style, as the rest of the row is: it was drawn
+   in body text, larger and darker than the sentences around it (`--dibs-text-secondary` is no token,
+   so its colour fell back to the body's). A little space between its sentences keeps it readable. */
+.dibs-sync-check {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-space-xxs);
+  max-width: 48ch;
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+}

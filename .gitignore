@@ -1,0 +1,49 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+*.local
+# No trailing slash: in a git worktree `target` is a *symlink* to the main
+# checkout's build directory (so the two share one 30 GB cache), and a
+# directory-only pattern does not match a symlink — which is how it came within
+# one `git add -A` of being committed.
+src-tauri/target
+src-tauri/gen/
+
+# Release artefacts — `scripts/release.sh` writes release/v<version>/. Ignored so that cutting
+# one release does not make the tree dirty, which is the first thing the next release refuses.
+/release/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+build.log
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# macOS
+.DS_Store
+
+# Scratch
+.gitignore.scaffold
+/tmp-*
+
+# Browser-automation output. Screenshots and accessibility dumps from driving the
+# dev build through Playwright — useful while looking at a bug, never a source of
+# truth, and it accumulates a file per navigation.
+.playwright-mcp/

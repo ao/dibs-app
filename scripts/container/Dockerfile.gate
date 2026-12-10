@@ -1,0 +1,46 @@
+# The release gate's Linux half, in a container on this Mac (`DIBS_BUILDER=docker:NAME`,
+# scripts/ec2/builder.sh). The same toolchain as an EC2 builder (scripts/ec2/provision-linux.sh),
+# because on 2026-11-21 the account admin turned on VPC Block Public Access and the builders could no
+# longer reach SSM. The owner chose this over host builds (2026-12-07): compiles stay inside the
+# container's VM, where the Mac's endpoint agent does not watch them, as the 2026-11-05 rule asks.
+#
+#   docker build -f scripts/container/Dockerfile.gate -t dibs-gate:1 scripts/container
+#
+# Native to the Mac's architecture (arm64 on Apple silicon): nothing in the Linux gates is
+# x86-specific, and emulation would make a 40-minute build several hours.
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+
+# CI's package list (.github/workflows/rust-gates.yml), as provision-linux.sh installs it, plus rsync
+# for gates.sh, pngquant for the site screenshots, and rsvg-convert for the icons (icons/source/README.md).
+RUN apt-get update -q && apt-get install -y -q --no-install-recommends \
+      libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev \
+      libssl-dev build-essential pkg-config cmake perl rsync curl ca-certificates unzip xz-utils git \
+      pngquant sudo librsvg2-bin \
+    && rm -rf /var/lib/apt/lists/*
+
+# Node 24, the version the EC2 builders ran, so the baselines compare like with like.
+ARG NODE=v24.11.0
+RUN arch="$(dpkg --print-architecture | sed 's/amd64/x64/')" && \
+    curl -fsSL "https://nodejs.org/dist/$NODE/node-$NODE-linux-$arch.tar.xz" | tar -xJ -C /usr/local --strip-components=1 && \
+    node --version
+
+# Playwright's system libraries, at the version package.json pins. Needs root.
+RUN npx -y playwright@1.61.1 install-deps webkit chromium && rm -rf /root/.npm /var/lib/apt/lists/*
+
+# Builds run as `builder`, never root: six tests prove that writes are refused, and root ignores
+# permission bits.
+RUN useradd -m -s /bin/bash builder
+USER builder
+WORKDIR /home/builder
+RUN curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none && \
+    . ~/.cargo/env && \
+    rustup toolchain install 1.99.0 --profile minimal --component clippy && \
+    rustup default 1.99.0 && \
+    rustup toolchain install nightly --profile minimal && \
+    cargo install cargo-fuzz --locked && \
+    rm -rf ~/.cargo/registry
+RUN cd /tmp && npx -y playwright@1.61.1 install webkit chromium && rm -rf ~/.npm
+RUN mkdir -p ~/work
+# gates.sh is copied in by builder.sh at each run, under its own content's id, as on EC2.
+CMD ["sleep", "infinity"]

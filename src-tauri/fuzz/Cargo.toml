@@ -1,0 +1,299 @@
+[package]
+name = "dibs-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+description = "cargo-fuzz targets for Dibs's parsers of untrusted input. See README.md."
+
+[package.metadata]
+cargo-fuzz = true
+
+# Its own workspace, so `cargo build`, `cargo test` and `cargo clippy` in `src-tauri/` never see
+# this crate, never resolve its dependencies and never need nightly: the app's stable build is
+# exactly what it was before the fuzz targets existed.
+[workspace]
+members = ["."]
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+libfuzzer-sys = "0.4.13"
+arbitrary = { version = "1.4", features = ["derive"] }
+dibs = { path = ".." }
+serde_json = "1"
+regex = "1"
+crc32fast = "1.5"
+# The oracles. Each is the parser the app's own traffic goes through, so a disagreement with one is
+# a disagreement with what actually happens: `url` is what reqwest connects with, `semver` is how
+# tauri-plugin-updater orders versions, aws-config's profile parser is what signs a Bedrock request.
+url = "2.5.8"
+semver = "1.0.28"
+tauri-plugin-updater = { version = "~2.12.0", default-features = false }
+aws-config = { version = "1.13.0", default-features = false, features = ["rt-tokio", "credentials-process", "sso"] }
+aws-runtime = "1.10.2"
+aws-types = "1.7.0"
+# For the fuzz targets only — never a dependency of the app. Canonical decomposition, to ask
+# whether a transform treats the same text in its two canonical forms the same way.
+unicode-normalization = "0.1"
+# The grapheme tables `actions::text` splits words by, so `text_transforms` asks what a mark is of
+# the Unicode the app implements rather than of unicode-normalization's, which can be newer.
+unicode-segmentation = "1.13.3"
+tempfile = "3"
+# The moment `agenda` parses at: the grammar takes a `jiff::Zoned` now, as the app's does. The
+# app's own version (src-tauri/Cargo.toml), so the target links the jiff the grammar was built with.
+jiff = "0.2.37"
+
+# Debug assertions and overflow checks on, so an integer that overflows is a panic the fuzzer sees
+# rather than a wrap a release build hides. Set here and not with `cargo fuzz --debug-assertions`,
+# which reaches only the target crates: Tauri's `generate_context!` proc macro then runs without
+# `cfg(debug_assertions)` and emits a struct literal missing a field that `tauri-utils`, compiled
+# with it, requires. In the profile, the proc macros get the same setting as what they generate for.
+[profile.release]
+debug = "line-tables-only"
+debug-assertions = true
+overflow-checks = true
+
+# Line tables for Dibs's code and the targets, the code a crash is in; none for the ~620 crates under
+# them. With them everywhere each target was a ~200 MB binary: 5.9 GB for the 29, an 8.9 GB target
+# directory cold, and 6.1 GB more at every version bump (measured on the EC2 builder, 2026-10-29).
+# Like this, about 60 MB a target, 1.65 GB for the 29 and 3.3 GB cold, in a build no slower (275 s
+# against 288 s). A panic inside a dependency still names its file and line (that is the
+# panic's location, not debuginfo) and a backtrace still names every function. `dibs` is a path
+# dependency, not a member of this workspace, so `"*"` would cover it too: hence its own entry.
+[profile.release.package."*"]
+debug = false
+
+[profile.release.package.dibs]
+debug = "line-tables-only"
+
+[[bin]]
+name = "eventstream"
+path = "fuzz_targets/eventstream.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "eventstream_roundtrip"
+path = "fuzz_targets/eventstream_roundtrip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ai_stream"
+path = "fuzz_targets/ai_stream.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "json_scanner"
+path = "fuzz_targets/json_scanner.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "aws_profile"
+path = "fuzz_targets/aws_profile.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "codec"
+path = "fuzz_targets/codec.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "json_fmt"
+path = "fuzz_targets/json_fmt.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "text_transforms"
+path = "fuzz_targets/text_transforms.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "urls"
+path = "fuzz_targets/urls.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "color"
+path = "fuzz_targets/color.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "classify"
+path = "fuzz_targets/classify.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "search"
+path = "fuzz_targets/search.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "normalize"
+path = "fuzz_targets/normalize.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "iso8601"
+path = "fuzz_targets/iso8601.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "settings"
+path = "fuzz_targets/settings.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "updater"
+path = "fuzz_targets/updater.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "url_safety"
+path = "fuzz_targets/url_safety.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "redact"
+path = "fuzz_targets/redact.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "calc"
+path = "fuzz_targets/calc.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "answers"
+path = "fuzz_targets/answers.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "misc_parsers"
+path = "fuzz_targets/misc_parsers.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sync_record"
+path = "fuzz_targets/sync_record.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sync_segment"
+path = "fuzz_targets/sync_segment.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sync_payload"
+path = "fuzz_targets/sync_payload.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sync_lattice"
+path = "fuzz_targets/sync_lattice.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "screenshot_tiff"
+path = "fuzz_targets/screenshot_tiff.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "thumbnail"
+path = "fuzz_targets/thumbnail.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "structure"
+path = "fuzz_targets/structure.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "favourites"
+path = "fuzz_targets/favourites.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "file_segments"
+path = "fuzz_targets/file_segments.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "shortcuts_list"
+path = "fuzz_targets/shortcuts_list.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "agenda"
+path = "fuzz_targets/agenda.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "snippet_template"
+path = "fuzz_targets/snippet_template.rs"
+test = false
+doc = false
+bench = false

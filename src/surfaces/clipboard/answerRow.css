@@ -1,0 +1,108 @@
+/* ── The answer row (`AnswerRow.tsx`) ───────────────────────────────────────
+ *
+ * Two lines: the question as read (left, muted) and the answer (right, emphasised), then the
+ * subtitle. The row's own geometry rule (`.dibs-hub-approw, …` in clipboard.css) is the model: a
+ * flex row the full width of its slot, with the row owning the inset. */
+
+.dibs-hub-answerrow {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  width: 100%;
+  min-width: 0;
+}
+
+/* The glyph sits in the same leading slot every row uses, so the column does not jog. */
+.dibs-hub-answerglyph {
+  font-family: var(--dibs-font-mono);
+}
+
+.dibs-hub-answerbody {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-space-xxs);
+}
+
+.dibs-hub-answerline {
+  display: flex;
+  align-items: baseline;
+  gap: var(--dibs-pad);
+  min-width: 0;
+}
+
+/* The question gives way first: it is already in the field above. */
+.dibs-hub-answerexpr {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+}
+
+/* Monospace and one step up, as calc's answer was: the answer is why the row is there. */
+.dibs-hub-answervalue {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  font-family: var(--dibs-font-mono);
+  font-size: calc(var(--dibs-text) + var(--dibs-hairline));
+  font-weight: 600;
+}
+
+/* Truncated from the end, which is why every answer puts what it assumed first. */
+.dibs-hub-answersub {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+/* An offer rather than an answer: in the body face and the accent, so it reads as something to
+ * do — ↵ turns live answers on — and not as a value someone might paste. */
+.dibs-hub-answerrow[data-live='off'] .dibs-hub-answervalue {
+  font-family: var(--dibs-font);
+  font-weight: 500;
+  color: var(--dibs-accent);
+}
+
+.dibs-hub-answerrow[data-pending] .dibs-hub-answervalue {
+  color: var(--dibs-fg-muted);
+}
+
+/* ── The live-answers confirmation (`LiveAnswersConfirm.tsx`) ──────────────────
+ *
+ * Inline above the list rather than a sheet: it is about the row under it, and the row stays in
+ * view while it is read. */
+.dibs-hub-liveconfirm {
+  flex: 0 0 auto;
+  margin: var(--dibs-pad-xs) var(--dibs-pad);
+  padding: var(--dibs-pad-sm) var(--dibs-pad);
+  border: 1px solid var(--dibs-border);
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-surface);
+}
+
+.dibs-hub-liveconfirm-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.dibs-hub-liveconfirm-text {
+  margin: var(--dibs-space-xs) 0 var(--dibs-pad-sm);
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-hub-liveconfirm-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+}

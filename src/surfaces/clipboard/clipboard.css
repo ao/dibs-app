@@ -1,0 +1,2134 @@
+/* Clipboard surface styles.
+ *
+ * Every colour is a `tokens.css` custom property or a `color-mix` of one, so
+ * light and dark are correct by construction and there is exactly one place to
+ * change the palette. The two exceptions are a clip's own colour swatch and the
+ * user's `appearance.highlightColor`, which are content and preference
+ * respectively — both arrive as inline values, never as literals in this file.
+ *
+ * Geometry that JavaScript also needs (row height) is set inline by the
+ * component from a single constant, so windowing offsets cannot drift from CSS.
+ */
+
+/* ── The window box ───────────────────────────────────────────────────────── */
+
+/*
+ * Why the bottom of the panel was cut off.
+ *
+ * Three separate pixels-off-the-end bugs, all in the same place, none of them a
+ * footer or a virtualization problem:
+ *
+ * 1. The browser's default `body { margin: 8px }` pushes the panel 8px down
+ *    inside a window that is exactly as tall as the panel claims to be.
+ * 2. `.dibs-root { height: 100vh }` measures the *viewport*, which does not know
+ *    about that margin — so the panel is 800px tall starting 8px down, in an
+ *    800px window (`tauri.conf.json`).
+ * 3. `.dibs-root` also draws a 1px hairline border, and under the default
+ *    `content-box` that adds another 2px on top of the declared height.
+ *
+ * Net: roughly the bottom 10px never existed on screen. `.dibs-root` is
+ * `overflow: hidden`, so it was not scrollable-to either — it was simply gone.
+ * What that costs, in order: the panel's own rounded bottom corners and hairline,
+ * then most of the footer's 20px (its `padding-block` is `--dibs-pad-xs`, so the
+ * count and the key hints sit within those last pixels), and `.dibs-toast`, which
+ * is `bottom: var(--dibs-pad)` from a container whose bottom is below the window —
+ * i.e. every toast this surface raises was clipped too.
+ *
+ * The Ask surface hit the identical bug in its 640×480 window and fixed it the
+ * same way (`ask.css`), noting at the time that "the clipboard surface has the
+ * same latent bug". This is that fix. **No `tauri.conf.json` change is needed:**
+ * 860×800 is fine (it read 450×800 — stale), the panel was just 10px too tall.
+ *
+ * Scoped to `[data-surface='clipboard']`, which `main.tsx` sets on `<html>`,
+ * because a reset this global belongs in orchestrator-owned `tokens.css`. The
+ * descendant selector on `.dibs-hub-root` is deliberate too: it outranks `.dibs-root`'s
+ * `100vh` regardless of which stylesheet the bundler happens to emit first.
+ */
+html[data-surface='clipboard'],
+html[data-surface='clipboard'] body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  /* Only the panel's own regions scroll. A document-level scrollbar on a
+   * floating overlay is never right. */
+  overflow: hidden;
+  /* The window is `transparent: true`, so an opaque body would square off the
+   * panel's rounded corners. */
+  background: transparent;
+}
+
+html[data-surface='clipboard'] #root {
+  height: 100%;
+}
+
+html[data-surface='clipboard'] .dibs-hub-root {
+  /* 100% of the real window, rather than 100vh of a viewport the body margin
+   * has already offset. */
+  height: 100%;
+  max-height: 100%;
+}
+
+.dibs-hub-root {
+  /* dibs-toast, the ⌘K overlay and the preview are positioned against this. */
+  position: relative;
+  /* So the 1px hairline border is *inside* the declared height rather than two
+   * extra pixels on top of it. Unscoped, because it is right in every context
+   * this surface is rendered in — including a test harness with no
+   * `data-surface` attribute. */
+  box-sizing: border-box;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.dibs-hub-banner {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad-sm) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  background: color-mix(in oklab, var(--dibs-danger) 12%, transparent);
+  font-size: var(--dibs-text-sm);
+  line-height: 1.45;
+}
+
+.dibs-hub-banner-mark {
+  flex: 0 0 auto;
+  /* `em` of the banner's own small text, not of body text: the mark belongs to this
+   * line and has to keep its proportion to it when the text dial moves. */
+  inline-size: 1.4em;
+  block-size: 1.4em;
+  margin-top: 1px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--dibs-accent-fg);
+  background: var(--dibs-danger);
+}
+
+.dibs-hub-banner kbd {
+  background: transparent;
+}
+
+/* An update on offer is news, not damage, so it takes the accent tint rather than the danger
+ * one every other banner uses. A failed install keeps the danger tint (`data-tone='error'`). */
+.dibs-hub-banner[data-tone='info'] {
+  background: color-mix(in oklab, var(--dibs-accent) 10%, transparent);
+}
+
+.dibs-hub-banner[data-tone='info'] .dibs-hub-banner-mark {
+  background: var(--dibs-accent);
+}
+
+/*
+ * The one action a banner is allowed.
+ *
+ * A link rather than a button shape: the banner is already the loudest thing on
+ * screen, and a filled button inside a tinted bar is two competing emphases in one
+ * row. Underlined rather than colour-only, because "the coloured words are
+ * clickable" is not information some readers receive.
+ */
+/*
+ * The quarantined database's path, in the recovery banner.
+ *
+ * Monospace and selectable, because it is the actionable half of that banner: it gets
+ * pasted into a terminal for `sqlite3 … .recover`, and a proportional face makes a long
+ * path materially harder to read back. `word-break` rather than an ellipsis — a truncated
+ * path is useless, and the banner is allowed the second line.
+ */
+.dibs-hub-banner-path {
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+  word-break: break-all;
+  user-select: text;
+}
+
+.dibs-hub-banner-action {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: var(--dibs-space-xxs);
+  cursor: pointer;
+}
+
+.dibs-hub-banner-action:focus-visible {
+  border-radius: var(--dibs-radius-sm);
+}
+
+.dibs-hub-title {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--dibs-pad-sm) var(--dibs-pad) var(--dibs-pad-xs);
+}
+
+.dibs-hub-wordmark {
+  font-size: var(--dibs-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dibs-fg-muted);
+}
+
+/* The search field keeps its own `dibs-search` styling; the row it now sits in
+ * owns the hairline so the glyph and the mode chip sit above the same line. */
+.dibs-hub-searchrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  padding-right: var(--dibs-pad-sm);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+/* `dibs-search` is sized for a full-width row of its own; inside this row it has
+ * to share space with the glyph and the mode chip. */
+.dibs-hub-searchrow .dibs-search {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  border-bottom: none;
+  padding-left: var(--dibs-pad-xs);
+}
+
+.dibs-hub-glyph {
+  flex: 0 0 auto;
+  margin-left: var(--dibs-pad);
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-chip {
+  flex: 0 0 auto;
+  padding: 1px var(--dibs-space-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+/* It is a `<button>` that opens the scope menu, so the keyboard has to be able to
+ * see it land here — it had no focus rule at all. */
+.dibs-hub-chip:hover,
+.dibs-hub-chip:focus-visible {
+  color: var(--dibs-fg);
+}
+
+.dibs-hub-chip[data-invalid='true'] {
+  color: var(--dibs-danger);
+  border-color: color-mix(in oklab, var(--dibs-danger) 40%, var(--dibs-border));
+}
+
+/* ── The scope chip, the hint line (design G8) ────────────────────────────── */
+
+/* Which kind of thing the field searches, at its left: an icon and a label, in the
+ * accent so it reads as a state rather than as text typed into the field. */
+.dibs-hub-scopechip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dibs-space-xs);
+  padding: 1px var(--dibs-space-sm);
+  border: var(--dibs-hairline) solid color-mix(in oklab, var(--dibs-accent) 45%, var(--dibs-border));
+  border-radius: var(--dibs-radius-sm);
+  background: color-mix(in oklab, var(--dibs-accent) 12%, var(--dibs-surface));
+  color: var(--dibs-fg);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  line-height: 1.3;
+  cursor: default;
+}
+
+.dibs-hub-scopechip:hover {
+  border-color: var(--dibs-accent);
+}
+
+.dibs-hub-scopeicon {
+  flex: 0 0 auto;
+  color: var(--dibs-accent);
+}
+
+/* In Ask's row, and on the Ask card's own row, the chip keeps the field's left margin. */
+.dibs-hub-chiprow {
+  padding: var(--dibs-pad-xs) 0;
+}
+
+.dibs-hub-chiprow .dibs-hub-scopechip {
+  margin-left: var(--dibs-pad);
+}
+
+/* One line under an empty field: the scopes' chords and the `?` sheet. */
+.dibs-hub-hintline {
+  flex: 0 0 auto;
+  padding: var(--dibs-space-xs) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A prefix row of the `?` (Help) sheet leads with its prefix as a key. */
+.dibs-hub-prefixkey {
+  flex: 0 0 auto;
+  min-width: 1.6em;
+  text-align: center;
+}
+
+/*
+ * The Help sheet's keys, under its prefix rows (`keymap/HelpKeys.tsx`): one line per kind of
+ * row. The rows take their own height first (shrinking, and scrolling, only when the panel is
+ * shorter than they are) and the keys take what is left, scrolling on their own — so a short
+ * panel still shows every prefix, the half of the sheet ↵ acts on.
+ */
+.dibs-hub-main[data-help] .dibs-hub-unified {
+  flex: 0 1 auto;
+}
+
+.dibs-hub-helpkeys {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dibs-hub-helpkeys-kinds {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--dibs-pad-sm);
+  row-gap: var(--dibs-space-xs);
+  margin: 0;
+  padding: var(--dibs-pad-xs) var(--dibs-pad);
+  font-size: var(--dibs-text-sm);
+}
+
+/* The `<div>` per kind is for the markup's sake; the grid lays out its `<dt>` and `<dd>`. */
+.dibs-hub-helpkeys-kind {
+  display: contents;
+}
+
+.dibs-hub-helpkeys-kind dt {
+  color: var(--dibs-fg-muted);
+  font-weight: 600;
+}
+
+.dibs-hub-helpkeys-kind dd {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--dibs-pad-sm);
+  row-gap: var(--dibs-space-xs);
+  margin: 0;
+}
+
+.dibs-hub-helpkey {
+  color: var(--dibs-fg-muted);
+  white-space: nowrap;
+}
+
+/* "Nothing in Notes for 'x' — search everything (⌘1)". */
+.dibs-hub-scopeempty {
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-scopewiden {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--dibs-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.dibs-hub-scopewiden:hover {
+  text-decoration: underline;
+}
+
+/* ── Body: list + preview ───────────────────────────────────────────────── */
+
+.dibs-hub-body {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+  /* The footer's guarantee. `.dibs-footer` is `flex: 0 0 auto`, so it cannot be
+   * shrunk out of the panel — but without this, a body child that overflows its
+   * own box (a long stacked preview, a list mid-relayout) paints straight over
+   * the footer instead, which looks exactly like the footer being cut off. */
+  overflow: hidden;
+}
+
+.dibs-hub-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dibs-hub-vlist {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--dibs-pad-xs) 0;
+}
+
+/*
+ * The same exception `.dibs-list` takes in `tokens.css`, and for the same reason:
+ * `VirtualList` is `tabIndex={-1}` and takes focus programmatically so the document
+ * keymap keeps working, so the ring would be announcing something the user did not
+ * do. The selected row's own tint and ring are the indicator.
+ *
+ * Stated as a `:focus-visible` rule rather than a bare `outline: none` because the
+ * floor in `tokens.css` is at the same specificity and that file loads last — order
+ * would decide it, and an invisible focus state must not depend on import order.
+ */
+.dibs-hub-vlist:focus-visible,
+.dibs-hub-unified:focus-visible {
+  outline: none;
+}
+
+.dibs-hub-vsizer {
+  position: relative;
+}
+
+/* Rows are positioned by index; only the visible window is mounted. */
+.dibs-hub-vrow {
+  position: absolute;
+  left: var(--dibs-pad-xs);
+  right: var(--dibs-pad-xs);
+}
+
+/* Two cursors, told apart on purpose.
+ *
+ * The keyboard's selection is what ↵, the pin chord and the delete chord act on,
+ * so it keeps the filled tint *and* gains a ring. Hover only drives the preview
+ * pane, so it gets a bare tint at half the weight: enough to answer "which row
+ * is the preview about", not enough to be mistaken for the thing ↵ will paste.
+ * Before this, hover moved the selection itself — which meant a mouse resting
+ * over row 14 silently retargeted the delete chord. */
+.dibs-row[aria-selected='true'] {
+  box-shadow: inset 0 0 0 var(--dibs-hairline) color-mix(in oklab, var(--dibs-accent) 28%, transparent);
+}
+
+.dibs-hub-main .dibs-row:hover:not([aria-selected='true']),
+.dibs-hub-pins .dibs-row:hover:not([aria-selected='true']) {
+  background: color-mix(in oklab, var(--dibs-selected) 55%, transparent);
+}
+
+/* The pane is describing the pointer, not the selection. A hairline on its
+ * leading edge, because the hovered row's own tint already says which row. */
+.dibs-hub-preview[data-from-hover='true'] .dibs-detail {
+  border-left-color: color-mix(in oklab, var(--dibs-accent) 40%, var(--dibs-border));
+}
+
+/* ── Pinned section (Maccy #307: pins must not eat the list) ─────────────── */
+
+.dibs-hub-pins {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+.dibs-hub-pins-header {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-xs);
+  width: 100%;
+  padding: var(--dibs-pad-xs) var(--dibs-pad);
+  border: none;
+  background: transparent;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: default;
+}
+
+.dibs-hub-pins-header:hover {
+  color: var(--dibs-fg);
+}
+
+/* Inset: the header is flush with the section's edges, so an outset ring would be
+ * clipped by the scroller above it. */
+.dibs-hub-pins-header:focus-visible {
+  outline-offset: var(--dibs-focus-inset);
+  border-radius: var(--dibs-radius-sm);
+}
+
+.dibs-hub-disclosure {
+  width: 0.8em;
+}
+
+.dibs-hub-pins-count {
+  margin-left: auto;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.dibs-hub-pins-list {
+  overflow-y: auto;
+  padding: 0 var(--dibs-pad-xs) var(--dibs-pad-xs);
+}
+
+/* ── Row internals ──────────────────────────────────────────────────────── */
+
+/*
+ * The clip's origin application, as initials.
+ *
+ * Not the leading slot — it is a *second*, optional column in front of it
+ * (`appearance.showApplicationIcons`, off by default), which is why it keeps its
+ * own width. Stated as a fraction of the slot rather than as 18px so it tracks the
+ * text dial with everything else; the residual cost of the two-mark row is in the
+ * stream report.
+ */
+.dibs-hub-app {
+  flex: 0 0 calc(var(--dibs-icon) * 0.75);
+  block-size: calc(var(--dibs-icon) * 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-xs);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg-muted);
+  /* Two initials in three-quarters of a slot: below `--dibs-text-sm` on purpose,
+   * because this is a tile of letters rather than text to be read. */
+  font-size: calc(var(--dibs-text) * 0.6);
+  font-weight: 700;
+}
+
+/*
+ * The clip's own colour, and a picture of the clip.
+ *
+ * Both live *inside* `.dibs-row-kind`, so neither can widen the title column — see
+ * `--dibs-icon`. They share one box on purpose: a colour clip and an image clip are
+ * both "the mark is the content", and a list where those two present differently
+ * shaped marks reads as two lists.
+ */
+.dibs-hub-swatch,
+.dibs-hub-thumb {
+  inline-size: 100%;
+  aspect-ratio: 10 / 7;
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-xs);
+}
+
+.dibs-hub-thumb {
+  object-fit: cover;
+}
+
+/*
+ * An application's own icon, and the glyph that stands in until it arrives.
+ *
+ * **One rule for both marks, and that is the point.** The picture is fetched after the
+ * row has painted (`AppList.tsx`'s `AppIcon`), so the glyph has to be holding the exact
+ * box the picture will take or every row in the list would resize the moment the icons
+ * land — on a list that re-ranks on every keystroke, which is worse than no icons at all.
+ * Sizing the `<img>` and leaving the `<svg>` on `tokens.css`'s smaller
+ * `--dibs-icon-glyph` is the obvious version of that bug.
+ *
+ * `.dibs-row-kind > .dibs-hub-appicon` rather than `.dibs-hub-appicon` alone because it has to beat
+ * `tokens.css`'s `.dibs-row-kind > svg` on specificity (two classes to a class and a type).
+ * Stated here rather than there for the same reason `.dibs-hub-swatch` and `.dibs-hub-thumb` are:
+ * `src/ui/**` is the shared design system, and a mark only this surface draws does not
+ * belong in it.
+ *
+ * `--dibs-icon` on **both** axes, and both stated explicitly. That is the slot's own size,
+ * so it tracks the text dial like everything else, which puts it in the same family as the
+ * swatch and the thumbnail: marks that *are* the content, drawn at the slot rather than
+ * centred inside it. `contain` rather than `cover` so a bundle that ships a non-square
+ * icon is letterboxed instead of cropped the way `.dibs-hub-thumb` would crop it.
+ *
+ * **Both axes, or the override is only half done — this shipped wrong once.** The first
+ * version stated `inline-size` and left the height to `aspect-ratio: 1`. For the `<img>`
+ * that works; for the fallback `<svg>` it does not, because `tokens.css`'s
+ * `.dibs-row-kind > svg` states `block-size: var(--dibs-icon-glyph)` and nothing here
+ * contradicted it — and with both axes already definite, `aspect-ratio` is ignored. The
+ * glyph came out 1.6× text wide by 0.9× tall and the picture 1.6× square, so the mark grew
+ * by 78% the moment the icon landed: precisely the layout shift the paragraph above says
+ * this rule exists to prevent. One token named twice beats an inferred axis, because an
+ * inferred axis is the one a reader cannot see is missing. `aspect-ratio` is gone with it:
+ * with both axes definite it had nothing left to resolve, and an inert declaration is what
+ * made the bug look impossible. `appIcons.test.tsx` now asserts the two marks' computed
+ * boxes against each other through the real cascade, which is the only kind of assertion
+ * that can see this.
+ */
+.dibs-row-kind > .dibs-hub-appicon {
+  flex: 0 0 auto;
+  inline-size: var(--dibs-icon);
+  block-size: var(--dibs-icon);
+  object-fit: contain;
+}
+
+/* No thumbnail, or one that would not decode. A dashed box reads as "nothing
+ * here yet"; the platform's broken-image glyph reads as "this app is broken". */
+.dibs-hub-thumb-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  background: var(--dibs-surface);
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+/* ── The name a user gave a clip ─────────────────────────────────────────── */
+
+/* The name is the row's headline and the raw content drops behind it — the whole
+ * point of naming an API token. Both truncate rather than wrap: the row is one
+ * line (§15.4), and the name shrinks only after the content has run out of room,
+ * so "Prod deploy token" stays whole while the base64 behind it clips. */
+.dibs-hub-named {
+  display: flex;
+  align-items: baseline;
+  gap: var(--dibs-pad-sm);
+  min-width: 0;
+}
+
+.dibs-hub-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.dibs-hub-name-sub {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+}
+
+/* ── Per-row controls ───────────────────────────────────────────────────── */
+
+/* Revealed on the row the pointer or the keyboard is on. A star and a pencil on
+ * all twenty rows at once is noise; on none of them, the feature is invisible —
+ * which is what the user reported. Kept in the layout at all times (opacity, not
+ * display) so nothing on the row shifts sideways as the pointer arrives. */
+.dibs-hub-rowbtn {
+  flex: 0 0 auto;
+  inline-size: var(--dibs-space-xxl);
+  block-size: var(--dibs-space-xxl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--dibs-radius-sm);
+  background: transparent;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  font-size: var(--dibs-text);
+  line-height: 1;
+  cursor: default;
+  opacity: 0;
+}
+
+.dibs-row:hover .dibs-hub-rowbtn,
+.dibs-row[aria-selected='true'] .dibs-hub-rowbtn,
+.dibs-hub-rowbtn:focus-visible {
+  opacity: 1;
+}
+
+/* A pinned clip's star is state, not an affordance waiting to be discovered, so
+ * it stays visible whether or not the row is under the pointer. */
+.dibs-hub-rowbtn[aria-pressed='true'] {
+  opacity: 1;
+  color: var(--dibs-accent);
+}
+
+.dibs-hub-rowbtn:hover {
+  background: color-mix(in oklab, var(--dibs-fg) 8%, transparent);
+  color: var(--dibs-fg);
+}
+
+.dibs-hub-rowbtn:focus-visible {
+  outline-offset: var(--dibs-focus-inset);
+}
+
+/* ── Naming a clip, in place ─────────────────────────────────────────────── */
+
+.dibs-hub-rename {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid color-mix(in oklab, var(--dibs-accent) 55%, var(--dibs-border));
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg);
+  font: inherit;
+  font-weight: 600;
+}
+
+/*
+ * The third documented exception to the focus floor, and the clearest one: this field
+ * exists *only* while a clip is being named, it autofocuses on mount, and it already
+ * draws an accent edge — so the edge is its focus state. A ring outside it as well
+ * would be a second one, and there is no room for it inside a 36px row.
+ */
+.dibs-hub-rename:focus-visible {
+  outline: none;
+}
+
+.dibs-hub-rename::placeholder {
+  color: var(--dibs-fg-muted);
+  font-weight: 400;
+}
+
+/* ⎋ and ↵ are this field's, not the panel's, while it is open — so it says so
+ * rather than leaving the user to guess whether ⎋ cancels or closes the app. */
+.dibs-hub-rename-hint {
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .dibs-hub-rename-hint {
+    display: none;
+  }
+}
+
+.dibs-hub-meta {
+  flex: 0 0 auto;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.dibs-hub-when {
+  min-width: 4.4em;
+  text-align: right;
+}
+
+/* Control characters, and the leading ellipsis on a scrolled row window. */
+.dibs-hub-sym {
+  color: var(--dibs-fg-muted);
+  opacity: 0.75;
+}
+
+.dibs-hub-numeric {
+  opacity: 0.55;
+}
+
+/* A marked clip's place in the stack. Filled rather than outlined like the other
+ * badges, because this one is state the user set — it has to be findable while
+ * scanning a list for "what did I mark", not just legible once found. */
+.dibs-hub-stack {
+  background: color-mix(in oklab, var(--dibs-accent) 26%, transparent);
+  border-color: color-mix(in oklab, var(--dibs-accent) 45%, transparent);
+  color: var(--dibs-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* File rows truncate the directory, never the filename. */
+.dibs-hub-file {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.dibs-hub-file-dir {
+  color: var(--dibs-fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.dibs-hub-file-base {
+  flex: 0 0 auto;
+}
+
+/* ── Match highlighting ─────────────────────────────────────────────────── */
+
+/* <mark> ships with a yellow background and black text; both are reset so the
+ * highlight is a token-derived tint that stays legible in either theme. */
+.dibs-hub-hl {
+  background: color-mix(in oklab, var(--dibs-hub-hl-color, var(--dibs-accent)) 22%, transparent);
+  color: inherit;
+  border-radius: var(--dibs-radius-glyph);
+}
+
+.dibs-hub-hl-bold {
+  font-weight: 700;
+}
+
+.dibs-hub-hl-italic {
+  font-style: italic;
+}
+
+.dibs-hub-hl-underline {
+  text-decoration: underline;
+  text-underline-offset: var(--dibs-space-xxs);
+}
+
+.dibs-hub-hl-color {
+  color: var(--dibs-hub-hl-color, var(--dibs-accent));
+}
+
+/* ── Preview pane ───────────────────────────────────────────────────────── */
+
+.dibs-hub-preview {
+  flex: 0 0 var(--dibs-hub-preview-w, 400px);
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Detail draws a top border for the stacked layout; here it is a side pane. */
+.dibs-hub-preview .dibs-detail {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-top: none;
+  border-left: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+/*
+ * **Corrected: the panel ships 860 wide, not 450** (`tauri.conf.json`), and
+ * `appearance.previewWidth` defaults to 400 — so side-by-side is the *default*,
+ * not what a widened window buys. Below the threshold the pane stacks under the
+ * list instead of squeezing it to 50px — `Detail`'s orientation, borders included.
+ *
+ * The sizing here is `0 1 300px`, not the `0 1 auto` + `max-height: 45%` it was.
+ * Two reasons, and the second is the one that mattered:
+ *
+ * - A percentage `max-height` is measured against `.dibs-hub-body`, whose height comes
+ *   *out of* the flex layout rather than being declared. That is exactly the case
+ *   where percentage resolution is unreliable.
+ * - With `flex-basis: auto` the pane's basis is its content height, and a clip's
+ *   content runs to the store's 4 KB `previewText` cap — so in a column that has
+ *   to shrink, the pane is by far the largest basis and the shrink algorithm
+ *   hands it nearly all of the shrink. It collapses to a sliver: the pane is
+ *   "open" and there is nothing in it, which is indistinguishable from the
+ *   preview not working.
+ *
+ * A definite basis fixes both, and the two `min-height`s stop either region from
+ * being squeezed out of existence when the user drags the window short.
+ */
+@media (max-width: 760px) {
+  .dibs-hub-body {
+    flex-direction: column;
+  }
+
+  .dibs-hub-main {
+    /* Three rows. A history panel showing no history is not a trade worth
+     * making for a taller preview. */
+    min-height: 132px;
+  }
+
+  .dibs-hub-preview {
+    flex: 0 1 300px;
+    min-height: 120px;
+  }
+
+  .dibs-hub-preview .dibs-detail {
+    border-top: var(--dibs-hairline) solid var(--dibs-border);
+    border-left: none;
+  }
+
+  .dibs-hub-preview[data-from-hover='true'] .dibs-detail {
+    border-left-color: var(--dibs-border);
+    border-top-color: color-mix(in oklab, var(--dibs-accent) 40%, var(--dibs-border));
+  }
+}
+
+.dibs-hub-preview-swatch {
+  display: block;
+  width: 100%;
+  block-size: calc(var(--dibs-space-xxl) * 2 + var(--dibs-space-xs));
+  margin-bottom: var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+}
+
+/* `max-height` as well as `max-width`: a tall screenshot at pane width would
+ * otherwise push the metadata table — the whole reason the pane exists — off the
+ * bottom, and the pane's own scroll would hide it behind a scroll nobody knows
+ * to perform. `contain` rather than `cover` because this is the one place the
+ * *whole* image matters; the row thumbnail is the cropped one. */
+.dibs-hub-preview-image {
+  display: block;
+  max-width: 100%;
+  max-height: 40vh;
+  object-fit: contain;
+  margin-bottom: var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+}
+
+/* The ~48px `meta.thumbnail`, standing in until `get_clip_image` answers — or
+ * forever, on a build that has no such command. Drawn at roughly its own size
+ * rather than stretched across the pane: a blurry upscale reads as a bad preview,
+ * a small sharp one reads as a small image. */
+.dibs-hub-preview-image-thumb {
+  max-width: 96px;
+  max-height: 96px;
+}
+
+/* An image clip with no stored thumbnail. Says which of the two reasons it is,
+ * and what to do about it — never a blank pane (spec §10). */
+.dibs-hub-preview-empty {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad-sm);
+  margin-bottom: var(--dibs-pad-sm);
+  border: var(--dibs-hairline) dashed var(--dibs-border);
+  border-radius: var(--dibs-radius-sm);
+  background: var(--dibs-surface);
+}
+
+.dibs-hub-preview-empty-glyph {
+  flex: 0 0 auto;
+  font-size: calc(var(--dibs-text) * 1.35);
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-preview-empty-text {
+  font-family: var(--dibs-font);
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-preview-note {
+  margin: var(--dibs-pad) 0 0;
+  font-family: var(--dibs-font);
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+
+.dibs-hub-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dibs-pad);
+}
+
+/*
+ * Whole hints or no hint — reported, measured, and this is the fix.
+ *
+ * > *"the 'status tray' has so many options with their shortcut keys that they
+ * > overflow the width of the modal... this is not good."*
+ *
+ * **What the user saw, measured at the shipped 860 × 800 (`tauri.conf.json`), on
+ * the `all` scope, which is the mode the panel opens in (`ClipboardSurface`'s
+ * `useState<Mode>(initialMode ?? 'all')`).** That footer draws up to **nine**
+ * hints — ↵, →, ⌘⇧A, the three clip chords, then `preview`, `delete` and
+ * `⌘2` behind `data-optional` — and `.dibs-hub-count` there is `describeSections`,
+ * which is one phrase per matching row kind and so grows to five.
+ *
+ * **Measured at the text size the panel actually runs at, which is the second
+ * axis and not the viewport.** `appearance.textSize` defaults to 15, so
+ * `--dibs-text-sm` is **13px** on this route, not the `11px` fallback in
+ * `tokens.css` — see the note on `--dibs-hub-hintrow-h` below. Every figure here is at
+ * 13px, with the 20px end of the range (`textSize: 22`) named beside it, because
+ * a single number here would be right at one setting and wrong at eleven:
+ *
+ * | state | hints need | footer offers at 860 | lost |
+ * |---|---|---|---|
+ * | 3 kinds counted, field empty            | 681px / 908px | 630px / 548px | **51px / 360px** |
+ * | 3 kinds, one character (`ask AI this`)  | 707px / 945px | 630px / 548px | **77px / 397px** |
+ * | 5 kinds counted, one character typed    | 707px / 945px | 486px / 340px | **221px / 605px** |
+ * | 5 kinds with a four-digit clip count    | 707px / 945px | 464px / 308px | **243px / 637px** |
+ *
+ * So there is no best case that clears the shipped width: **every state clips at
+ * the default setting**, the ordinary one by 221px. The row ended `⌥⌫ d`, cut
+ * mid-word against the panel edge, with `⌘2 clips only` gone and nothing on
+ * screen saying either had happened. A binary search for the narrowest viewport
+ * at which nothing is cut gives **911–1103px** at 13px and **1220–1497px** at
+ * 20px, against a window that ships 860 wide.
+ *
+ * **The narrowest the window can be dragged is 420px** (`minWidth`, not 450 —
+ * three comments in this file said 450, all three predating the widening to 860;
+ * each is now corrected in place and marked as such, including the one at the
+ * preview pane's 760px breakpoint, which had the layout's default backwards),
+ * and at 420 at the default text size the row was reduced to a fragment of
+ * `↵ paste` alone, because `describeSections` over five kinds is **336px of the
+ * 394px content box** and the count could not shrink. At `textSize: 22` the count
+ * alone wanted **482px of 394** and no hint reached the screen at all.
+ *
+ * `overflow: hidden` was already here. It is what made the failure silent rather
+ * than what prevented it: a clip is not a budget, it only decides *where* the
+ * sentence stops. The fix is to stop it between hints instead of inside one.
+ *
+ * **The mechanism, and why it is this one.** `flex-wrap: wrap` plus a `max-height`
+ * of one row: everything that does not fit wraps to a second row that the clip
+ * then removes entirely. A flex item is never split across lines, so a hint is
+ * either wholly readable or wholly absent, at every width, with no breakpoint to
+ * keep in step with a window size. `row-gap` is set to a full row height so the
+ * second row starts well below the clip whatever the text size does to the first.
+ *
+ * **What this costs, named rather than buried: a dropped hint is still silent.**
+ * It is now a missing chord instead of a mutilated one, which is the better of
+ * the two failures but is not disclosure — CSS can hide the ninth hint and cannot
+ * count it. The affordance that says *n more* needs the element's own markup
+ * (`ClipboardSurface`, reported, not in this lease), and the chords themselves
+ * stay reachable and stay documented in Settings → Hotkeys, which is what
+ * `the-feel-of-it.md` §6 statement 3 asks a dropped chrome element to name.
+ * **`→ actions` is the one hint with no other home** — the panel's own comment
+ * calls it "a whole feature rather than a shortcut… nothing else on screen says
+ * so" — which is why the drop order below is not left to the markup.
+ *
+ * Three alternatives weighed and refused, with the cost of each:
+ *
+ * - **Wrap to a real second row.** Honest about the content, but the footer's
+ *   height would then change as the cursor moved between row kinds (the hint set
+ *   follows the selection), so the list above would grow and shrink a row while
+ *   you arrow through it. `DIBS-461`'s rule one element over — a thing that steps
+ *   while you read it.
+ * - **Scroll the row sideways.** A scrollbar inside one text row of chrome (26px
+ *   at the smallest setting), over content
+ *   nobody would think to drag. This file already refuses that trade for the
+ *   preview pane: *"the pane's own scroll would hide it behind a scroll nobody
+ *   knows to perform"*.
+ * - **Drop the words and keep the keycaps.** The word *is* the hint. `⌥R` alone
+ *   is not discoverable; it is a quiz.
+ */
+.dibs-hub-root {
+  /*
+   * One row of hints, tall enough to hold a whole keycap — **a formula, because
+   * the keycap's height is a user setting.**
+   *
+   * **A second, smaller defect in the same element, found while measuring the
+   * first.** `.dibs-hub-hints` was a line box with `overflow: hidden` around a taller
+   * `kbd`, so every keycap in the footer had its top border shaved by 1px and its
+   * bottom by 2px at every text size: the pills rendered as open-sided brackets,
+   * not as the one keycap shape `DIBS-465` is about.
+   *
+   * **This was first written as `18px`, and a literal here is wrong by
+   * construction — including at the shipped default.** A keycap's height follows
+   * `--dibs-text-sm`, and on this route `--dibs-text-sm` is *not* the `11px` in
+   * `tokens.css`: `ClipboardSurface` puts `textSizeStyle(settings.int(
+   * 'appearance.textSize'))` inline on `.dibs-root.dibs-hub-root` — this very element —
+   * and `textMetrics` computes `small = max(10, textSize - 2)`.
+   * `appearance.textSize` is `Int { min: 11, max: 22 }` with default **15**
+   * (`src-tauri/src/settings/schema.rs`), so the shipped `--dibs-text-sm` is
+   * **13px** and the range is 10–20px. `DIBS-465`'s own property table says the
+   * same thing: *"13px on the clipboard route, 11px where `textSizeStyle` is
+   * absent"*. 18px held only at `--dibs-text-sm` 10–12px; measured in Chromium it
+   * left the cap 1px over the bottom edge at the default and **5px over each
+   * edge** at the maximum — i.e. worse than the bug it was replacing. A fixed
+   * pixel height against a user-scalable font is the defect; the constant was
+   * only its symptom.
+   *
+   * Three terms, each naming a real thing rather than summing to a number, in the
+   * idiom `--dibs-hub-header-h` further down this file already uses:
+   *
+   * - `var(--dibs-text-sm) * 1.3` — the cap's **content box**. The mono stack's
+   *   ascent + descent measured at most **1.2 ×** the font size across all twelve
+   *   selectable sizes; 1.3 is that plus slack, because the shipped runtime is
+   *   WKWebView and this was measured in Chromium.
+   * - `2px` — `kbd`'s own vertical `padding: 1px` (`tokens.css`). **If that
+   *   padding changes this term changes with it**: the keycap is a primitive this
+   *   file does not own, and this rule reads its geometry.
+   * - `var(--dibs-hairline) * 2` — its border, top and bottom.
+   *
+   * Verified contained at **every one of the twelve `appearance.textSize` values**,
+   * not only at the one a harness defaults to. What is left is sub-pixel: the
+   * surplus is split as half-leading and rounds unevenly, so the measured slack is
+   * ~1px above the cap and 0.3–2.6px below it, and raising the factor does not
+   * raise the minimum (tried: 1.35 → 0.2px, 1.4 → 0.4px — the rounding dominates).
+   *
+   * The cost is the footer's height, which now follows the text size as it should:
+   * 21 → 26px at the smallest setting, 25 → 30px at the shipped default, 33 → 39px
+   * at the largest. Containing a keycap costs its padding and border whatever the
+   * font does; that is the 4px, and it is not recoverable without shaving the cap.
+   */
+  --dibs-hub-hintrow-h: calc(var(--dibs-text-sm) * 1.3 + 2px + var(--dibs-hairline) * 2);
+}
+
+.dibs-hub-hints {
+  display: flex;
+  flex-wrap: wrap;
+  /* `align-content`, so that when a row *is* wrapped away the surviving row sits
+   * at the top of the box rather than centred across two rows' worth of height —
+   * centred, the clip would take a slice off both rows and neither would be
+   * whole, which is the failure this whole block is about. */
+  align-content: flex-start;
+  column-gap: var(--dibs-pad-sm);
+  row-gap: var(--dibs-hub-hintrow-h);
+  white-space: nowrap;
+  max-height: var(--dibs-hub-hintrow-h);
+  overflow: hidden;
+}
+
+.dibs-hub-hint {
+  color: var(--dibs-fg-muted);
+  /* The keycap's container, per the note on `--dibs-hub-hintrow-h`. Stated as a
+   * line-height rather than a `height`, and *not* as `display: flex` on this
+   * span: its markup is `<kbd>⌘Y</kbd> preview`, so the gap between the cap and
+   * the word is an ordinary inline space. Blockifying the children would strip
+   * it as leading whitespace and ship `⌘Ypreview` — the exact shape of the
+   * banner that read "press ⌘Vyourself". */
+  line-height: var(--dibs-hub-hintrow-h);
+}
+
+/*
+ * `data-optional` is a priority, not only a breakpoint flag.
+ *
+ * The clip above drops whatever is last, and last is markup order — which in the
+ * `clips` scope is `→ actions`, the single hint with no second home. The markup
+ * already says which hints are expendable; `order` is what makes the drop obey
+ * it instead of obeying the authoring sequence. In `clips` this moves `preview`
+ * behind `actions` and changes nothing else: in `all`, `apps` and `notes` the
+ * optional hints are already written last.
+ *
+ * The cost is that visual order and DOM order diverge for these spans, so a
+ * screen reader meets `preview` before `actions` where the eye meets them the
+ * other way round. For a row of static labels that is the cheaper half of the
+ * trade; it would not be for controls.
+ *
+ * **Where this rule runs out, stated across the text size and not at one of
+ * them.** A 1px sweep of the viewport in the `clips` scope, before and after the
+ * wrap, for the narrowest window at which `→ actions` is *whole* and the
+ * narrowest at which any pixel of it shows at all:
+ *
+ * | `appearance.textSize` | `--dibs-text-sm` | whole before → after | any pixel before → after |
+ * |---|---|---|---|
+ * | 11 | 10px | 420 → 420 | 420 → 420 |
+ * | 13 | 11px | 428 → 428 | 420 → **428** |
+ * | **15** (default) | 13px | 473 → **474** | 420 → **474** |
+ * | 18 | 16px | 643 → **541** | 461 → 541 |
+ * | 22 | 20px | 745 → **627** | 652 → **627** |
+ *
+ * Read down the last column: at the two largest settings the wrap and the count
+ * cap together make `→ actions` whole **102px and 118px earlier** than before, so
+ * for those users this rule is a large gain. At the default it costs a band —
+ * **420–473px, which the user can drag to** — where horizontal clipping used to
+ * leave 23–95% of the word and the wrap now leaves none of it. That is a real
+ * loss and not a pre-existing one, and it is the honest price of refusing to cut
+ * a word in half.
+ *
+ * It is also the strongest argument for the one thing this file cannot do.
+ * `data-optional` is the only priority hook the markup offers and `→ actions` is
+ * not marked with it; it is authored *last* in this scope. The repair is a
+ * `data-primary` attribute in `ClipboardSurface` that `order` can pull forward,
+ * which is reported as load-bearing rather than as a nicety.
+ */
+.dibs-hub-hint[data-optional] {
+  order: 1;
+}
+
+/*
+ * The count yields before the hints do, which **reverses what this file used to
+ * say** — *"The count never clips; the hints do"* — and the measurement is why.
+ *
+ * At 420px the count was `flex: 0 0 auto`, and `describeSections` over five kinds
+ * is **336px of a 394px content box** at the default text size — so a fragment of
+ * `↵ paste` was the whole hints row, every chord spent on a sentence that counts
+ * rows the user is looking at. At `textSize: 22` the count wanted **482px of 394**
+ * and nothing in the row reached the screen. The count restates the list; a hint
+ * is the only place its chord is written down. When they compete the chord wins —
+ * but only past half the row, so wherever the count fits in half the footer it is
+ * untouched and the old rule still holds where it was right.
+ *
+ * **Measured, both ways, at 13px:** the cap is what keeps any hint on screen at
+ * the narrow end — at 420px it takes the hints row from 46px of usable width to
+ * 185px, which is `↵ paste` plus `→ actions` instead of two thirds of one word.
+ *
+ * **Where an ellipsis is the wrong shape, named.** In the `clips` scope the count
+ * is a number (`8 items of 1,234`), and a truncated number is a complete-looking
+ * wrong magnitude in a way a truncated phrase is not. Measured: that string is
+ * 78px at `--dibs-text-sm` 11px, 98px at 13px and 141px at 20px, against a cap of
+ * ~197px at the 420px floor — so **it does not reach the cap at any selectable
+ * text size** and the ellipsis never fires there. It is the `all` scope's
+ * `describeSections` that truncates, and that is a phrase. The combination that
+ * would truncate a number — roughly 22 characters at `textSize: 22`, i.e. a
+ * five-figure match count — is reported rather than guarded, because guarding it
+ * in CSS means giving the count back the width this rule exists to take.
+ *
+ * `DIBS-464` criterion 9 requires `.dibs-hub-count` to stay visible at both
+ * breakpoints below; an ellipsis is visible.
+ */
+.dibs-hub-count {
+  flex: 0 0 auto;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * A narrow panel has room for *some* hints.
+ *
+ * This used to hide the whole row below 520px — i.e. at the then shipped 450px
+ * width, which meant that in the app as it actually ran, nothing on screen ever
+ * said that pinning or naming a clip was possible. "i can't favourite items" is
+ * at least partly this. The two longest hints go instead, so ↵, the pin chord
+ * and → survive at panel width.
+ *
+ * The wrap above now does this job at every width and without a number to keep in
+ * step with `tauri.conf.json`. This rule is kept because it is asserted —
+ * `DIBS-464` criterion 9 — and because it states an intent the wrap only implies:
+ * these three hints are the expendable ones.
+ */
+@media (max-width: 520px) {
+  .dibs-hub-hint[data-optional] {
+    display: none;
+  }
+}
+
+/*
+ * Narrower than the shipped panel — a user has dragged it in. The count is the
+ * one thing that still has to fit.
+ *
+ * **This rule cannot fire in the app.** `tauri.conf.json` sets the clipboard
+ * window's `minWidth` to **420**, so 400px is 20px below any viewport the panel
+ * can be dragged to; it is reachable only from a test harness that sets its own
+ * viewport. Kept rather than deleted because `DIBS-464` criterion 9 asserts it,
+ * and reported as an amendment: a `[web]` criterion that passes at a width the
+ * window cannot reach is a green check over nothing, and the width that wanted
+ * a rule was 420.
+ */
+@media (max-width: 400px) {
+  .dibs-hub-hints {
+    display: none;
+  }
+}
+
+/* ── The footer action bar ───────────────────────────────────────────────── */
+
+/*
+ * A second row under the counts, always present — see the comment in
+ * `ClipboardSurface` for why it is not the same row and not gated on
+ * `appearance.showFooter`.
+ *
+ * The height is declared rather than left to the content, because `.dibs-toast` is
+ * positioned `bottom: var(--dibs-pad)` against `.dibs-hub-root` and would otherwise sit
+ * on top of these buttons — a toast that covers Quit is a toast that swallows a
+ * click. One number, used twice, so the two cannot drift.
+ */
+.dibs-hub-root {
+  --dibs-hub-actionbar-h: 30px;
+}
+
+.dibs-hub-actionbar {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: var(--dibs-hub-actionbar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-xs);
+  padding: 0 var(--dibs-pad-sm);
+  border-top: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+/* Above the bar rather than over it. */
+.dibs-hub-root .dibs-toast {
+  bottom: calc(var(--dibs-pad) + var(--dibs-hub-actionbar-h));
+}
+
+.dibs-hub-fabtn {
+  flex: 0 0 auto;
+  padding: var(--dibs-space-xxs) var(--dibs-pad-sm);
+  border: none;
+  border-radius: var(--dibs-radius-md);
+  background: transparent;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+  white-space: nowrap;
+}
+
+.dibs-hub-fabtn:hover {
+  background: color-mix(in oklab, var(--dibs-fg) 8%, transparent);
+  color: var(--dibs-fg);
+}
+
+/* The keyboard route into the bar is ⇧⇥, so the focus ring is not decoration —
+ * it is the only thing that says where the keyboard now is. Inset, because the bar
+ * is 30px tall and flush with the panel's bottom edge. */
+.dibs-hub-fabtn:focus-visible {
+  outline-offset: var(--dibs-focus-inset);
+  color: var(--dibs-fg);
+}
+
+/* Clear is destructive, so it colours on approach — but only on approach. A
+ * permanently red control in a row of four is a warning nobody reads by the
+ * second day. */
+.dibs-hub-fabtn[data-danger]:hover,
+.dibs-hub-fabtn[data-danger]:focus-visible {
+  color: var(--dibs-danger);
+  background: color-mix(in oklab, var(--dibs-danger) 10%, transparent);
+}
+
+/* Quit, at the far end: the destructive control and the one that closes the app
+ * should not be adjacent targets. */
+.dibs-hub-fabtn-end {
+  margin-left: auto;
+}
+
+/*
+ * The build stamp — `build 00042 · 9f3c1ab · uncommitted`.
+ *
+ * **`flex: 0 1 auto` plus `min-width: 0` plus the ellipsis is the whole mechanism,
+ * and all three are required.** `.dibs-hub-fabtn` is `flex: 0 0 auto`, so the four buttons
+ * never shrink; this is the only item in the bar that can, which means a stamp too
+ * long for the bar truncates instead of pushing Quit past the edge. `min-width: 0`
+ * is what makes that true at all — a flex item's automatic minimum size is its
+ * content, so without it `flex-shrink` cannot take a nowrap line below its text
+ * width and the bar overflows anyway. The budget is in `FooterActions.test.tsx`:
+ * four buttons spend 297.3px of a 402px content box at the window's floor width and
+ * the largest selectable text size, so the stamp's share there is ~100px — about ten
+ * characters of a line that wants thirty-odd. Truncating is survivable (the whole
+ * line is in the `title` and in About); overflowing is the defect one rule above
+ * this one, which is the hints row's.
+ *
+ * `margin-left: auto` on this *and* on `.dibs-hub-fabtn-end` splits the free space either
+ * side of the stamp, so it reads as its own thing rather than as an annotation on
+ * `Clear…`, and Quit still ends flush right because no item follows it.
+ *
+ * Monospaced and `tabular-nums`: the number is the part the user re-reads after a
+ * rebuild, and a proportional digit makes two five-digit numbers different widths.
+ */
+.dibs-hub-build {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+/* ── Sheets: About, and the Clear confirmation ───────────────────────────── */
+
+/*
+ * Modal over the panel rather than a window of its own — `SurfaceId` is frozen
+ * (spec §5), and a separate window for "are you sure?" would take activation away
+ * from whatever the user was about to paste into.
+ *
+ * `z-index: 25` puts it over the ⌘K overlay's 20. The two cannot be open at once,
+ * but paint order should not be what enforces that.
+ */
+.dibs-hub-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--dibs-pad);
+  /* Dims the list rather than hiding it: the panel you are acting on stays
+   * visible behind the question about it. */
+  background: color-mix(in oklab, var(--dibs-bg) 70%, rgb(0 0 0 / 0.35));
+  backdrop-filter: blur(2px);
+}
+
+.dibs-hub-sheet-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--dibs-pad);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  /* A dialog, on the dialog rung. It shared the panel's own curve before the ladder
+   * had one for each, which made a modal read as a second window rather than as a
+   * card on this one. */
+  border-radius: var(--dibs-radius-xl);
+  background: var(--dibs-surface);
+  /* The other place a shadow is allowed inside the panel, for the same reason as
+   * the ⌘K overlay: it has to read as floating above the list, not as part of it —
+   * and it is literally the same shadow, so it is the same token. */
+  box-shadow: var(--dibs-shadow-overlay);
+}
+
+/* Big enough a corner for the difference to show — see `tokens.css`. */
+@supports (corner-shape: squircle) {
+  .dibs-hub-sheet-card {
+    corner-shape: squircle;
+  }
+}
+
+.dibs-hub-sheet-title {
+  margin: 0 0 var(--dibs-pad-sm);
+  font-size: var(--dibs-text-lg);
+  font-weight: 600;
+}
+
+.dibs-hub-sheet-body {
+  margin: 0 0 var(--dibs-pad-sm);
+  line-height: 1.45;
+}
+
+.dibs-hub-sheet-note {
+  margin: 0 0 var(--dibs-pad);
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+  line-height: 1.5;
+}
+
+.dibs-hub-sheet-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--dibs-pad-sm);
+  margin-top: var(--dibs-pad);
+}
+
+.dibs-hub-sheet-btn {
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+.dibs-hub-sheet-btn:hover {
+  background: color-mix(in oklab, var(--dibs-fg) 8%, var(--dibs-surface));
+}
+
+.dibs-hub-sheet-btn:focus-visible {
+  outline-offset: var(--dibs-focus-offset);
+}
+
+/* The default action, and the safe one. */
+.dibs-hub-sheet-btn[data-primary] {
+  border-color: transparent;
+  background: var(--dibs-accent);
+  color: var(--dibs-accent-fg);
+}
+
+.dibs-hub-sheet-btn[data-primary]:hover {
+  background: color-mix(in oklab, var(--dibs-accent) 85%, black);
+}
+
+/* Legible as the destructive one without being the loudest thing on screen —
+ * it is not the button the user should reach for by default. */
+.dibs-hub-sheet-btn[data-danger] {
+  color: var(--dibs-danger);
+  border-color: color-mix(in oklab, var(--dibs-danger) 40%, var(--dibs-border));
+}
+
+.dibs-hub-sheet-btn[data-danger]:hover {
+  background: color-mix(in oklab, var(--dibs-danger) 12%, var(--dibs-surface));
+}
+
+/* "Erase everything now" (DIBS-M55): the one choice in the sheet with no undo, so it is filled
+ * rather than outlined — the loudest danger here, never the default, and in its own row under
+ * the sentence that names what it destroys. */
+.dibs-hub-sheet-btn[data-erase] {
+  border-color: transparent;
+  background: var(--dibs-danger);
+  color: var(--dibs-accent-fg);
+}
+
+.dibs-hub-sheet-btn[data-erase]:hover {
+  background: color-mix(in oklab, var(--dibs-danger) 85%, black);
+}
+
+/* ── About ──────────────────────────────────────────────────────────────── */
+
+/* Selectable and monospaced: this line exists to be copied into a bug report. */
+.dibs-hub-about-build {
+  margin: 0 0 var(--dibs-pad);
+  font-family: var(--dibs-font-mono);
+  font-size: var(--dibs-text-sm);
+  color: var(--dibs-fg-muted);
+  user-select: text;
+}
+
+.dibs-hub-about-count {
+  margin: 0 0 var(--dibs-pad);
+  line-height: 1.45;
+}
+
+.dibs-hub-about-note {
+  margin: 0;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+  line-height: 1.5;
+}
+
+/* The updater's one line. Selectable for the same reason as the build line: "it said it
+ * couldn't reach the update server" is a bug report someone will paste. */
+.dibs-hub-about-updates {
+  margin: var(--dibs-pad) 0 var(--dibs-pad-xs);
+  font-size: var(--dibs-text-sm);
+  line-height: 1.5;
+  user-select: text;
+}
+
+.dibs-hub-error {
+  color: var(--dibs-danger);
+}
+
+.dibs-hub-retry {
+  padding: var(--dibs-space-xxs) var(--dibs-space-md);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-surface);
+  color: var(--dibs-fg);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+/* It is the only button in an empty state — "New note", "Try again" — so it is the
+ * one thing the keyboard can reach there, and it had no hover or focus state. */
+.dibs-hub-retry:hover {
+  background: color-mix(in oklab, var(--dibs-fg) 8%, var(--dibs-surface));
+}
+
+/* ── Modes: Clips · Apps · Ask ───────────────────────────────────────────── */
+
+/*
+ * `hidden` needs saying out loud.
+ *
+ * The UA stylesheet's `[hidden] { display: none }` loses to *any* author rule
+ * that sets `display`, because author styles outrank the UA origin regardless of
+ * specificity — and `.dibs-hub-main` and `.dibs-hub-askpane` both set one. Without these
+ * two rules the hidden mode would keep drawing over the visible one, in the
+ * browser only: jsdom has no author stylesheet, so the tests would pass.
+ */
+.dibs-hub-main[hidden],
+.dibs-hub-askpane[hidden] {
+  display: none;
+}
+
+/* The Ask tab while Ask AI is off: one card, centred in the pane rather than pinned to its
+ * top-left corner. */
+.dibs-hub-askpane-off {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--dibs-pad);
+}
+
+.dibs-hub-modes {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-space-xxs);
+  padding: var(--dibs-pad-xs) var(--dibs-pad-sm);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+.dibs-hub-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dibs-pad-xs);
+  padding: var(--dibs-space-xxs) var(--dibs-pad-sm);
+  border: none;
+  border-radius: var(--dibs-radius-md);
+  background: transparent;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  font-size: var(--dibs-text-sm);
+  cursor: default;
+}
+
+.dibs-hub-mode:hover,
+.dibs-hub-mode:focus-visible {
+  background: color-mix(in oklab, var(--dibs-fg) 8%, transparent);
+  color: var(--dibs-fg);
+}
+
+/* Inset, because the tab bar is flush with the hairline under it. The tabs are
+ * `tabIndex={-1}` — the chords are the keyboard route — but a click still lands
+ * focus here, and "focused but unringed" is the state that reads as broken. */
+.dibs-hub-mode:focus-visible {
+  outline-offset: var(--dibs-focus-inset);
+}
+
+.dibs-hub-mode[data-current] {
+  background: var(--dibs-selected);
+  color: var(--dibs-fg);
+  font-weight: 600;
+}
+
+/* The chord is the point of the tab, not decoration — but it is a hint beside a
+ * label, so it stays quieter than the label it belongs to. */
+.dibs-hub-modechord {
+  background: transparent;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-hub-mode[data-current] .dibs-hub-modechord {
+  color: var(--dibs-fg);
+}
+
+/* Between the four filters and Ask. A hairline rather than a gap, so it reads as "these
+ * four are one kind of thing and the next is another" and not as a layout accident. */
+.dibs-hub-modesep {
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: var(--dibs-hairline);
+  margin: var(--dibs-space-xxs) var(--dibs-pad-xs);
+  background: var(--dibs-border);
+}
+
+/* ── Apps mode ───────────────────────────────────────────────────────────── */
+
+/* ── One row body ─────────────────────────────────────────────────────────
+ *
+ * Five kinds of row — an application, a note, a conversation, a command, an answer
+ * — laid out by one rule, because they are deliberately the same shape. A command
+ * row looks like an application row because to a user they are the same kind of
+ * thing (a named thing you run), and a conversation row looks like a note row for
+ * the same reason: "how do i ever get back to that specific Ask AI?" is answered by
+ * a conversation being an ordinary thing in the list, and that answer only reads as
+ * one if the row looks like the neighbours it is being compared against.
+ *
+ * Five identical declaration blocks said that too, and let two real defects live in
+ * all five at once:
+ *
+ * 1. **A 12px jog.** Each block repeated `padding: 0 var(--dibs-pad)`, which the
+ *    enclosing `.dibs-row` already applies — so an application's title started 24px
+ *    in while a clip's started 12px in, and the column stepped sideways every time
+ *    the kinds of row on screen changed. The row owns its inset; a body inside it
+ *    does not get a second one.
+ * 2. **A 24px overflow.** `width: 100%` *plus* that padding, under the default
+ *    `content-box`, is 24px wider than the row. `.dibs-hub-vlist` is `overflow-x:
+ *    hidden`, so it did not show as a scrollbar — it showed as the trailing column
+ *    ("Application", "Note", the model name) being clipped off the right edge.
+ */
+.dibs-hub-approw,
+.dibs-hub-noterow,
+.dibs-hub-chatrow,
+.dibs-hub-commandrow {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  width: 100%;
+  min-width: 0;
+}
+
+.dibs-hub-apptitle {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dibs-hub-appalias {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+/* Pushed to the trailing edge: it says what kind of row this is, which matters
+ * most when the list is a mix of things — and this mode is where extensions
+ * would land next. */
+.dibs-hub-appkind {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+/*
+ * "this list is a prefix" — a sibling of the listbox, never a row inside it, so the
+ * arrows cannot land on it and ↵ cannot try to launch it. A hairline above because it
+ * is a footnote to the list rather than part of it, and `flex: 0 0 auto` so the list
+ * above keeps every pixel it had.
+ */
+.dibs-hub-apptruncated {
+  flex: 0 0 auto;
+  padding: var(--dibs-pad-xs) var(--dibs-pad-sm);
+  border-top: 1px solid var(--dibs-border);
+  text-align: center;
+}
+
+/* ── Ask mode ────────────────────────────────────────────────────────────── */
+
+/*
+ * `AskSurface` was designed for a 640×480 window; this one is 860×800.
+ *
+ * A composer stretched to 860px is not "more room", it is a worse text field:
+ * the caret starts one place and the eye has to travel the whole width to find
+ * it, and Ask's own answer prose is already capped at a 70ch measure for exactly
+ * that reason. So the pane keeps Ask at the width it was designed for, centred,
+ * and gives the extra 220px back as margin.
+ *
+ * `grid` rather than `flex` because one declaration then does both jobs: a capped
+ * column that centres itself, and — via the explicit `1fr` row — a *definite*
+ * height for `.ask-root`'s `height: 100%` to resolve against. An implicit `auto`
+ * row would size to Ask's content, and a percentage height against an indefinite
+ * row is how a footer ends up floating in the middle of a window.
+ */
+.dibs-hub-askpane {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 680px);
+  grid-template-rows: minmax(0, 1fr);
+  justify-content: center;
+}
+
+/*
+ * Ask's root is a `.dibs-root` too, and a `.dibs-root` inside a `.dibs-root` draws a
+ * second hairline border, a second background, a second backdrop filter and — now
+ * that the panel edge carries the elevation — a second edge treatment over the
+ * first. Neutralised here rather than in `ask.css`, which belongs to another
+ * stream: the doubled chrome is a fact about *this* container, not about Ask.
+ */
+.dibs-hub-askpane > .ask-root {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* ── Notes, conversations and commands ────────────────────────────────────
+ *
+ * Rows are the hub's rows: single-line, `--dibs-row-height`, the same
+ * mark-title-meta shape as an application row — the geometry is the one rule
+ * above, and only the trailing columns differ. A note's full text is one ↵ away in
+ * the editor, which is the right place to spend vertical space (§15.4).
+ *
+ * A command's icon needs no rule of its own any more. The class that used to draw
+ * it claimed "the same 13px slot every other leading mark uses", and that was not
+ * true of anything: a kind glyph was 1.4em, a swatch 15px, an app tile 18px, a
+ * thumbnail 30px. It is true now, because there is one slot and `.dibs-row-kind`
+ * owns it.
+ */
+
+.dibs-hub-commandtitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The answer row has a stylesheet of its own, beside its component: `answerRow.css`. */
+
+/* A link inside an About note: a button, so it opens through `open_url`, drawn as a link. */
+.dibs-hub-about-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dibs-accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ── Secrets ──────────────────────────────────────────────────────────────
+ *
+ * A hidden clip has to read as *deliberately* hidden rather than as empty or
+ * broken, and it has to do so from across the room — the situation the feature
+ * exists for is someone else looking at the screen.
+ *
+ * Three signals, none of them colour alone: the lock glyph in the leading slot,
+ * the mask where the contents would be, and a monospace face on the mask so its
+ * width is obviously a placeholder rather than short content. */
+.dibs-hub-secret-mask {
+  font-family: var(--dibs-font-mono);
+  /* Tracked out, so eight bullets read as a redaction and not as a word. */
+  letter-spacing: 0.14em;
+  color: var(--dibs-fg-muted);
+  /* `user-select: none`, because a mask that can be dragged into another app is
+   * a mask that looks copyable. The real contents are one ↵ away by design; a
+   * text selection is not the route to them. */
+  user-select: none;
+}
+
+.dibs-hub-secret-glyph {
+  /* Not `--dibs-danger`: a secret is a state the user chose, not an error. Muted
+   * keeps it legible without making a correctly-hidden clip look wrong. */
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-secret-unnamed {
+  color: var(--dibs-fg-muted);
+  font-style: italic;
+}
+
+.dibs-hub-chattitle {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The model and the message count. Trailing and muted, and the first thing allowed to
+ * disappear: which thread it is matters, which model wrote it does not. */
+.dibs-hub-chatmeta {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-hub-notetitle {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dibs-hub-notepreview {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+/*
+ * The star sits at the trailing edge and is only inked on a pinned note.
+ *
+ * `margin-left: auto` rather than a spacer, so it stays flush right whether or not
+ * the row has a preview to show.
+ */
+.dibs-hub-notepin {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0 var(--dibs-pad-xs);
+  border: none;
+  background: none;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dibs-hub-notepin[data-pinned] {
+  color: var(--dibs-accent);
+}
+
+.dibs-hub-notepin:focus-visible {
+  border-radius: var(--dibs-radius-sm);
+}
+
+/*
+ * The editor fills the pane it is in and gives every spare pixel to the body.
+ *
+ * `min-height: 0` on a flex child is what actually lets the textarea shrink inside
+ * a flex column — without it the intrinsic height of the content wins and the
+ * footer is pushed out of the panel.
+ */
+.dibs-hub-noteeditor {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dibs-hub-notehead {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad-sm) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+}
+
+/* A title, so it is set like one — but it is optional, so it must not shout. */
+.dibs-hub-notetitlefield {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: none;
+  color: var(--dibs-fg);
+  font: inherit;
+  font-size: var(--dibs-text-lg);
+  font-weight: 600;
+}
+
+.dibs-hub-notetitlefield:focus {
+  outline: none;
+}
+
+.dibs-hub-notetitlefield::placeholder {
+  color: var(--dibs-fg-muted);
+  font-weight: 400;
+}
+
+.dibs-hub-notebody {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--dibs-pad);
+  border: none;
+  background: none;
+  color: var(--dibs-fg);
+  font: inherit;
+  /* A note is prose the user re-reads, not a row in a list: 1.55 is the line
+   * height that makes a paragraph scannable, and 13px rows elsewhere are why it
+   * has to be set here rather than inherited. */
+  line-height: 1.55;
+  resize: none;
+}
+
+.dibs-hub-notebody:focus {
+  outline: none;
+}
+
+.dibs-hub-notebody::placeholder {
+  color: var(--dibs-fg-muted);
+}
+
+/* ── The Settings / Tour / Permissions pane ───────────────────────────────── */
+
+/*
+ * Over everything, inside the panel.
+ *
+ * Settings was a separate window and failed twice to be visible — to the activation
+ * policy, then to the `alwaysOnTop` panel that launched it. This is the fix, and it is
+ * also the simpler thing: "we should never have it more complex or less UX than we
+ * need to."
+ *
+ * Opaque rather than translucent: it is a full screen of dense text and controls, and
+ * reading a settings list through a blurred clipboard history is worse on every axis.
+ * `inset: 0` is anchored by `.dibs-hub-root`'s own positioning context.
+ */
+.dibs-hub-settingspane {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  background: var(--dibs-bg);
+  /* The panel's own vibrancy sits behind this; the pane is its own surface. */
+  backdrop-filter: none;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+/* `.dibs-settings` sizes itself to a window; here the window is this pane — so it
+ * gives up the panel's own border, corner and edge treatment, all of which belong to
+ * the window this pane is inside. */
+.dibs-hub-settingspane > .dibs-settings {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ── The full-size image viewer ───────────────────────────────────────────── */
+
+/*
+ * Over everything, including the ⌘K overlay that opened it.
+ *
+ * "the current small previews are too small in most cases." The preview pane is a
+ * sidebar bounded by `appearance.previewWidth`, which is right for text — you keep
+ * arrowing the list while reading it — and cannot work for a screenshot of a screen.
+ * So this takes the whole panel.
+ *
+ * Darker than `--dibs-bg` rather than the same: an image needs a surround that does not
+ * compete with it, and a near-opaque backdrop is what makes a white screenshot readable
+ * on a light theme.
+ */
+.dibs-hub-imageviewer {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in oklab, var(--dibs-bg) 40%, rgb(0 0 0 / 0.88));
+  border-radius: inherit;
+  overflow: hidden;
+  cursor: zoom-out;
+}
+
+/*
+ * `safe center`, and the keyword is the whole fix.
+ *
+ * A flex container that centres a child it cannot contain puts the overflow on BOTH sides, and
+ * the start side is then unreachable: there is no negative scroll offset, so neither an arrow key
+ * nor a scrollbar can get to it. Magnify a 6016x3384 screenshot in a plain `center` stage and the
+ * left 1074px are gone for good — measured in Chromium 154 on that exact fixture.
+ *
+ * `margin: auto` on the child is the workaround everybody reaches for and it does NOT work here,
+ * which cost a round: auto margins absorb only POSITIVE free space. Once the child overflows the
+ * free space is negative, the auto margins resolve to zero, and `justify-content: center` applies
+ * exactly as before. It fixed nothing and read as if it had.
+ *
+ * `safe` is the standards answer: align as asked while the child fits, fall back to `start` the
+ * moment it does not, so the start edge is always reachable. One keyword per axis, no JS, and no
+ * measurement that can drift.
+ */
+.dibs-hub-imageviewer-stage {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: safe center;
+  justify-content: safe center;
+  min-height: 0;
+  padding: var(--dibs-pad);
+}
+
+/*
+ * Fits, and is never enlarged.
+ *
+ * `max-*` without `width`/`height` means a small image keeps its natural size — an
+ * upscaled 200px screenshot is blurrier than the original and reads as a rendering bug,
+ * so the viewer's job for a small image is to show it honestly rather than to fill the
+ * space it was given.
+ */
+.dibs-hub-imageviewer-img {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+  /* Checkerboard behind transparency, so a PNG with an alpha channel does not look like
+   * it is missing part of the picture. */
+  background-image:
+    linear-gradient(45deg, rgb(255 255 255 / 0.06) 25%, transparent 25%),
+    linear-gradient(-45deg, rgb(255 255 255 / 0.06) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgb(255 255 255 / 0.06) 75%),
+    linear-gradient(-45deg, transparent 75%, rgb(255 255 255 / 0.06) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.dibs-hub-imageviewer-status {
+  margin: 0;
+  color: var(--dibs-fg-muted);
+}
+
+/* Light text regardless of theme: the backdrop above is dark in both. */
+.dibs-hub-imageviewer-bar {
+  color: rgb(255 255 255 / 0.72);
+  background: transparent;
+  border-top: var(--dibs-hairline) solid rgb(255 255 255 / 0.1);
+  cursor: default;
+}
+
+.dibs-hub-imageviewer-bar .dibs-hub-count,
+.dibs-hub-imageviewer-bar .dibs-hub-hint {
+  color: inherit;
+}
+
+/* ── The single list (⌘1) ─────────────────────────────────────────────────── */
+
+/*
+ * Clips, notes and applications in one scrolling column, grouped by type.
+ *
+ * All's own list is capped, so plain flow is enough, and plain flow is what makes
+ * `position: sticky` headers correct for free. A board or `;` can hold a thousand rows, so past
+ * `WINDOW_FROM` rows `UnifiedList` draws only what is near the viewport and the cursor — and
+ * stands empty blocks of the same height in for the rest, still in normal flow, so the headers
+ * keep their sticky positions without any arithmetic here.
+ */
+.dibs-hub-unified {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/*
+ * The group header.
+ *
+ * Sticky, so the kind of thing you are looking at stays visible while you scroll past it —
+ * which is the whole reason to group rather than blend. Sentence case at the small size, not
+ * a tracked-out all-caps eyebrow: that treatment appears above every heading in generated
+ * layouts and says nothing the word itself does not.
+ */
+/*
+ * The height a sticky header occupies, as one number two rules share.
+ *
+ * `scroll-margin-top` on the rows needs it, and a literal there would drift from the
+ * header's own padding the first time either token changed — the same "one of them
+ * produces the other" rule `textMetrics` follows for the row height. Derived from the
+ * header's actual `padding-block` and font size rather than measured.
+ */
+.dibs-hub-unified {
+  --dibs-hub-header-h: calc(var(--dibs-pad-xs) * 2 + var(--dibs-text-sm) * 1.4);
+}
+
+/*
+ * So `scrollIntoView({ block: 'nearest' })` does not tuck a row under the sticky header.
+ *
+ * Without this the last row of a section scrolls to `top: 0` of the viewport, which is
+ * *behind* the header — visible as the cursor vanishing at exactly the moment the list
+ * scrolls. The browser honours `scroll-margin` when it computes "nearest", so this is the
+ * whole fix; no arithmetic in JavaScript.
+ */
+.dibs-hub-unified .dibs-hub-row {
+  scroll-margin-top: var(--dibs-hub-header-h);
+}
+
+.dibs-hub-groupheader {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--dibs-pad-xs) var(--dibs-pad);
+  /* Opaque enough to hide the rows sliding under it. `--dibs-bg` alone is translucent, which
+   * would let a row read through the header and look like a rendering fault. */
+  background: color-mix(in oklab, var(--dibs-bg) 88%, var(--dibs-surface));
+  backdrop-filter: blur(8px);
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+  font-weight: 600;
+}
+
+/*
+ * The type marker, at the trailing edge of a note or application row.
+ *
+ * In a list of three kinds of thing, "what is this" is the question the row has to answer
+ * before any other. Clips carry no marker: they are the majority and the default, and
+ * labelling every one of them would be labelling the background.
+ */
+.dibs-hub-unified .dibs-hub-row[data-type='clip'] .dibs-hub-appkind {
+  display: none;
+}
+
+.dibs-hub-unified .dibs-row:hover:not([aria-selected='true']) {
+  background: var(--dibs-surface);
+}
+
+/* ── Recall: the page a clip came from (`SourceHost.tsx`) ─────────────────── */
+
+/* After the text, before the row's controls: the host is a fact about the clip, muted and
+ * small so it never competes with the content, and it gives way first when the row is narrow. */
+.dibs-hub-source-host {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-inline-size: 14em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}

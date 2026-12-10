@@ -1,0 +1,8 @@
+cities.tsv, zones.txt, countries.tsv and admin1.tsv are derived from GeoNames
+(https://www.geonames.org/): cities15000, countryInfo and admin1CodesASCII, downloaded
+2026-10-27 and trimmed by scripts/answers/trim-geonames.py (cities of 50,000 or more, plus
+national capitals and first-order seats; coordinates rounded to two decimals).
+
+GeoNames data is licensed under the Creative Commons Attribution 4.0 License
+(https://creativecommons.org/licenses/by/4.0/). The data is provided "as is" without warranty
+or any representation of accuracy, timeliness or completeness.

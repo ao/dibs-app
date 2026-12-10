@@ -1,0 +1,6 @@
+# What cargo-fuzz writes when it is run from here. `run.sh` keeps all three outside the tree
+# (`$DIBS_FUZZ_HOME`), so a plain `cargo fuzz run` is the only way these appear.
+target
+corpus
+artifacts
+coverage

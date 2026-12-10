@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "stickies",
+  "description": "Capabilities for the sticky windows (`sticky-<note id>`, made at run time by `stickies/commands.rs`): events, and dragging by the header, with the double-click zoom refused as every capability refuses it (`tests/architecture.rs`). Nothing else — every sticky action is an app command.",
+  "windows": ["sticky-*"],
+  "permissions": [
+    "core:event:default",
+    "core:window:allow-start-dragging",
+    "core:window:deny-internal-toggle-maximize"
+  ]
+}

@@ -1,0 +1,19 @@
+[package]
+name = "dibs-sync-model"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.82"
+publish = false
+description = "An executable MODEL of Dibs's Nest sync design. Not the product; not shipped; zero dependencies."
+
+# Zero dependencies, on purpose. The container build must work with no crates.io
+# access, and the point of the model is the framing and the merge rules rather
+# than a serialisation library. Everything here is std only.
+[dependencies]
+
+[[bin]]
+name = "dibs-sync-model"
+path = "src/main.rs"
+
+[profile.release]
+debug = false

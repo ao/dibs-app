@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>trackpadTab</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Zeigerbewegung</string>
+				<key>index</key>
+				<string>Doppelklick, Klick, Trackpad, bewegen, schneller, Geschwindigkeit, Tempo, langsam, Cursor, Pfeil, Zeiger, Mauszeiger, Klicken, Zeigerbewegung, Bewegen, langsamer, verlangsamen, zeigen und klicken</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Bedienung des Trackpads</string>
+				<key>index</key>
+				<string>rechts, rechts-klick, zwei, drei, vier, Finger, berühren, scrollen, bewegen, tippen, aufziehen, zuziehen, drehen, verteilen, Berührung, blättern, ziehen, Tipp, auf-/zuziehen, vergrößern, verkleinern, rotieren, streichen, Verteilung, bildschirmfüllend, ganzer Bildschirm, Vollbild, Schreibtisch, Seiten umblättern, zwischen Vollbild-Apps wechseln, Mitteilungszentrale, Mission Control, App-Expose, Launchpad, Schreibtisch einblenden</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

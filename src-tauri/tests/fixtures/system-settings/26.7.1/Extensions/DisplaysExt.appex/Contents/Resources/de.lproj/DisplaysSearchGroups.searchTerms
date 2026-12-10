@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>displaysSection</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Darstellungsoptionen, Displayeinstellungen, Bildschirmeinstellungen</string>
+				<key>index</key>
+				<string>AirPlay, Displays, Spiegel, gespiegelt, spiegeln, Spiegeln, Synchronisierung, synchronisiert, synchronisieren, Synchronisieren, Monitore, Bildschirme, Sidecar</string>
+			</dict>
+		</array>
+	</dict>
+	<key>nightShiftSection</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Night Shift-Optionen</string>
+				<key>index</key>
+				<string>Night, Shift, Night Shift, dimmen, warm, warme Farbe, Spektrum, Schlaf, Temperatur, Sonnenuntergang, Sonnenaufgang, Dimmen</string>
+			</dict>
+		</array>
+	</dict>
+	<key>ambienceSection</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Bildschirmhelligkeit</string>
+				<key>index</key>
+				<string>anpassen, Anpassen, Anpassungen, Umgebungsbeleuchtung, Umgebungslicht, Helligkeit automatisch anpassen, aufhellen, heller stellen, Helligkeit erhöhen, abdunkeln, dunkler stellen, Helligkeit reduzieren, dimmen, erhellen, heller machen</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>True Tone</string>
+				<key>index</key>
+				<string>Umgebungslicht, Umgebungsbeleuchtung, automatisch anpassen, aufhellen, heller stellen, Helligkeit erhöhen, abdunkeln, dunkler stellen, Helligkeit reduzieren, erhellen, heller machen, Weißabgleich</string>
+			</dict>
+		</array>
+	</dict>
+	<key>resolutionSection</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Bildschirmauflösung</string>
+				<key>index</key>
+				<string>Standardauflösung, standardmäßige Auflösung, Pixel, Höhe, skalierte Auflösung, Breite</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Anzeigeoptionen</string>
+				<key>index</key>
+				<string>Darstellung erweitern, Spiegel, gespiegelt, spiegeln, Spiegeln, Synchronisierung, synchronisiert, synchronisieren, Synchronisieren</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

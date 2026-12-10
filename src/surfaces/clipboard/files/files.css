@@ -1,0 +1,73 @@
+/* The file rows' sheets and the destination chip (`FileSheet.tsx`). Tokens only, as every
+ * surface's stylesheet: the sheet's chrome is `PanelSheet`'s own. */
+
+.dibs-files-choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dibs-space-xs);
+}
+
+.dibs-files-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid transparent;
+  border-radius: var(--dibs-radius-md);
+  background: transparent;
+  color: var(--dibs-fg);
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.dibs-files-choice:hover,
+.dibs-files-choice:focus-visible {
+  border-color: var(--dibs-border);
+  background: color-mix(in oklab, var(--dibs-fg) 8%, var(--dibs-surface));
+}
+
+.dibs-files-choice-title {
+  font-size: var(--dibs-text-sm);
+  font-weight: 600;
+}
+
+.dibs-files-choice-detail {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--dibs-fg-muted);
+  font-family: var(--dibs-font-mono, ui-monospace, monospace);
+  font-size: var(--dibs-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dibs-files-rename-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-md);
+  background: var(--dibs-bg);
+  color: var(--dibs-fg);
+  font: inherit;
+}
+
+.dibs-files-destination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--dibs-space-xs) var(--dibs-pad-sm);
+  margin: 0 var(--dibs-pad) var(--dibs-space-xs);
+  padding: var(--dibs-space-xs) var(--dibs-pad-sm);
+  border: var(--dibs-hairline) solid var(--dibs-border);
+  border-radius: var(--dibs-radius-md);
+  background: color-mix(in oklab, var(--dibs-accent) 10%, var(--dibs-surface));
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-files-destination-keys {
+  color: var(--dibs-fg-muted);
+}

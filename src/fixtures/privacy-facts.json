@@ -1,0 +1,230 @@
+{
+  "passwordManagers": [
+    {
+      "name": "Passwords",
+      "bundleId": "com.apple.Passwords"
+    },
+    {
+      "name": "Keychain Access",
+      "bundleId": "com.apple.keychainaccess"
+    },
+    {
+      "name": "1Password",
+      "bundleId": "com.1password.1password"
+    },
+    {
+      "name": "1Password 7",
+      "bundleId": "com.agilebits.onepassword7"
+    },
+    {
+      "name": "Bitwarden",
+      "bundleId": "com.bitwarden.desktop"
+    },
+    {
+      "name": "KeePassXC",
+      "bundleId": "org.keepassxc.keepassxc"
+    },
+    {
+      "name": "LastPass",
+      "bundleId": "com.lastpass.LastPass"
+    },
+    {
+      "name": "Dashlane",
+      "bundleId": "com.dashlane.Dashlane"
+    }
+  ],
+  "cannotTell": [
+    {
+      "id": "passwords-popover",
+      "says": "A password copied from the menu-bar icon of Passwords or from AutoFill: macOS reports the app you were signing in to."
+    },
+    {
+      "id": "browser-extension",
+      "says": "A password copied by a password manager's browser extension: the browser is the app in front, and the extension marks nothing."
+    },
+    {
+      "id": "dictation",
+      "says": "Text a dictation tool puts on the clipboard: macOS reports the app you were typing in."
+    },
+    {
+      "id": "read-aloud",
+      "says": "Text macOS copies to read aloud, from whichever app it was in."
+    }
+  ],
+  "neverLeaves": [
+    "A clip you hide before it syncs. Hidden after it synced, it shows only its name on your other Macs from then on.",
+    "A copy an app marks as concealed or transient, or with Apple's com.apple.is-sensitive marker: Dibs does not record it at all.",
+    "A copy from a password manager, recorded because Never capture from password managers is off.",
+    "A copy its app marked private, such as one from a private browsing window, kept because the app is in Capture concealed content from these apps anyway.",
+    "Clips from the apps in Never sync clips from these apps.",
+    "A file you copied in Finder: it names a file on this Mac. Its path, copied as text, syncs.",
+    "Anything made from one of these, such as a summary or a rewrite. None of them can become a note, a sticky or a snippet either, because those sync.",
+    "The page a clip was copied from, and the words read from an image.",
+    "Your Ask conversations and API keys, your command history in commands.db, places.db, semantic.db, the vault index, and where your stickies sit on screen.",
+    "These settings: hotkeys, Ask and AI, the shell, Calendar and Reminders, Shortcuts, folders and paths, launch at login, the capture pause, and sync's own settings."
+  ],
+  "network": [
+    {
+      "id": "updates",
+      "what": "Update checks",
+      "connection": "socket",
+      "hosts": [
+        "github.com",
+        "release-assets.githubusercontent.com",
+        "objects.githubusercontent.com"
+      ],
+      "sends": "One request for the update file, with the updater's own name and version and nothing about you, this Mac or your clipboard. If GitHub's answer is not the update file, the same request once more, to learn why. An update is downloaded only when you press Restart to update, and its signature is checked before it is installed.",
+      "when": "About 30 seconds after Dibs starts, then once a day, if the switch is on. Check for updates, in About, asks whenever you press it.",
+      "switch": "setting",
+      "setting": "updates.checkAutomatically",
+      "onByDefault": true
+    },
+    {
+      "id": "answers.rates",
+      "what": "Live answers: exchange rates",
+      "connection": "socket",
+      "hosts": [
+        "api.frankfurter.dev"
+      ],
+      "sends": "One request for the day's whole exchange-rate table, the same for everyone. Never what you typed: every conversion is worked out on your Mac.",
+      "when": "At most once a day, when you ask a currency question with live answers on.",
+      "switch": "setting",
+      "setting": "answers.live",
+      "onByDefault": false
+    },
+    {
+      "id": "answers.weather",
+      "what": "Live answers: weather",
+      "connection": "socket",
+      "hosts": [
+        "api.open-meteo.com"
+      ],
+      "sends": "The coordinates of the city you asked about, rounded to about a kilometre. Never what you typed: city names come from a list built into Dibs, so no place is looked up online.",
+      "when": "When you ask about a city's weather with live answers on, at most every 15 minutes per city.",
+      "switch": "setting",
+      "setting": "answers.live",
+      "onByDefault": false
+    },
+    {
+      "id": "ask.hosted",
+      "what": "Ask, with a provider on the internet",
+      "connection": "socket",
+      "hosts": [
+        "api.anthropic.com",
+        "api.openai.com",
+        "generativelanguage.googleapis.com",
+        "bedrock-runtime.<region>.amazonaws.com",
+        "bedrock.<region>.amazonaws.com",
+        "localhost"
+      ],
+      "sends": "Your question, the earlier messages in that conversation, anything you attached or asked it to work on, what its look-ups find in your Dibs history and notes, and an Obsidian note only after you explicitly attach or choose that note; a vault note is sent only with that question and is not read or sent again for a follow-up, today's date and time, your time zone and locale, and your About me text if you wrote one, with your own key or AWS profile. A clip currently hidden, from a password manager, or marked private by its app is refused. Once a hide commits, new requests never send that clip and a request already using it is cancelled as soon as Dibs can stop it. Earlier answers in the conversation may still be sent as conversation text; hiding cannot recall text already pasted or bytes a provider already received. To list its models, a request with the key you saved for it, if any, or your AWS profile, and nothing you copied. What the provider does with it is governed by its own terms.",
+      "when": "With Ask on, Dibs lists the models you can choose when it starts, and again to refresh that list while you use Ask or Settings › Ask. For that list it asks every provider you saved a key for, Amazon Bedrock with your AWS profile once you choose it, and the OpenAI-compatible base URL in Settings › Ask, which as shipped points at a model server on this Mac. Your questions go only to the provider you chose: when you ask something or use a verb a model answers.",
+      "switch": "askProvider",
+      "setting": null,
+      "onByDefault": null
+    },
+    {
+      "id": "ask.aws-sign-in",
+      "what": "Ask with Amazon Bedrock: signing in",
+      "connection": "socket",
+      "hosts": [
+        "portal.sso.<region>.amazonaws.com",
+        "oidc.<region>.amazonaws.com",
+        "sts.<region>.amazonaws.com"
+      ],
+      "sends": "What signing in the way the AWS command line does needs, for the profile you named: AWS's own sign-in requests, recorded by AWS like any other. A credential_process your profile names runs on your Mac and connects where it was written to.",
+      "when": "Only with Bedrock the provider you chose, when Ask needs fresh credentials.",
+      "switch": "askProvider",
+      "setting": null,
+      "onByDefault": null
+    },
+    {
+      "id": "sync",
+      "what": "Sync",
+      "connection": "throughMacOS",
+      "hosts": [],
+      "sends": "Your history, notes, boards, snippets and the settings that sync, encrypted on your Mac first, as files in the sync folder you chose. The service behind that folder copies them to your other Macs; Dibs connects to no server for sync.",
+      "when": "Only once another of your Macs has joined, or you keep an encrypted copy in the folder.",
+      "switch": "setting",
+      "setting": "sync.enabled",
+      "onByDefault": true
+    },
+    {
+      "id": "cloud-files",
+      "what": "Files in a cloud folder",
+      "connection": "throughMacOS",
+      "hosts": [],
+      "sends": "Listing a cloud folder can make its provider fetch the list, and a file whose contents are only in the cloud is downloaded by that provider, not by Dibs.",
+      "when": "Only when you go into such a folder, and a download only after you say yes.",
+      "switch": "youRunIt",
+      "setting": null,
+      "onByDefault": null
+    },
+    {
+      "id": "links",
+      "what": "Links you open",
+      "connection": "throughMacOS",
+      "hosts": [],
+      "sends": "Whatever the page asks for: your browser opens it, not Dibs.",
+      "when": "When you open a link from a clip, a note or an answer.",
+      "switch": "youRunIt",
+      "setting": null,
+      "onByDefault": null
+    },
+    {
+      "id": "commands",
+      "what": "Shell commands and shortcuts you run",
+      "connection": "throughMacOS",
+      "hosts": [],
+      "sends": "Whatever the command or shortcut does: it can reach the internet as it could from Terminal or the Shortcuts app.",
+      "when": "Only when you run one.",
+      "switch": "youRunIt",
+      "setting": null,
+      "onByDefault": null
+    },
+    {
+      "id": "ask.on-device",
+      "what": "Ask, with Apple's on-device model",
+      "connection": "onThisMac",
+      "hosts": [],
+      "sends": "Nothing leaves your Mac: the model runs on it, and Dibs uses only the on-device model, never Apple's server-based one.",
+      "when": "With Ask on and Apple's on-device model the provider.",
+      "switch": "askProvider",
+      "setting": null,
+      "onByDefault": null
+    },
+    {
+      "id": "translate",
+      "what": "Translation",
+      "connection": "onThisMac",
+      "hosts": [],
+      "sends": "Nothing: Apple's Translation framework translates on your Mac, for the languages you downloaded. Only when your Mac cannot translate a pair at all, and Ask is on, does it ask your Ask provider.",
+      "when": "When you translate a clip, a note or the selection.",
+      "switch": "none",
+      "setting": null,
+      "onByDefault": null
+    },
+    {
+      "id": "window",
+      "what": "Dibs's window",
+      "connection": "onThisMac",
+      "hosts": [],
+      "sends": "Nothing: the window loads nothing from the internet, only what is in the app.",
+      "when": "Whenever Dibs is open.",
+      "switch": "none",
+      "setting": null,
+      "onByDefault": null
+    },
+    {
+      "id": "other-copy",
+      "what": "A second copy of Dibs",
+      "connection": "onThisMac",
+      "hosts": [],
+      "sends": "A socket in /tmp lets a second copy of Dibs hand over to the one already running. It never leaves your Mac.",
+      "when": "When Dibs is opened while it is already running.",
+      "switch": "none",
+      "setting": null,
+      "onByDefault": null
+    }
+  ]
+}

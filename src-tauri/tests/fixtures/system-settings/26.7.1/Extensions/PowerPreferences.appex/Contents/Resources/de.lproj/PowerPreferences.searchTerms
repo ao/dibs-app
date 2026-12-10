@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>currentSource</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Stromsparmodus</string>
+				<key>index</key>
+				<string>Strom sparen, Stromsparmodus, Energie sparen, sparen, einsparen, Umwelt, Ruhezustand, grün, Elektrizität, Energie, Strom, Leistung, Leistungsfähigkeit, geringer Energieverbrauch, Energieverbrauch reduzieren, Energieverbrauch verringern, Stromverbrauch reduzieren, Stromverbrauch reduzieren, Hintergrundaktivität verringern, Batterie sparen, Batterielebensdauer, Batterielebensdauer verlängern, Batterielanglebigkeit</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>USV</string>
+				<key>index</key>
+				<string>USV, unterbrechungsfreie Stromversorgung, unterbrechungsfreie Stromquelle, unterbrechungsfreie Energiequelle</string>
+			</dict>
+		</array>
+	</dict>
+	<key>batteryhealth</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Batteriezustand</string>
+				<key>index</key>
+				<string>Batterieservice, Batteriewartung, maximale Kapazität, Batterielanglebigkeit, Batterielebensdauer, wichtige Batterienachricht, Batteriezustand, optimiertes Laden der Batterie, optimiertes Laden, Ladezustand, Kapazität, Laden, Lebensdauer verlängern, Altern der Batterie vermeiden, Batteriealterung vermeiden, immer laden, Dauerladen, Langlebigkeit, Lebensdauer</string>
+			</dict>
+		</array>
+	</dict>
+	<key>options</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Power Nap</string>
+				<key>index</key>
+				<string>power nap, powernap</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Ruhezustand bei Netzwerkzugriff beenden</string>
+				<key>index</key>
+				<string>einschalten, aktivieren, Netzwerkzugriff, Netzwerkverkehr, eingehende Netzwerkverbindungen, Stromversorgung, Netzteil, Ruhezustand, aufwachen, aktiviert, eingeschaltet</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

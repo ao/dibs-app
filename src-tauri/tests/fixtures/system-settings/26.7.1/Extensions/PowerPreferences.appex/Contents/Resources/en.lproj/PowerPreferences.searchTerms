@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>currentSource</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Low Power Mode</string>
+				<key>index</key>
+				<string>low power, low power mode, preserve, conservation, save, saving, conserving, preserving, environmental, sleep, electricity, green, performance, reduce energy usage, reduce background activity, save battery, battery life, extend battery life</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>UPS</string>
+				<key>index</key>
+				<string>ups, uninterruptible power supply, uninterruptible power</string>
+			</dict>
+		</array>
+	</dict>
+	<key>batteryhealth</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Battery Health</string>
+				<key>index</key>
+				<string>battery service, maximum capacity, battery longevity, important battery message, battery condition, optimized battery charging, capacity, charging, reduce aging, always charging, longevity, capacity, lifespan</string>
+			</dict>
+		</array>
+	</dict>
+	<key>options</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Power Nap</string>
+				<key>index</key>
+				<string>power nap, powernap</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>Wake for network access</string>
+				<key>index</key>
+				<string>wake, network access, network traffic, incoming network, power adapter, sleep, waking, awake, awaken, awakening, sleep mode</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

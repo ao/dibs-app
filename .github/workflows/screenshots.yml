@@ -1,0 +1,97 @@
+# Website screenshots of Dibs: every tab, search, the ⌘K actions, Ask (off, setting up,
+# and in a conversation) and Settings, in light and dark, at Retina density.
+#
+# Run it from the Actions tab ("Run workflow"), or by pushing a release tag. The pictures are
+# the job's artifact, `dibs-screenshots`: `light/*.png` and `dark/*.png`, named as in
+# `screenshots/site.spec.ts`, which says what each one shows.
+#
+# macOS, not Linux, and on purpose: on a Linux runner the UI's text falls back to another
+# typeface, and these are for the website. macOS minutes cost ten times Linux minutes on a
+# private repository, which is why this runs on demand and per release rather than on push.
+#
+# What the images are: the hub window's web content, driven by the web harness (the real UI,
+# the mock backend, the fixture history in `src/fixtures/`) in WebKit — the engine the app's
+# window uses. What they are not: the native window frame, its translucency, or the menu bar,
+# which AppKit draws.
+
+name: screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+    branches: ['**']
+    paths: ['screenshots/**', 'playwright.screenshots.config.ts', '.github/workflows/screenshots.yml']
+  # And whenever the shot list itself changes, on any branch — so a new or edited shot is
+  # seen working before anyone relies on it. (`workflow_dispatch` alone cannot do that: it
+  # only offers workflows that exist on the default branch.)
+  pull_request:
+    paths: ['screenshots/**', 'playwright.screenshots.config.ts', '.github/workflows/screenshots.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  shots:
+    name: website screenshots (macOS, WebKit)
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Pin node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+
+      - name: Install WebKit
+        run: npx playwright install webkit
+
+      - name: Take the screenshots
+        run: npm run screenshots
+
+      - name: POSITIVE CONTROL (both themes, every shot)
+        run: |
+          set -euo pipefail
+          # A run that skipped a test, or a theme, would still upload what it had. Count.
+          for theme in light dark; do
+            n="$(ls tmp-screenshots/"$theme"/*.png 2>/dev/null | wc -l | tr -d ' ')"
+            echo "$theme: $n screenshots"
+            if [ "$n" -lt 10 ]; then
+              echo "::error::only $n $theme screenshots; expected at least 10 (see screenshots/site.spec.ts)."
+              exit 1
+            fi
+          done
+
+      - name: Upload the screenshots
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dibs-screenshots
+          path: |
+            tmp-screenshots/light
+            tmp-screenshots/dark
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload the traces, on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots-traces
+          path: tmp-screenshots/results
+          retention-days: 7

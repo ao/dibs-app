@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>TCP/IP</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>IPv4 </string>
+				<key>index</key>
+				<string>ip address, address, subnet mask, router, IPv6, prefix length, renew, lease, client ID</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>IPv6</string>
+				<key>index</key>
+				<string>link local, prefix length</string>
+			</dict>
+		</array>
+	</dict>
+	<key>VPN on Demand</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>VPN on Demand</string>
+				<key>index</key>
+				<string></string>
+			</dict>
+		</array>
+	</dict>
+	<key>Advanced VPN</key>
+	<dict>
+		<key>localizableStrings</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>Advanced VPN options</string>
+				<key>index</key>
+				<string>verbose, traffic, logging</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

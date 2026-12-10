@@ -1,0 +1,49 @@
+# Two "devices" and one observer over ONE shared volume.
+#
+#   docker compose -f experiments/sync-container/docker-compose.yml up --build --abort-on-container-exit
+#
+# This file covers the SIMPLE shape of experiment 2: both devices write phase 1 concurrently, then a
+# third container that wrote nothing reads the whole Nest and asserts. The phases that need a
+# process paused, killed or completed later (the half-written record, the stale rejoiner, the
+# SIGKILL) are not expressible in compose, so run.sh drives those with `docker run`, `docker kill`
+# and `docker pause`. run.sh is the complete harness; this file is the five-line version.
+#
+# NOTE THE TWO THINGS THAT ARE NOT NEGOTIABLE HERE:
+#   * the repository is mounted READ-ONLY, at /repo
+#   * each device gets its own SQLite-equivalent nowhere near the shared volume — in this model
+#     there is no database at all, which is itself the design: design §16.1 never syncs the .db
+services:
+  device-a:
+    build:
+      context: .
+    user: "1000:1000"
+    volumes:
+      - nest:/nest
+      - ../..:/repo:ro
+    command: ["device", "--nest", "/nest", "--device", "dev-a-0000000a", "--role", "a", "--phase", "1"]
+
+  device-b:
+    build:
+      context: .
+    user: "1000:1000"
+    volumes:
+      - nest:/nest
+      - ../..:/repo:ro
+    command: ["device", "--nest", "/nest", "--device", "dev-b-0000000b", "--role", "b", "--phase", "1"]
+
+  observer:
+    build:
+      context: .
+    user: "1000:1000"
+    depends_on:
+      device-a:
+        condition: service_completed_successfully
+      device-b:
+        condition: service_completed_successfully
+    volumes:
+      - nest:/nest
+      - ../..:/repo:ro
+    command: ["observe", "--nest", "/nest", "--phase", "1"]
+
+volumes:
+  nest:

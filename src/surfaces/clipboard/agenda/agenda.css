@@ -1,0 +1,43 @@
+/* The calendar's row and card. The card is `fieldAsk.css`'s frame; these are the parts a day's
+   events have and an answer does not. Colours and spacing are the design system's tokens. */
+
+.dibs-hub-agendarow .dibs-hub-agendawhen {
+  margin-left: auto;
+  color: var(--dibs-fg-muted);
+  white-space: nowrap;
+}
+
+.dibs-hub-agendacard .dibs-hub-agendahead {
+  margin: 0 0 var(--dibs-space-xs);
+  font-weight: 600;
+}
+
+.dibs-hub-agendacard .dibs-hub-agendalist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--dibs-space-xxs);
+}
+
+.dibs-hub-agendacard .dibs-hub-agendaevent {
+  display: flex;
+  gap: var(--dibs-space-sm);
+  align-items: baseline;
+}
+
+.dibs-hub-agendacard .dibs-hub-agendaevent[data-now] .dibs-hub-agendatitle {
+  font-weight: 600;
+}
+
+.dibs-hub-agendacard .dibs-hub-agendatime {
+  color: var(--dibs-fg-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dibs-hub-agendacard .dibs-hub-agendacalendar,
+.dibs-hub-agendacard .dibs-hub-agendalocation {
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}

@@ -1,0 +1,104 @@
+/* The Obsidian vault's rows, badge and sheet — the note row's shape, with its own second line. */
+
+.dibs-hub-vaultrow {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  width: 100%;
+  min-width: 0;
+}
+
+.dibs-hub-vaulttitle {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Folder › heading: short, and kept whole before the snippet is cut. */
+.dibs-hub-vaultwhere {
+  flex: 0 1 auto;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+.dibs-hub-vaultsnippet {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+/* The header's count of sync conflict copies. A pill, muted: a fact about the vault, not an
+ * error in Dibs. */
+.dibs-hub-vaultconflicts {
+  display: inline-block;
+  margin-left: var(--dibs-pad-sm);
+  padding: 0 var(--dibs-pad-xs);
+  border: 1px solid color-mix(in oklab, var(--dibs-fg-muted) 40%, transparent);
+  border-radius: 999px;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+  line-height: 1.4;
+  cursor: help;
+}
+
+/* Notes mode's strip above the vault rows. */
+.dibs-hub-vaultstrip {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad-xs) var(--dibs-pad);
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}
+
+/* The sheet: a field, a short list to pick from, and the buttons. */
+.dibs-hub-vaultsheet-field {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--dibs-pad-xs) var(--dibs-pad-sm);
+  border: 1px solid color-mix(in oklab, var(--dibs-fg-muted) 35%, transparent);
+  border-radius: 6px;
+  background: var(--dibs-surface);
+  color: var(--dibs-fg);
+  font: inherit;
+}
+
+.dibs-hub-vaultsheet-list {
+  max-height: 220px;
+  margin: var(--dibs-pad-sm) 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.dibs-hub-vaultsheet-list li {
+  padding: var(--dibs-pad-xs) var(--dibs-pad-sm);
+  border-radius: 6px;
+  cursor: default;
+}
+
+.dibs-hub-vaultsheet-list li[aria-selected='true'] {
+  background: var(--dibs-accent, var(--dibs-surface));
+  color: var(--dibs-accent-fg, var(--dibs-fg));
+}
+
+.dibs-hub-vaultsheet-list li[aria-disabled='true'] {
+  opacity: 0.5;
+}
+
+.dibs-hub-vaultsheet-label {
+  display: block;
+  margin-top: var(--dibs-pad-sm);
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+}

@@ -1,0 +1,303 @@
+/*
+ * The note editor's own additions: the find bar, the highlight mirror, and the read view.
+ *
+ * ## Why a second stylesheet rather than more of `clipboard.css`
+ *
+ * The same reason `ask.css`, `actions.css` and `settings.css` exist: a component that owns a
+ * behaviour owns the rules that draw it, and a 40 KB shared sheet is where two streams touch
+ * the same lines for unrelated reasons. `clipboard.css` keeps every rule that was already
+ * there — nothing here replaces one; the two rules below that *reach into* `.dibs-hub-notebody`
+ * do it with a two-class selector, so they win on specificity and not on the order Vite
+ * happens to concatenate the imports in. Load order changes when an import moves; a
+ * specificity argument does not.
+ */
+
+/* ── The find bar ─────────────────────────────────────────────────────────── */
+
+/*
+ * Under the title, over the text — Safari's placement, for the same reason: it must not
+ * cover the thing it is finding, and it must be obviously *inside* this note rather than a
+ * second search field for the list.
+ */
+.dibs-hub-notefind {
+  display: flex;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad-xs) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  background: var(--dibs-surface);
+}
+
+.dibs-hub-notefindfield {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: none;
+  color: var(--dibs-fg);
+  font: inherit;
+}
+
+.dibs-hub-notefindfield:focus {
+  outline: none;
+}
+
+.dibs-hub-notefindfield::placeholder {
+  color: var(--dibs-fg-muted);
+}
+
+/* Tabular figures: `9 of 12` must not shift the steppers sideways as the index changes. */
+.dibs-hub-notefindcount {
+  flex: 0 0 auto;
+  color: var(--dibs-fg-muted);
+  font-size: var(--dibs-text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dibs-hub-notefindstep {
+  flex: 0 0 auto;
+  padding: 0 var(--dibs-pad-xs);
+  border: none;
+  border-radius: var(--dibs-radius-sm);
+  background: none;
+  color: var(--dibs-fg-muted);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dibs-hub-notefindstep:hover {
+  color: var(--dibs-fg);
+}
+
+.dibs-hub-notefindstep:focus-visible {
+  outline-offset: var(--dibs-focus-offset);
+}
+
+/* ── A save that lost a race ──────────────────────────────────────────────── */
+
+/* Where the find bar sits, and before it: the user's text is not saved, which outranks finding. */
+.dibs-hub-noteconflict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dibs-pad-sm);
+  padding: var(--dibs-pad-xs) var(--dibs-pad);
+  border-bottom: var(--dibs-hairline) solid var(--dibs-border);
+  background: var(--dibs-surface);
+  color: var(--dibs-danger);
+}
+
+.dibs-hub-noteconflicttext {
+  flex: 1 1 12em;
+  min-width: 0;
+}
+
+.dibs-hub-noteconflictbtn {
+  flex: 0 0 auto;
+  font: inherit;
+}
+
+/* The other change, on asking: what Keep mine writes over. Bounded, so a long note does not push
+ * the editor off the window. */
+.dibs-hub-noteconflictother {
+  flex: 1 1 100%;
+  max-height: 8em;
+  margin: 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: var(--dibs-fg);
+  font: inherit;
+}
+
+/* ── The body, and the highlight mirror behind it ─────────────────────────── */
+
+/*
+ * The wrapper takes the flex role `.dibs-hub-notebody` used to have, so the textarea keeps
+ * filling the pane and the mirror has a positioning context to be `inset: 0` in.
+ */
+.dibs-hub-notebodywrap {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/*
+ * **The alignment rule.** Every property that decides where a character lands is set on the
+ * textarea and on the mirror by one declaration block, because a mirror that is styled
+ * separately drifts the first time either side is touched — and a drifted mirror paints a
+ * highlight over the wrong word, which is worse than no highlight at all.
+ *
+ * `box-sizing` and the zero border are in here for the same reason: a 1px border on one of
+ * them offsets every line by a pixel and every wrap point by a character.
+ */
+.dibs-hub-notebodywrap .dibs-hub-notebody,
+.dibs-hub-notemarks {
+  box-sizing: border-box;
+  padding: var(--dibs-pad);
+  border: 0;
+  font: inherit;
+  line-height: 1.55;
+  letter-spacing: normal;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.dibs-hub-notebodywrap .dibs-hub-notebody {
+  /* Above the mirror, and transparent so it shows through. */
+  position: relative;
+  z-index: 1;
+  background: none;
+}
+
+.dibs-hub-notemarks {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* The text here is only a ruler for the marks; the readable copy is in the field above.
+   * `pointer-events: none` so a click still lands in the textarea and moves the caret. */
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dibs-hub-notemark {
+  /* `color` explicitly, because the UA stylesheet gives `<mark>` a black foreground that
+   * would print a second copy of the matched word on top of the real one. */
+  color: transparent;
+  background: color-mix(in srgb, var(--dibs-accent) 22%, transparent);
+  border-radius: var(--dibs-radius-glyph);
+}
+
+/* The one the steppers are on, distinguishable at a glance from the rest. */
+.dibs-hub-notemark[data-current] {
+  background: color-mix(in srgb, var(--dibs-accent) 48%, transparent);
+  box-shadow: 0 0 0 var(--dibs-hairline) var(--dibs-accent);
+}
+
+/* ── The read view ────────────────────────────────────────────────────────── */
+
+/*
+ * Same pane, same padding, same line rhythm as the write view, so ⌘E does not move the text
+ * under the reader's eye — it only changes what the text is allowed to be.
+ */
+.dibs-hub-noteread {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--dibs-pad);
+  overflow-y: auto;
+  line-height: 1.55;
+  cursor: text;
+}
+
+/*
+ * No focus ring, and the focus is deliberate: the pane is focused programmatically so this
+ * editor's local keymap keeps receiving ⌘E, ⎋ and ⌘Z (see `NoteEditor`), not because the user
+ * tabbed to it. A ring around the whole reading pane would be noise announcing nothing.
+ */
+.dibs-hub-noteread:focus,
+.dibs-hub-noteread:focus-visible {
+  outline: none;
+}
+
+.dibs-hub-noteread-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*
+ * A `#` heading is emphasis inside the note, so it is sized rather than promoted: three
+ * steps, and everything past `###` shares the last one. A note is 475px tall and a 2em h1
+ * would spend a fifth of it on one line.
+ */
+.dibs-hub-noteheading {
+  margin: var(--dibs-pad-sm) 0 var(--dibs-pad-xs);
+  font-weight: 650;
+}
+
+.dibs-hub-noteheading[data-level='1'] {
+  font-size: calc(var(--dibs-text) * 1.35);
+}
+
+.dibs-hub-noteheading[data-level='2'] {
+  font-size: calc(var(--dibs-text) * 1.18);
+}
+
+.dibs-hub-noteheading:first-child {
+  margin-top: 0;
+}
+
+.dibs-hub-notepara {
+  margin: 0 0 var(--dibs-pad-xs);
+}
+
+/* An empty line in the source is an empty line on screen: a read view that collapsed the
+ * user's paragraph breaks would be showing a different note. */
+.dibs-hub-noteblank {
+  height: calc(var(--dibs-text) * 0.9);
+}
+
+.dibs-hub-notetask,
+.dibs-hub-notebullet {
+  display: flex;
+  align-items: baseline;
+  gap: var(--dibs-pad-sm);
+  padding: 1px 0;
+}
+
+/* A real checkbox, so the platform draws its own focus ring — but the accent-tinted
+ * one from `--dibs-focus` is the one the rest of the app uses, and a list of tasks is
+ * exactly where a user tabs from one to the next. */
+.dibs-hub-notecheck:focus-visible {
+  outline-offset: var(--dibs-focus-offset);
+}
+
+.dibs-hub-notetask[data-depth='1'],
+.dibs-hub-notebullet[data-depth='1'] {
+  padding-left: var(--dibs-pad);
+}
+
+.dibs-hub-notetask[data-depth='2'],
+.dibs-hub-notebullet[data-depth='2'] {
+  padding-left: calc(var(--dibs-pad) * 2);
+}
+
+.dibs-hub-notetask[data-depth='3'],
+.dibs-hub-notebullet[data-depth='3'] {
+  padding-left: calc(var(--dibs-pad) * 3);
+}
+
+/*
+ * A real `<input type="checkbox">`, not a styled span. It is a control the user clicks and
+ * a screen reader announces as checked or not — the two things a span cannot be — and the
+ * accent colour is the platform's own affordance for "this is on".
+ */
+.dibs-hub-notecheck {
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--dibs-accent);
+  cursor: pointer;
+}
+
+.dibs-hub-notetasktext[data-done] {
+  color: var(--dibs-fg-muted);
+  text-decoration: line-through;
+}
+
+.dibs-hub-notedot {
+  flex: 0 0 auto;
+  color: var(--dibs-fg-muted);
+}
+
+.dibs-hub-notecode {
+  padding: 0 var(--dibs-space-xs);
+  border-radius: var(--dibs-radius-glyph);
+  background: var(--dibs-selected);
+  font-family: var(--dibs-font-mono);
+  font-size: 0.92em;
+}

@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+
+    "types": ["vitest/globals", "@testing-library/jest-dom"],
+
+    // No `baseUrl`: TypeScript 6 reports it as deprecated, and `paths` entries
+    // resolve relative to this file without it.
+    "paths": {
+      "@dibs/api": ["./packages/api/src"],
+      "@dibs/api/*": ["./packages/api/src/*"]
+    }
+  },
+  // Config files belong to tsconfig.node.json. Listing them here too makes
+  // TypeScript emit TS6305 (output not built from source) because the same file
+  // would be owned by two projects.
+  "include": ["src", "packages"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

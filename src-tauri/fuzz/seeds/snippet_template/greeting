@@ -1,0 +1,1 @@
+Hi {input:Name}, see you {date+1:EEEE}.

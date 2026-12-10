@@ -1,0 +1,2 @@
+[{"candidates":[{"content":{"parts":[{"text":"a {brace} \"quote\""},{"thought":true,"text":"x"}]}}]},
+{"candidates":[{"content":{"parts":[{"text":"b"}]}}],"usageMetadata":{"promptTokenCount":3,"candidatesTokenCount":5}}]
